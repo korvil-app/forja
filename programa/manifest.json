@@ -1,0 +1,21 @@
+{
+  "name": "Forja — Programa KORVIL",
+  "short_name": "Forja",
+  "id": "./index.html",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#0d0503",
+  "background_color": "#0d0503",
+  "lang": "pt-BR",
+  "description": "Forja KORVIL: gera e constrói apps e programas. 3 modos conectados.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

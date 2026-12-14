@@ -1,0 +1,10 @@
+{
+  "name": "forja-programa-korvil",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FORJA programa local KORVIL (sem dependencias)",
+  "scripts": {
+    "start": "node servidor.mjs"
+  }
+}

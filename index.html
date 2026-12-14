@@ -1,7 +1,84 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Forja — Mestre de obras | KORVIL</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#12060a"><style>body{margin:0;background:#12060a;color:#fff;font-family:system-ui}header{padding:16px;border-bottom:1px solid #ff8c1a55}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;border:1px solid #ff8c1a66;border-radius:999px;padding:8px 14px;font-weight:700}nav a.programa{background:linear-gradient(135deg,#ff6a00,#b91c1c);border:0}main{max-width:900px;margin:auto;padding:28px 18px}.logo{width:150px;height:150px;object-fit:contain}h1 span,h2 span{color:#ff8c1a}.card{background:#1d0d08;border:1px solid #ff8c1a44;border-radius:16px;padding:18px;margin:16px 0}</style></head><body>
-<header><h1>KORVIL <span>· Forja</span></h1><nav><a href="https://korvil-app.github.io/korvil-app/">KORVIL</a><a href="https://korvil-app.github.io/alfa/">Alfa</a><a href="https://korvil-app.github.io/kai/">K-A.I</a><a href="https://korvil-app.github.io/kbd/">K-B.D</a><a href="https://korvil-app.github.io/kor/">K-O.R</a><a href="./">Forja</a><a class="programa" href="programa/">🔥 Programa</a><a href="https://korvil-app.github.io/omega/">Ômega</a><a href="https://korvil-app.github.io/sok/">S.O.K.</a></nav></header>
-<main><img class="logo" src="icon.svg" alt="Logotipo da Forja"><h2>Forja <span>— o Mestre de obras</span></h2><p>A Forja é a máquina de geração. Ela pega tudo o que o K-O.R construiu e gera e instala o programa, o aplicativo ou o arquivo de verdade.</p>
-<div class="card"><h3>Programa da Forja</h3><p>Instalar no computador, instalar APP no celular ou abrir direto no link pelo navegador. Três modos conectados na mesma conta, só para você.</p><p><a style="color:#ffb347;font-weight:800" href="programa/">Abrir o Programa →</a></p></div>
-<div class="card"><h3>Como funciona no fluxo</h3><p>Alfa inventa → K-A.I melhora → K-B.D monta lógica e dados → K-O.R constrói → Forja gera e instala → Ômega conclui. S.O.K. liga tudo.</p></div></main>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{}));</script>
-<script src="sistema/commit-tempo-real.js"></script></body></html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forja — KORVIL</title><meta name="theme-color" content="#0d0503">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>:root{--bg:#0d0503;--card:#1a0d06;--line:#5a2a10;--txt:#fff3e6;--mut:#ffb27a;--acc:#ff6a00;--acc2:#ffd166}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#3a1400,var(--bg));color:var(--txt);font-family:system-ui,Arial,sans-serif;overflow:hidden}
+header{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+header img{width:44px;height:44px;border-radius:10px}h1{font-size:20px;margin:0}h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+main{height:calc(100dvh - 65px);display:grid;gap:10px;padding:10px;overflow:hidden}
+.panel{background:rgba(26,13,6,.92);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto;min-height:0}
+h2{font-size:15px;margin:0 0 8px;color:var(--acc2)}p{font-size:13px;color:var(--mut);line-height:1.45}
+button,.btn{display:inline-block;background:linear-gradient(180deg,#ff7a1a,#d94e00);color:#fff;border:0;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;margin:3px 2px}
+button.sec,.btn.sec{background:#2a1508;border:1px solid var(--line);color:var(--txt)}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+input,textarea,select{width:100%;background:#120702;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:16px}
+textarea{min-height:90px}.row{display:flex;gap:8px}.row>*{flex:1}
+.ias{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px}
+.ia{background:#241005;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--txt);text-decoration:none}.ia b{display:block;font-size:13px}.ia span{font-size:11px;color:var(--mut)}
+pre{background:#120702;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;overflow:auto;white-space:pre-wrap}
+#log{font-size:12px;color:var(--acc2);white-space:pre-wrap}.pedido{border:1px solid var(--line);border-radius:10px;padding:9px;margin:7px 0;font-size:13px}
+main{grid-template-rows:auto 1fr}@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:auto 1fr 1fr}}</style></head>
+<body><header><img src="icon.svg" alt="Forja"><h1>FORJA <small>app celular + link direto · v3.0.0</small></h1>
+<span style="flex:1"></span><button id="instalar" onclick="instalar()">⬇ Instalar app</button></header>
+<main>
+<section class="panel"><h2>🔥 Forja — gera e constrói</h2>
+<p>3 modos conectados: <b>app no celular</b> (este, instalável), <b>programa no computador</b> (principal/local) e <b>link direto</b> sem instalar.</p>
+<button onclick="instalar()">⬇ Instalar app no celular</button>
+<a class="btn sec" href="programa/">💻 Programa do computador</a>
+<a class="btn sec" href="https://github.com/korvil-app/forja/archive/refs/heads/main.zip">⬇ Baixar p/ computador (ZIP)</a>
+<a class="btn sec" href="programa/app/">App anterior</a><a class="btn sec" href="criador-local.html">Criador local</a>
+<a class="btn sec" href="crie.html">Crie</a><a class="btn sec" href="sistema/">Sistema</a>
+<a class="btn sec" href="evolucao/">Evolução (30)</a><a class="btn sec" href="logotipo/">Logotipo</a></section>
+<section class="panel"><h2>Publicar pelo celular / link direto</h2>
+<p>Aqui <b>não</b> muda o programa local direto: grava um <b>pedido de confirmação</b> (mensagem + versão) em <code>programa/pedidos.json</code>. No computador aparece <b>Sim/Não</b> para aplicar no local.</p>
+<label>Mensagem da publicação</label><textarea id="msg" placeholder="O que você quer publicar/mudar?"></textarea>
+<label>Versão</label><input id="versao" value="3.0.0">
+<button onclick="pedir()">📨 Enviar pedido de confirmação</button>
+<button class="sec" onclick="baixarPedido()">⬇ Baixar pedidos.json</button>
+<pre>K-O.D · K-FORJA gerar "app" K-LONE clonar-recriar K-OMEGA executar K-ALFA guardar-fonte</pre>
+<h2>IAs KORVIL (com K-LONE)</h2><div class="ias"><a class="ia" href="https://github.com/korvil-app"><b>K-A.I</b><span>pensar/ideias</span></a><a class="ia" href="https://github.com/korvil-app"><b>K-B.D</b><span>lógica/dados</span></a><a class="ia" href="https://korvil-app.github.io/kor/"><b>K-O.R</b><span>visual/câmeras</span></a><a class="ia" href="https://github.com/korvil-app"><b>SISTEMA K</b><span>docs/serviços</span></a><a class="ia" href="https://korvil-app.github.io/ktp/"><b>K-TP</b><span>treinamento</span></a><a class="ia" href="https://github.com/korvil-app"><b>K-AFORTUNADO</b><span>finanças</span></a><a class="ia" href="https://github.com/korvil-app"><b>K-ALMA</b><span>saúde/beleza</span></a><a class="ia" href="https://korvil-app.github.io/sok/"><b>S.O.K.</b><span>sistema operacional</span></a><a class="ia" href="https://github.com/korvil-app"><b>Alfa</b><span>fonte/backup</span></a><a class="ia" href="https://korvil-app.github.io/omega/"><b>Ômega</b><span>executa/conclui</span></a><a class="ia" href="https://korvil-app.github.io/forja/"><b>Forja</b><span>gera/constrói</span></a><a class="ia" href="https://github.com/korvil-app"><b>K.L</b><span>loja/vendas</span></a><a class="ia" href="https://github.com/korvil-app"><b>K-OMFOME</b><span>comida</span></a><a class="ia" href="https://korvil-app.github.io/konversa/"><b>K-ONVERSA</b><span>voz/conversa</span></a><a class="ia" href="https://github.com/korvil-app"><b>K-EDITOR</b><span>imagem/vídeo</span></a><a class="ia" href="https://korvil-app.github.io/klone/"><b>K-LONE</b><span>clona/recria</span></a><a class="ia" href="https://korvil-app.github.io/kod/"><b>K-O.D</b><span>linguagem K</span></a></div></section>
+
+<section class="panel"><h2>🔑 Token e API (só neste aparelho)</h2>
+<label>Token do GitHub (campo grande — cole aqui)</label>
+<div class="row"><input id="token" type="password" autocomplete="off" placeholder="github_pat_... ou ghp_..."><button class="sec" style="flex:0 0 90px" onclick="tog('token')">Mostrar</button></div>
+<label>Chave de API da IA (opcional)</label>
+<div class="row"><input id="apikey" type="password" autocomplete="off" placeholder="chave da API"><button class="sec" style="flex:0 0 90px" onclick="tog('apikey')">Mostrar</button></div>
+<button onclick="salvarChaves()">Salvar só neste aparelho</button>
+<p>Token/chave ficam no armazenamento local deste aparelho. Nunca são enviados para o repositório público.</p>
+<h2>Histórico de versões</h2><button class="sec" onclick="historico(HIST_URL)">Ver histórico</button><div id="hist"></div>
+<h2>Registro</h2><div id="log"></div></section></main>
+<script>const SW_PATH="sw.js";
+const $=id=>document.getElementById(id);
+function log(m){$("log").textContent+=m+"\n"}
+function tog(id){const e=$(id);e.type=e.type==="password"?"text":"password"}
+function salvarChaves(){localStorage.setItem("korvil-token",$("token").value.trim());localStorage.setItem("forja-api-key",$("apikey").value.trim());log("Chaves salvas SÓ neste aparelho (nunca vão pro repo).")}
+function carregarChaves(){$("token").value=localStorage.getItem("korvil-token")||"";$("apikey").value=localStorage.getItem("forja-api-key")||""}
+const b64=s=>btoa(unescape(encodeURIComponent(s))), ub64=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+async function ghGet(repo,path){const t=$("token").value.trim();const r=await fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{headers:t?{Authorization:"Bearer "+t}:{}});if(r.status===404)return null;if(!r.ok)throw new Error("GitHub GET "+r.status);return r.json()}
+async function ghPut(repo,path,conteudo,msg){const t=$("token").value.trim();if(!t)throw new Error("Cole o token do GitHub no campo grande acima (fica só no aparelho).");
+ const atual=await ghGet(repo,path);const body={message:msg,content:b64(conteudo)};if(atual&&atual.sha)body.sha=atual.sha;
+ const r=await fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{method:"PUT",headers:{Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok)throw new Error("GitHub PUT "+r.status+" "+(await r.text()).slice(0,200));return r.json()}
+async function historico(url){try{const r=await fetch(url+"?t="+Date.now());const j=await r.json();
+ $("hist").innerHTML=j.versoes.map(v=>`<div class="pedido"><b>v${v.versao}</b> — ${v.data}<br>${v.mensagem}<br><small>${v.modo||""}</small></div>`).join("")}
+ catch(e){$("hist").textContent="Não consegui ler o histórico agora: "+e.message}}
+let deferred=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;const b=$("instalar");if(b)b.textContent="⬇ Instalar app"});
+async function instalar(){if(deferred){deferred.prompt();const c=await deferred.userChoice;log("Instalação: "+c.outcome);deferred=null}
+ else log("Se o botão não abriu a instalação: o navegador ainda não liberou (precisa abrir pelo link https e usar um pouco) ou já está instalado. Sem 3 pontinhos: volte aqui e toque de novo.")}
+if("serviceWorker" in navigator)navigator.serviceWorker.register(SW_PATH).catch(()=>{});
+carregarChaves();
+
+const HIST_URL="programa/historico.json";
+function novoPedido(){return{id:"p"+Date.now(),data:new Date().toISOString(),origem:"celular/link-direto",mensagem:$("msg").value.trim()||"(sem mensagem)",versao:$("versao").value.trim(),status:"aguardando"}}
+async function pedir(){try{salvarChaves();const p=novoPedido();const atual=await ghGet("korvil-app/forja","programa/pedidos.json");
+ let j={pedidos:[]};if(atual)j=JSON.parse(ub64(atual.content));j.pedidos.push(p);
+ await ghPut("korvil-app/forja","programa/pedidos.json",JSON.stringify(j,null,2),"FORJA pedido de confirmacao v"+p.versao+": "+p.mensagem.slice(0,60));
+ log("Pedido gravado em programa/pedidos.json. No computador: Sim/Não para aplicar no local.");}catch(e){log("Erro: "+e.message+" — use Baixar pedidos.json.")}}
+function baixarPedido(){const j={pedidos:[novoPedido()]};const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:"application/json"}));a.download="pedidos.json";a.click();
+ log("pedidos.json baixado: coloque na pasta programa/ do computador.")}
+historico(HIST_URL);
+</script></body></html>

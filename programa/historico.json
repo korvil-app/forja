@@ -1,0 +1,16 @@
+{
+  "versoes": [
+    {
+      "versao": "3.0.0",
+      "data": "2026-12-14",
+      "mensagem": "3 modos conectados: app celular instalável, programa do computador (local principal, commit direto, Sim/Não p/ pedidos) e link direto; histórico e pedidos; evolução 30 itens; K-LONE nas listas.",
+      "modo": "celular+computador+link"
+    },
+    {
+      "versao": "2.x",
+      "data": "2026-12-14",
+      "mensagem": "Programa/app corrigido instalável em programa/app/ e página inicial.",
+      "modo": "computador"
+    }
+  ]
+}

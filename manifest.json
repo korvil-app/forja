@@ -5,10 +5,11 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "theme_color": "#050b14",
-  "background_color": "#050b14",
+  "orientation": "any",
+  "theme_color": "#0d0503",
+  "background_color": "#0d0503",
   "lang": "pt-BR",
+  "description": "Forja KORVIL: gera e constrói apps e programas. 3 modos conectados.",
   "icons": [
     {
       "src": "icon.svg",
