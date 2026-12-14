@@ -29,6 +29,14 @@ main{flex:1;width:100%;max-width:900px;margin:0 auto;padding:28px 18px;display:f
 footer{border-top:1px solid #1e293b;padding:14px 18px;color:#8fa3bd;font-size:13px;text-align:center}
 footer a{color:#f97316}
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#050b14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Forja">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
 <header>
@@ -65,5 +73,6 @@ footer a{color:#f97316}
   </div>
 </main>
 <footer>Repositório: <a href="https://github.com/korvil-app/forja">github.com/korvil-app/forja</a> · KORVIL — Alfa → Trindade → Ômega</footer>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
