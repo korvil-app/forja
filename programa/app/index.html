@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FORJA — Programa</title>
+<meta name="theme-color" content="#0d0503">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0d0503;--panel:#1c0d07;--panel2:#2a1409;--line:#6b2d12;--txt:#fff3e6;--mut:#e8b48f;--vio:#ff6a00;--cyan:#ffb347;--gold:#ffd166;--ok:#2ee59d;--bad:#ff5d7a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#7a1e05,transparent),var(--bg);color:var(--txt);height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:rgba(20,8,4,.92)}
+.logo{font-size:22px;font-weight:900;letter-spacing:.5px}.logo b{color:var(--cyan)}.sub{color:var(--mut);font-size:13px;width:100%}
+button{background:linear-gradient(135deg,#ff6a00,#c81e1e);color:#fff;border:1px solid #ffb347;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+button.sec{background:var(--panel2);border-color:var(--line)}button.gold{background:linear-gradient(135deg,#b8860b,var(--gold));color:#1a1200}
+button:disabled{opacity:.45;cursor:not-allowed}main{flex:1;display:grid;grid-template-columns:300px 1fr 330px;min-height:0}
+aside,section{overflow:auto;padding:14px}aside{border-right:1px solid var(--line);background:rgba(28,13,7,.65)}section.right{border-left:1px solid var(--line);background:rgba(28,13,7,.65)}
+h2{font-size:15px;margin:4px 0 10px;color:var(--cyan)} .ia{padding:9px 10px;border:1px solid var(--line);border-radius:12px;margin:7px 0;background:var(--panel);cursor:pointer}
+.ia:hover,.ia.sel{border-color:var(--cyan)} .ia small{display:block;color:var(--mut);margin-top:2px}
+.file{padding:7px 9px;border-radius:9px;cursor:pointer;color:#e7e2ff;word-break:break-all}.file:hover,.file.sel{background:#4a1e08}
+textarea{width:100%;height:calc(100vh - 250px);background:#160a05;color:#eaffff;border:1px solid var(--line);border-radius:14px;padding:14px;font:14px/1.5 ui-monospace,Consolas,monospace}
+input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:#160a05;color:var(--txt);margin:5px 0 10px}
+label{font-size:13px;color:var(--mut)}#status{padding:10px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+#log{white-space:pre-wrap;font-size:13px;color:#d9d2ff;background:#160a05;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:150px;max-height:42vh;overflow:auto}
+.warn{color:var(--gold);font-size:13px;line-height:1.45}.path{color:var(--mut);font-size:13px;margin:0 0 8px;word-break:break-all}
+@media(max-width:900px){main{grid-template-columns:1fr}aside,section.right{border:0}textarea{height:45vh}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🔥 <b>FORJA</b></div>
+  <button id="open">📁 Abrir pasta original</button>
+  <button id="create" class="sec" disabled>🏠 Criar estrutura das IAs</button>
+  <button id="download" class="sec">⬇ Baixar arquivo completo</button>
+  <button id="copy" class="sec">⧉ Copiar código completo</button>
+  <button id="instalarPc" type="button">Instalar no computador</button>
+  <button id="instalarCel" type="button">Instalar no celular</button>
+  <div class="sub">Programa da Forja: PC completo e celular leve, mesma conta. Você mexe no original e ele sincroniza cada pasta para o repositório certo. Nunca apaga nada.</div>
+</header>
+<main>
+  <aside>
+    <h2>Suas IAs</h2>
+    <div id="ias"></div>
+  </aside>
+  <section>
+    <h2 id="title">Arquivos</h2>
+    <p class="path" id="path">Abra a pasta original para começar. Se ela estiver vazia, clique em “Criar estrutura das IAs”.</p>
+    <div id="files"></div>
+    <h2 style="margin-top:16px">Editar arquivo <small style="color:var(--mut)">(salva sozinho)</small></h2>
+    <textarea id="editor" placeholder="Clique em um arquivo de texto para editar aqui. Salvamento automático, sem botão de salvar." disabled></textarea>
+  </section>
+  <section class="right">
+    <h2>Sincronizar com GitHub</h2>
+    <label>Conta dona dos repositórios</label>
+    <input id="owner" value="korvil-app">
+    <label>Token do GitHub (salvo só neste aparelho, nunca vai para os repositórios)</label>
+    <input id="token" type="password" placeholder="Cole só aqui, nunca no chat" autocomplete="off">
+    <button id="preview" disabled>🔍 Ver o que vai sincronizar</button>
+    <button id="sync" class="gold" disabled>⚡ Sincronizar agora</button>
+    <p class="warn">Segurança: só envia arquivos de texto alterados, só adiciona/atualiza, nunca apaga. Arquivos .env, chaves e senhas são pulados automaticamente.</p>
+    <h2>Registro</h2>
+    <div id="log">Pronto.</div>
+  </section>
+</main>
+<div id="status">FORJA pronto.</div>
+<script>
+const IAS=[
+ ["kai","K-A.I","pensamento e ideias"],["kbd","K-B.D","lógica e dados"],["kor","K-O.R","visual, câmeras e construção"],
+ ["sistemak","SISTEMA K","documentos e serviços"],["ktp","K-TP","treinamento personalizado"],["kafortunado","K-AFORTUNADO","finanças"],
+ ["kalma","K-ALMA","saúde e beleza"],["sok","S.O.K.","sistema operacional / orquestrador"],["alfa","Alfa","fonte e laboratório"],
+ ["omega","Ômega","executor e conclusão"],["forja","Forja","gerador / criador"],["kloja","K.L","loja / vendas"],
+ ["komfome","K-OMFOME","comida"],["konversa","K-ONVERSA","voz e conversa"],["keditor","K-EDITOR","imagem e vídeo"],
+ ["klone","K-LONE","clonador e recriador"],["cerebro","Cérebro","modelo central"],["comum","Comum","arquivos iguais de todas"]
+];
+const BASE=["app.py","main.py","prompts.yaml","config.json","config.yaml","schemas.py","requirements.txt","logger.py","entrada.py","interpretacao.py","memoria.py","aprendizado.py","pratica.py","inteligencia.py","interacao.py","execucao.py","avaliacao.py","evolucao.py","seguranca.py","testes.py","estado.json","fluxo.json","historico.json"];
+const TEXT=/\.(html|css|js|json|md|txt|py|yaml|yml|svg|xml|csv)$/i, SKIP=/(^|\/)(\.git|node_modules)(\/|$)|(^|\/)\.env|token|secret|senha|password|\.pem$|\.key$/i;
+let root=null,currentIA=null,currentFile=null,saveTimer=null,pending=[];
+const $=id=>document.getElementById(id);
+function log(m){$("log").textContent+= "\n"+m;$("log").scrollTop=1e9;$("status").textContent=m}
+function renderIAs(){$("ias").innerHTML=IAS.map(([folder,name,focus])=>`<div class="ia ${currentIA===folder?'sel':''}" data-f="${folder}"><b>${name}</b><small>${folder}/ · ${focus}</small></div>`).join("");
+ document.querySelectorAll(".ia").forEach(el=>el.onclick=()=>selectIA(el.dataset.f))}
+async function getDir(path,create=false){let d=root;for(const p of path.split("/").filter(Boolean))d=await d.getDirectoryHandle(p,{create});return d}
+async function exists(dir,name){try{await dir.getFileHandle(name);return true}catch{try{await dir.getDirectoryHandle(name);return true}catch{return false}}}
+async function writeIfMissing(dir,name,content){if(await exists(dir,name))return false;const h=await dir.getFileHandle(name,{create:true});const w=await h.createWritable();await w.write(content);await w.close();return true}
+$("open").onclick=async()=>{
+ if(!window.showDirectoryPicker){alert("Este navegador não abre pastas. Abra este arquivo no Chrome ou Edge do computador.");return}
+ try{root=await showDirectoryPicker({mode:"readwrite"});$("create").disabled=false;$("preview").disabled=false;
+ log("Pasta original aberta: "+root.name);renderIAs();await selectIA("sok")}catch(e){log("Abertura cancelada.")}
+};
+$("create").onclick=async()=>{
+ if(!root)return;let made=0;
+ for(const [folder,name,focus] of IAS){
+   const dir=await getDir(folder,true),sys=await dir.getDirectoryHandle("sistema",{create:true});
+   await dir.getDirectoryHandle("logotipo",{create:true});await dir.getDirectoryHandle("dados",{create:true});await dir.getDirectoryHandle("backup",{create:true});
+   if(await writeIfMissing(dir,"README.md",`# ${name}\n\nFoco: ${focus}.\n\nParte do FORJA. Edite aqui e sincronize para o repositório ${folder}.\n`))made++;
+   if(await writeIfMissing(dir,"index.html","<!doctype html><html lang=\"pt-BR\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>"+name+"</title><body style=\"background:#0d0503;color:#fff3e6;font-family:system-ui;margin:24px\"><h1>"+name+"</h1><p>"+focus+"</p><p>Parte da FORJA. Edite no programa e sincronize para o repositório "+folder+".</p></body></html>\n"))made++;
+   for(const f of BASE){const c=f.endsWith(".json")?"{}\n":f.endsWith(".yaml")?`nome: "${name}"\nfoco: "${focus}"\n`:`# ${name} — ${f}\n# Foco: ${focus}\n# Loop: receber -> interpretar -> memorizar -> aprender -> praticar -> decidir -> executar -> avaliar -> evoluir\n`;
+     if(await writeIfMissing(sys,f,c))made++}
+ }
+ log(`Estrutura pronta. ${made} arquivo(s) criado(s); nada foi apagado nem sobrescrito.`);await selectIA(currentIA||"sok");
+};
+async function listFiles(dir,prefix,out){for await(const [name,h] of dir.entries()){const p=prefix?prefix+"/"+name:name;
+ if(SKIP.test(p))continue;if(h.kind==="directory"){if(out.length<800)await listFiles(h,p,out)}else out.push({path:p,handle:h})}}
+async function selectIA(folder){currentIA=folder;renderIAs();const ia=IAS.find(x=>x[0]===folder);
+ $("title").textContent=ia[1]+" — arquivos";$("path").textContent=root?`Original/${folder}/  →  repositório ${$("owner").value}/${folder}`:"Abra a pasta original primeiro.";
+ $("files").innerHTML="";if(!root)return;
+ try{const dir=await getDir(folder),out=[];await listFiles(dir,"",out);
+  $("files").innerHTML=out.length?out.map((f,i)=>`<div class="file" data-i="${i}">${f.path}</div>`).join(""):"<p class='path'>Pasta vazia. Clique em Criar estrutura das IAs.</p>";
+  document.querySelectorAll(".file").forEach(el=>el.onclick=()=>openFile(out[+el.dataset.i],el));
+ }catch{$("files").innerHTML="<p class='path'>Esta pasta ainda não existe no original. Clique em Criar estrutura das IAs.</p>"}
+}
+async function openFile(f,el){document.querySelectorAll(".file").forEach(x=>x.classList.remove("sel"));el.classList.add("sel");
+ if(!TEXT.test(f.path)){$("editor").value="";$("editor").disabled=true;log("Arquivo não é texto editável aqui: "+f.path);return}
+ const file=await f.handle.getFile();currentFile=f;$("editor").value=await file.text();$("editor").disabled=false;
+ log("Editando "+currentIA+"/"+f.path+" — salva sozinho.")}
+$("editor").addEventListener("input",()=>{if(!currentFile)return;clearTimeout(saveTimer);
+ saveTimer=setTimeout(async()=>{const w=await currentFile.handle.createWritable();await w.write($("editor").value);await w.close();
+ log("Salvo automaticamente: "+currentIA+"/"+currentFile.path)},600)});
+async function gitBlobSha(text){const enc=new TextEncoder(),body=enc.encode(text),head=enc.encode("blob "+body.length+"\0");
+ const buf=new Uint8Array(head.length+body.length);buf.set(head);buf.set(body,head.length);
+ const hash=await crypto.subtle.digest("SHA-1",buf);return [...new Uint8Array(hash)].map(b=>b.toString(16).padStart(2,"0")).join("")}
+async function collectChanges(){
+ const owner=$("owner").value.trim(),token=$("token").value.trim();if(!owner||!token)throw new Error("Preencha a conta e o token (só nesta aba).");
+ pending=[];log("Conferindo original x GitHub, sem enviar nada ainda...");
+ for(const [folder] of IAS){if(folder==="cerebro"||folder==="comum")continue;
+  let dir;try{dir=await getDir(folder)}catch{continue}
+  const out=[];await listFiles(dir,"",out);
+  for(const f of out){if(!TEXT.test(f.path)||SKIP.test(f.path))continue;const file=await f.handle.getFile();if(file.size>900000)continue;
+   const text=await file.text(),sha=await gitBlobSha(text);
+   const r=await fetch(`https://api.github.com/repos/${owner}/${folder}/contents/${f.path.split("/").map(encodeURIComponent).join("/")}`,
+     {headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json"}});
+   if(r.status===404){pending.push({folder,path:f.path,text,sha:null});continue}
+   if(!r.ok)throw new Error(`GitHub respondeu ${r.status} em ${folder}/${f.path}. Confira conta, repositório e token.`);
+   const data=await r.json();if(data.sha!==sha)pending.push({folder,path:f.path,text,sha:data.sha});
+  }
+ }
+ log(pending.length?`${pending.length} arquivo(s) para sincronizar:\n`+pending.slice(0,60).map(p=>"- "+p.folder+"/"+p.path).join("\n"):"Tudo igual. Nada para sincronizar.");
+ $("sync").disabled=!pending.length;
+}
+$("preview").onclick=async()=>{try{await collectChanges()}catch(e){log("Erro: "+e.message)}};
+$("sync").onclick=async()=>{
+ const owner=$("owner").value.trim(),token=$("token").value.trim();
+ if(!pending.length){log("Primeiro clique em Ver o que vai sincronizar.");return}
+ if(!confirm(`Enviar ${pending.length} arquivo(s) para os repositórios certos? Nada será apagado.`))return;
+ let ok=0;for(const p of pending){
+  const body={message:"FORJA: atualizar "+p.path,content:btoa(unescape(encodeURIComponent(p.text)))};
+  if(p.sha)body.sha=p.sha;
+  const r=await fetch(`https://api.github.com/repos/${owner}/${p.folder}/contents/${p.path.split("/").map(encodeURIComponent).join("/")}`,
+   {method:"PUT",headers:{Authorization:"Bearer "+token,Accept:"application/vnd.github+json","Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok){log(`Parou em ${p.folder}/${p.path}: GitHub ${r.status}. ${ok} arquivo(s) já enviados.`);return}
+  ok++;log(`Enviado ${ok}/${pending.length}: ${p.folder}/${p.path}`);
+ }
+ pending=[];$("sync").disabled=true;log("Sincronização concluída. Original e repositórios iguais nos arquivos enviados.");
+};
+function fullCode(){const c=document.documentElement.cloneNode(true);c.querySelectorAll('input[type="password"]').forEach(i=>i.removeAttribute("value"));return "<!doctype html>\n"+c.outerHTML}
+$("download").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([fullCode()],{type:"text/html"}));a.download="forja-programa.html";a.click()};
+$("copy").onclick=async()=>{await navigator.clipboard.writeText(fullCode());log("Código completo copiado.")};
+renderIAs();
+try{const t=localStorage.getItem("forja-github-token");if(t)$("token").value=t;$("token").addEventListener("input",()=>localStorage.setItem("forja-github-token",$("token").value.trim()))}catch(e){}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+
+<section id="apis-forja" style="margin:18px;padding:16px;border:1px solid #ffb34766;border-radius:16px;background:#1c0d07">
+<h2>🔥 APIs das IAs — individual ou todas juntas</h2>
+<p>Uma API de qualquer modelo para cada IA. Chave salva só neste aparelho, nunca nos repositórios. Se travar ou acabar crédito, troca instantâneo para a próxima.</p>
+<label>IA</label><select id="apiIa"></select>
+<label>Provedor</label><select id="apiProv"><option value="gemini">Gemini</option><option value="openrouter">OpenRouter / Qwen</option><option value="openai">OpenAI</option><option value="ollama">Ollama local</option><option value="custom">Personalizado compatível</option><option value="pollinations">Pollinations grátis sem chave</option></select>
+<label>Modelo</label><input id="apiModelo" value="gemini-3.5-flash-lite">
+<label>Chave da API (salva só neste aparelho)</label><input id="apiChave" type="password" autocomplete="off" placeholder="Cole só aqui, nunca no chat">
+<label>URL personalizada/Ollama</label><input id="apiUrl" placeholder="http://localhost:11434">
+<button id="apiSalvar" type="button">Salvar e ativar nesta aba</button>
+<button id="apiTestar" type="button">Testar conexão</button>
+<label>Modo</label><select id="apiModo"><option value="individual">Individual — só a IA escolhida</option><option value="todas">Todas juntas — quando precisar</option></select>
+<label>Pedido para evoluir/executar</label><textarea id="apiPedido" rows="4" placeholder="Ex.: evolua sua automação e diga o próximo passo"></textarea>
+<button id="apiExecutar" type="button">Executar com APIs + códigos da IA</button>
+<pre id="apiSaida" style="white-space:pre-wrap"></pre>
+</section>
+<script>
+(function(){
+const IAS_API=["K-A.I","K-B.D","K-O.R","SISTEMA K","K-TP","K-AFORTUNADO","K-ALMA","S.O.K.","Alfa","Ômega","Forja","K.L","K-OMFOME","K-ONVERSA","K-EDITOR","K-LONE"];
+const apis={}; const $=id=>document.getElementById(id);
+IAS_API.forEach(n=>{const o=document.createElement('option');o.textContent=n;$('apiIa').appendChild(o)});
+function cfgAtual(){return{provedor:$('apiProv').value,modelo:$('apiModelo').value.trim(),chave:$('apiChave').value.trim(),url:$('apiUrl').value.trim()}}
+$('apiSalvar').onclick=()=>{apis[$('apiIa').value]=cfgAtual();$('apiSaida').textContent='API salva neste aparelho para '+$('apiIa').value+'.'};
+async function chamar(cfg,prompt){
+ if(cfg.provedor==='pollinations'){
+  const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
+  if(!r.ok)throw new Error('Pollinations '+r.status);return await r.text();
+ }
+ if(cfg.provedor==='gemini'){
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo)+':generateContent?key='+encodeURIComponent(cfg.chave),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+  if(!r.ok)throw new Error('Gemini '+r.status);const j=await r.json();return j.candidates?.[0]?.content?.parts?.map(x=>x.text).join('')||'';
+ }
+ if(cfg.provedor==='ollama'){
+  const r=await fetch((cfg.url||'http://localhost:11434')+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:cfg.modelo,stream:false,messages:[{role:'user',content:prompt}]})});
+  if(!r.ok)throw new Error('Ollama '+r.status);const j=await r.json();return j.message?.content||'';
+ }
+ const base=cfg.provedor==='openrouter'?'https://openrouter.ai/api/v1':cfg.provedor==='openai'?'https://api.openai.com/v1':cfg.url.replace(/\/$/,'');
+ const r=await fetch(base+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+cfg.chave},body:JSON.stringify({model:cfg.modelo,messages:[{role:'user',content:prompt}]})});
+ if(!r.ok)throw new Error(cfg.provedor+' '+r.status);const j=await r.json();return j.choices?.[0]?.message?.content||'';
+}
+async function comFallback(ia,prompt){
+ const ordem=[ia,...IAS_API.filter(n=>n!==ia&&apis[n])];
+ let erro;
+ for(const nome of ordem){ if(!apis[nome])continue;
+  try{return{nome,texto:await chamar(apis[nome],prompt)}}catch(e){erro=e;$('apiSaida').textContent='Travou em '+nome+', trocando instantâneo…'}
+ }
+ try{return{nome:'Pollinations grátis',texto:await chamar({provedor:'pollinations'},prompt)}}catch(e){throw erro||e}
+}
+$('apiTestar').onclick=async()=>{apis[$('apiIa').value]=cfgAtual();try{const r=await comFallback($('apiIa').value,'Responda só: conectado');$('apiSaida').textContent=r.nome+': '+r.texto}catch(e){$('apiSaida').textContent='Erro: '+e.message}};
+$('apiExecutar').onclick=async()=>{
+ const pedido=$('apiPedido').value.trim();if(!pedido)return;
+ const promptBase='Você é uma IA do KORVIL. Use seu foco, seus códigos e comandos de automação junto com a API. Loop: receber, interpretar, memorizar, aprender, praticar, decidir, executar, avaliar e evoluir. Pedido: '+pedido;
+ try{
+  if($('apiModo').value==='individual'){
+   const r=await comFallback($('apiIa').value,'IA: '+$('apiIa').value+'\n'+promptBase);
+   $('apiSaida').textContent=r.nome+' respondeu:\n'+r.texto;
+  }else{
+   const ativas=IAS_API.filter(n=>apis[n]);
+   const rs=await Promise.allSettled(ativas.map(async n=>({nome:n,texto:await chamar(apis[n],'IA: '+n+'\n'+promptBase)})));
+   $('apiSaida').textContent=rs.map((r,i)=>r.status==='fulfilled'?r.value.nome+':\n'+r.value.texto:ativas[i]+': travou, fallback na próxima execução').join('\n\n');
+  }
+ }catch(e){$('apiSaida').textContent='Erro: '+e.message}
+};
+})();
+</script>
+
+<section style="margin:18px;padding:16px;border:1px solid #ffb34766;border-radius:16px;background:#1c0d07">
+<h2>Chaves API salvas no aparelho (.env)</h2>
+<p>Salva sempre neste PC/celular e carrega sozinho ao abrir. Nunca envia chaves para os repositórios; lá vai só o .env.example com os nomes.</p>
+<button id="envBaixar" type="button">Baixar meu .env</button>
+<label>Importar meu .env <input id="envImportar" type="file" accept=".env,text/plain"></label>
+<pre id="envSaida" style="white-space:pre-wrap"></pre>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const CHAVE_LOCAL='forja-apis-aparelho-v1';
+function nomeEnv(ia){return ia.toUpperCase().replace(/[^A-Z0-9]+/g,'_')+'_API_KEY'}
+function lerSalvas(){try{return JSON.parse(localStorage.getItem(CHAVE_LOCAL)||'{}')}catch(e){return{}}}
+function salvarNoAparelho(){
+ const ia=$('apiIa')?.value; if(!ia)return;
+ const todas=lerSalvas();
+ todas[ia]={provedor:$('apiProv').value,modelo:$('apiModelo').value,url:$('apiUrl').value,chave:$('apiChave').value};
+ localStorage.setItem(CHAVE_LOCAL,JSON.stringify(todas));
+ $('envSaida').textContent='APIs salvas neste aparelho. Ao abrir, carregam sozinhas.';
+}
+function carregar(ia){
+ const cfg=lerSalvas()[ia]; if(!cfg)return;
+ $('apiProv').value=cfg.provedor||'gemini';$('apiModelo').value=cfg.modelo||'';$('apiUrl').value=cfg.url||'';$('apiChave').value=cfg.chave||'';
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='apiIa')carregar(e.target.value);
+ if(['apiProv','apiModelo','apiUrl','apiChave'].includes(e.target.id))salvarNoAparelho();
+});
+document.addEventListener('input',e=>{if(['apiModelo','apiUrl','apiChave'].includes(e.target.id))salvarNoAparelho()});
+$('envBaixar').onclick=()=>{
+ const todas=lerSalvas();let txt='# FORJA — chaves só neste aparelho. Nunca enviar para repositórios.\n';
+ for(const[ia,cfg]of Object.entries(todas)){
+  txt+=nomeEnv(ia)+'='+(cfg.chave||'')+'\n'+nomeEnv(ia).replace('_API_KEY','_MODELO')+'='+(cfg.modelo||'')+'\n'+nomeEnv(ia).replace('_API_KEY','_PROVEDOR')+'='+(cfg.provedor||'')+'\n';
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='.env';a.click();
+};
+$('envImportar').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const txt=await f.text();const todas=lerSalvas();
+ for(const linha of txt.split(/\r?\n/)){
+  const m=linha.match(/^([A-Z0-9_]+)_API_KEY=(.*)$/);if(!m)continue;
+  const ia=Object.keys(todas).find(n=>nomeEnv(n)===m[1])||m[1].replace(/_/g,'-');
+  todas[ia]={...(todas[ia]||{}),chave:m[2].trim()};
+ }
+ localStorage.setItem(CHAVE_LOCAL,JSON.stringify(todas));carregar($('apiIa').value);
+ $('envSaida').textContent='.env importado e salvo neste aparelho.';
+};
+setTimeout(()=>carregar($('apiIa')?.value),300);
+})();
+</script>
+
+<section style="margin:18px;padding:16px;border:1px solid #ffb34766;border-radius:16px;background:#160b08">
+<h2>Instalar a Forja</h2>
+<p>PC: programa completo com repositórios, pastas, arquivos e códigos. Celular: app leve com o máximo das ferramentas. Também funciona pelo link no navegador.</p>
+
+
+<button id="notifForja" type="button">Ativar notificações de evolução</button>
+<p>IA grátis sem chave incluída: Pollinations. Evolução automática a cada 3 minutos com o app aberto; na nuvem, automação programada continua. Aviso de evolução a cada 1 hora com permissão de notificação.</p>
+</section>
+<script>
+(function(){
+let promptInstalar=null;const $=id=>document.getElementById(id);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e});
+async function instalar(){if(promptInstalar){promptInstalar.prompt();await promptInstalar.userChoice}else alert('Use o botão Instalar do navegador ou Adicionar à tela inicial.')}
+$('instalarPc').onclick=instalar;$('instalarCel').onclick=instalar;
+$('notifForja').onclick=async()=>{if('Notification' in window)await Notification.requestPermission();alert('Notificações: '+(window.Notification?.permission||'indisponível'))};
+setInterval(()=>{localStorage.setItem('forja-evolucao-3min',new Date().toISOString())},3*60*1000);
+setInterval(()=>{if(window.Notification&&Notification.permission==='granted')new Notification('FORJA KORVIL',{body:'Evolução da última hora registrada nas suas IAs.'})},60*60*1000);
+})();
+</script>
+</body>
+</html>

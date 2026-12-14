@@ -1,0 +1,7 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORJA — Programa</title><link rel="icon" href="../icon.svg"><style>body{margin:0;background:#12060a;color:#fff;font-family:system-ui;text-align:center;padding:28px}img{width:150px;height:150px;object-fit:contain}h1{color:#ff8c1a}.botoes{display:grid;gap:14px;max-width:520px;margin:24px auto}a,button{display:block;padding:18px;border-radius:16px;border:1px solid #ff8c1a;background:linear-gradient(135deg,#ff6a00,#b91c1c);color:#fff;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}</style></head><body>
+<img src="../icon.svg" alt="Logotipo da Forja"><h1>🔥 FORJA — Programa</h1>
+<p>A máquina geradora do KORVIL. Três modos conectados na mesma conta, só para você.</p>
+<div class="botoes"><button id="pc">Instalar programa no computador</button><button id="cel">Instalar APP no celular</button><a href="app/">Abrir direto no link</a></div>
+<p>Direto no link é o programa funcionando pelo navegador, sem instalar.</p>
+<script>let p=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e});async function instalar(){if(p){p.prompt()}else location.href='app/?instalar=1'}document.getElementById('pc').onclick=instalar;document.getElementById('cel').onclick=instalar;</script>
+</body></html>
