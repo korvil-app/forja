@@ -6,23 +6,23 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>:root{--bg:#0d0503;--card:#1a0d06;--line:#5a2a10;--txt:#fff3e6;--mut:#ffb27a;--acc:#ff6a00;--acc2:#ffd166}
 *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(900px 500px at 50% -10%,#3a1400,var(--bg));color:var(--txt);font-family:system-ui,Arial,sans-serif;overflow:hidden}
-header{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
-header img{width:44px;height:44px;border-radius:10px}h1{font-size:20px;margin:0}h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400}
-main{height:calc(100dvh - 65px);display:grid;gap:10px;padding:10px;overflow:hidden}
-.panel{background:rgba(26,13,6,.92);border:1px solid var(--line);border-radius:14px;padding:12px;overflow:auto;min-height:0}
-h2{font-size:15px;margin:0 0 8px;color:var(--acc2)}p{font-size:13px;color:var(--mut);line-height:1.45}
-button,.btn{display:inline-block;background:linear-gradient(180deg,#ff7a1a,#d94e00);color:#fff;border:0;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;margin:3px 2px}
+header{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}
+header img{width:34px;height:34px;border-radius:10px}h1{font-size:16px;margin:0}h1 small{display:block;font-size:12px;color:var(--mut);font-weight:400}
+main{height:calc(100dvh - 47px);display:grid;gap:8px;padding:8px;overflow:hidden}
+.panel{background:rgba(26,13,6,.92);border:1px solid var(--line);border-radius:12px;padding:9px;overflow:auto;min-height:0;min-width:0;scrollbar-width:thin}
+h2{font-size:13px;margin:0 0 5px;color:var(--acc2)}p{font-size:12px;color:var(--mut);line-height:1.45}
+button,.btn{display:inline-block;background:linear-gradient(180deg,#ff7a1a,#d94e00);color:#fff;border:0;border-radius:10px;padding:8px 11px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;margin:3px 2px}
 button.sec,.btn.sec{background:#2a1508;border:1px solid var(--line);color:var(--txt)}
 label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
-input,textarea,select{width:100%;background:#120702;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:16px}
-textarea{min-height:90px}.row{display:flex;gap:8px}.row>*{flex:1}
+input,textarea,select{width:100%;background:#120702;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:11px;font-size:15px}
+textarea{min-height:56px}.row{display:flex;gap:8px}.row>*{flex:1}
 .ias{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:7px}
 .ia{background:#241005;border:1px solid var(--line);border-radius:10px;padding:9px;color:var(--txt);text-decoration:none}.ia b{display:block;font-size:13px}.ia span{font-size:11px;color:var(--mut)}
 pre{background:#120702;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;overflow:auto;white-space:pre-wrap}
 #log{font-size:12px;color:var(--acc2);white-space:pre-wrap}.pedido{border:1px solid var(--line);border-radius:10px;padding:9px;margin:7px 0;font-size:13px}
-main{grid-template-columns:320px 1fr 340px}@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:auto 1fr 1fr}}</style></head>
+main{grid-template-columns:300px minmax(0,1fr) 320px;grid-template-rows:minmax(0,1fr)}@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}}.faixa{font-size:11px;color:var(--mut);text-align:center;padding:3px 8px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}main{height:calc(100dvh - 47px - 22px)}</style></head>
 <body><header><img src="icon.svg" alt="Forja"><h1>FORJA <small>programa computador (local principal) · v3.0.0</small></h1>
-<span style="flex:1"></span><button id="instalar" onclick="instalar()">⬇ Instalar app</button></header>
+<span style="flex:1"></span><button id="instalar" onclick="instalar()">⬇ Instalar app</button></header><div class="faixa">Local é principal · celular/link pede confirmação (Sim/Não no PC) · token só no aparelho</div>
 <main>
 <section class="panel"><h2>💻 Programa local (principal)</h2>
 <p>Este é o modo <b>computador</b>: painéis largos. Rodando local (<code>node servidor.mjs</code>) ou pelo link direto. Publicar daqui faz <b>commit direto</b> nos repos e atualiza link direto + app celular.</p>
