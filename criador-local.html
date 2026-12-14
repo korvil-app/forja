@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Criador Local</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root {
+        --bg: #f2f4f7;
+        --panel: #ffffff;
+        --panel-2: #e9edf2;
+        --ink: #131a24;
+        --muted: #5b6a7a;
+        --line: #d3dae2;
+        --accent: #0e7a5f;
+        --accent-ink: #ffffff;
+        --accent-soft: #d9f0e7;
+        --code-bg: #0f1620;
+        --code-ink: #d7e3ee;
+        --warn: #b45309;
+        --stage-on: #0e7a5f;
+        --stage-done: #2563eb;
+        --shadow: 0 1px 3px rgba(15, 25, 40, .12);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b0f14;
+          --panel: #131a23;
+          --panel-2: #1a232f;
+          --ink: #e6edf4;
+          --muted: #93a3b4;
+          --line: #2a3644;
+          --accent: #2fbf9b;
+          --accent-ink: #06231b;
+          --accent-soft: #123528;
+          --code-bg: #080d13;
+          --code-ink: #cfe0ee;
+          --warn: #f0a44a;
+          --stage-on: #2fbf9b;
+          --stage-done: #5b9cf5;
+          --shadow: 0 1px 3px rgba(0,0,0,.5);
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 15px;
+        line-height: 1.45;
+      }
+      .mono { font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+
+      /* ---------- Composer (topo) ---------- */
+      .composer {
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+        padding: 14px 16px 12px;
+      }
+      .composer h1 {
+        margin: 0 0 4px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -.01em;
+      }
+      .composer p.sub { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+      .composer-row { display: flex; gap: 8px; align-items: stretch; }
+      .composer textarea {
+        flex: 1 1 auto;
+        min-height: 52px;
+        max-height: 140px;
+        resize: vertical;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font: inherit;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .composer textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
+      .btn {
+        border: 1px solid var(--line);
+        background: var(--panel-2);
+        color: var(--ink);
+        border-radius: 10px;
+        padding: 8px 14px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 40px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        justify-content: center;
+      }
+      .btn:hover { filter: brightness(1.05); }
+      .btn:active { transform: translateY(1px); }
+      .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .btn.small { min-height: 36px; padding: 5px 10px; font-size: 13px; border-radius: 8px; }
+      .btn:disabled { opacity: .5; cursor: default; transform: none; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+      .chips span { font-size: 12.5px; color: var(--muted); align-self: center; }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 13px;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .chip:hover { border-color: var(--accent); }
+
+      /* ---------- Fluxo ---------- */
+      .flow {
+        display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+        padding: 10px 16px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+      }
+      .stage {
+        display: inline-flex; align-items: center; gap: 6px;
+        border: 1.5px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: 13px; font-weight: 700;
+        color: var(--muted);
+        background: var(--bg);
+        transition: all .25s ease;
+      }
+      .stage .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); flex: none; }
+      .stage small { font-weight: 500; font-size: 11px; }
+      .stage.on { border-color: var(--stage-on); color: var(--ink); background: var(--accent-soft); }
+      .stage.on .dot { background: var(--stage-on); animation: pulse 0.8s ease-in-out infinite alternate; }
+      .stage.done { border-color: var(--stage-done); color: var(--ink); }
+      .stage.done .dot { background: var(--stage-done); }
+      .flow .arrow { color: var(--muted); font-size: 12px; }
+      .flow .pct { margin-left: auto; font-weight: 700; font-size: 13px; color: var(--muted); }
+      @keyframes pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(1.45); opacity: 1; } }
+      .progressbar { height: 5px; background: var(--panel-2); }
+      .progressbar > div { height: 100%; width: 0%; background: var(--accent); transition: width .3s ease; }
+
+      /* ---------- Grade 3 telas ---------- */
+      .grid {
+        display: grid;
+        grid-template-columns: 290px minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 0;
+        align-items: stretch;
+      }
+      .col { padding: 12px; min-width: 0; }
+      .col + .col { border-left: 1px solid var(--line); }
+      .col h2 {
+        margin: 0 0 8px; font-size: 12px; font-weight: 700;
+        text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+        display: flex; align-items: center; gap: 8px;
+      }
+      .col h2 .spacer { flex: 1; }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 10px;
+      }
+
+      /* Árvore de arquivos */
+      .tree { font-size: 14px; }
+      .tree ul { list-style: none; margin: 0; padding-left: 16px; }
+      .tree > ul { padding-left: 0; }
+      .tree li { margin: 1px 0; }
+      .node {
+        display: flex; align-items: center; gap: 7px;
+        width: 100%; text-align: left;
+        background: none; border: none; color: var(--ink);
+        padding: 6px 8px; border-radius: 8px; cursor: pointer;
+        font: inherit; font-size: 14px; min-height: 36px;
+      }
+      .node:hover { background: var(--panel-2); }
+      .node.sel { background: var(--accent-soft); font-weight: 700; }
+      .node .ic { flex: none; width: 18px; text-align: center; }
+      .node .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .node .tag { margin-left: auto; font-size: 10.5px; color: var(--muted); flex: none; }
+      .empty-note { color: var(--muted); font-size: 13.5px; padding: 8px 4px; }
+      .stats { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: var(--muted); }
+      .stats b { color: var(--ink); font-size: 16px; }
+      .dl-row { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+      /* Console + editor */
+      .console {
+        background: var(--code-bg); color: var(--code-ink);
+        border-radius: 12px; padding: 10px 12px;
+        height: 168px; overflow-y: auto;
+        font-size: 12.5px; line-height: 1.55;
+        margin-bottom: 10px;
+      }
+      .console .t { color: #7d8fa3; }
+      .console .ok { color: #4ade80; }
+      .console .st { color: #7dd3fc; font-weight: 700; }
+      .tabs { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 0; }
+      .tab {
+        border: 1px solid var(--line); border-bottom: none;
+        background: var(--panel-2); color: var(--muted);
+        border-radius: 9px 9px 0 0; padding: 7px 13px;
+        font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; min-height: 38px;
+      }
+      .tab.sel { background: var(--panel); color: var(--ink); }
+      .editor-wrap { border: 1px solid var(--line); border-radius: 0 12px 12px 12px; background: var(--panel); padding: 10px; }
+      .editor-wrap .filebar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+      .editor-wrap .filebar .path { font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+      textarea.code {
+        width: 100%; height: 300px; resize: vertical;
+        background: var(--code-bg); color: var(--code-ink);
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 10px 12px; font-size: 12.5px; line-height: 1.55;
+      }
+
+      /* Render / IA teste */
+      .preview-frame { width: 100%; height: 430px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+      .preview-text {
+        background: var(--code-bg); color: var(--code-ink);
+        border-radius: 10px; padding: 12px; font-size: 12.5px;
+        white-space: pre-wrap; overflow-wrap: anywhere;
+        max-height: 430px; overflow-y: auto; margin: 0;
+      }
+      .iachat { display: flex; flex-direction: column; gap: 8px; }
+      .iachat .msgs {
+        height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
+        border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--bg);
+      }
+      .msg { max-width: 88%; padding: 8px 11px; border-radius: 12px; font-size: 14px; overflow-wrap: anywhere; }
+      .msg.me { align-self: flex-end; background: var(--accent); color: var(--accent-ink); border-bottom-right-radius: 4px; }
+      .msg.ia { align-self: flex-start; background: var(--panel-2); border-bottom-left-radius: 4px; }
+      .msg .who { display: block; font-size: 11px; font-weight: 700; opacity: .75; margin-bottom: 2px; }
+      .iachat .row { display: flex; gap: 8px; }
+      .iachat input[type="text"] {
+        flex: 1; border: 1.5px solid var(--line); border-radius: 10px;
+        padding: 9px 12px; font: inherit; background: var(--panel); color: var(--ink); min-height: 42px;
+      }
+      .hint { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+      .hint code { background: var(--panel-2); padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+      @media (max-width: 980px) {
+        .grid { grid-template-columns: minmax(0, 1fr); }
+        .col + .col { border-left: none; border-top: 1px solid var(--line); }
+        .preview-frame { height: 380px; }
+        textarea.code { height: 240px; }
+        .composer-row { flex-wrap: wrap; }
+        .composer-row .btn.primary { flex: 1 1 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stage, .progressbar > div { transition: none; }
+        .stage.on .dot { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ===== Criar: descreva qualquer coisa ===== -->
+    <section class="composer" aria-label="Criar">
+      <h1>Descreva o que quer criar</h1>
+      <p class="sub">Escreva ou fale qualquer coisa — uma pasta, um arquivo, um código, uma página ou uma IA teste. Vira <b>prompt</b>, <b>código</b> e <b>comando</b> na hora, pelo fluxo Alfa → Ômega, e fica salvo no projeto ao lado.</p>
+      <div class="composer-row">
+        <label class="sr-only" for="desc">Descrição do que criar</label>
+        <textarea id="desc" placeholder="Ex.: crie uma IA teste chamada Kai Teste que responde sobre o projeto…" rows="2"></textarea>
+        <button class="btn" id="micBtn" type="button" title="Falar a descrição">🎙 Falar</button>
+        <button class="btn primary" id="createBtn" type="button">⚡ Criar agora</button>
+      </div>
+      <div class="chips">
+        <span>Experimente:</span>
+        <button class="chip" type="button" data-ex="Crie uma IA teste chamada Kai Teste">IA teste</button>
+        <button class="chip" type="button" data-ex="Crie uma pasta Projeto Novo com os arquivos index.html e estilo.css">Pasta com arquivos</button>
+        <button class="chip" type="button" data-ex="Crie uma página de vendas de bolos caseiros">Página HTML</button>
+        <button class="chip" type="button" data-ex="Crie um código Python que soma dois números e mostra o resultado">Código Python</button>
+        <button class="chip" type="button" data-ex="Crie um arquivo notas.md com a lista das minhas ideias">Arquivo .md</button>
+      </div>
+    </section>
+
+    <!-- ===== Fluxo automático ===== -->
+    <div class="flow" id="flow" aria-label="Fluxo Alfa a Ômega"></div>
+    <div class="progressbar" aria-hidden="true"><div id="pbar"></div></div>
+
+    <!-- ===== 3 telas ===== -->
+    <div class="grid">
+
+      <!-- Esquerda: projeto / arquivos -->
+      <section class="col" aria-label="Projeto e arquivos">
+        <h2>Projeto — pastas e arquivos</h2>
+        <div class="card">
+          <div class="tree" id="tree"></div>
+          <div class="stats">
+            <span><b id="stCreations">0</b> criações</span>
+            <span><b id="stFiles">0</b> arquivos</span>
+            <span><b id="stLoops">0</b> voltas do loop</span>
+          </div>
+          <div class="dl-row">
+            <button class="btn" id="dlAllBtn" type="button">⬇ Baixar tudo (.zip)</button>
+            <button class="btn" id="dlSelfBtn" type="button">⬇ Baixar o Criador Local (.html)</button>
+            <p class="hint">O .zip traz todas as pastas e arquivos criados, prontos para abrir no PC. O Criador Local baixado abre local, direto no navegador, sem internet.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meio: produção -->
+      <section class="col" aria-label="Produção">
+        <h2>Produção — console, prompt, código e comando</h2>
+        <div class="console mono" id="console" aria-live="polite"></div>
+        <div class="tabs" id="tabs" role="tablist">
+          <button class="tab sel" type="button" data-tab="prompt" role="tab">Prompt</button>
+          <button class="tab" type="button" data-tab="codigo" role="tab">Código</button>
+          <button class="tab" type="button" data-tab="comando" role="tab">Comando</button>
+          <button class="tab" type="button" data-tab="arquivo" role="tab">Arquivo aberto</button>
+        </div>
+        <div class="editor-wrap">
+          <div class="filebar">
+            <span class="path mono" id="openPath">nenhum arquivo aberto</span>
+            <span style="flex:1"></span>
+            <button class="btn small" id="applyBtn" type="button">Aplicar edição</button>
+            <button class="btn small" id="dlFileBtn" type="button">⬇ Baixar arquivo</button>
+          </div>
+          <label class="sr-only" for="editor">Conteúdo</label>
+          <textarea class="code mono" id="editor" spellcheck="false" placeholder="Crie algo ou clique em um arquivo do projeto para ver e editar aqui."></textarea>
+          <p class="hint">Editou? “Aplicar edição” atualiza o arquivo no projeto e a tela renderizada ao lado, na hora.</p>
+        </div>
+      </section>
+
+      <!-- Direita: renderizado / IA teste -->
+      <section class="col" aria-label="Renderizado">
+        <h2>Renderizado — resultado ao vivo <span class="spacer"></span><span id="liveTag" style="text-transform:none; letter-spacing:0;"></span></h2>
+        <div class="card" id="previewCard">
+          <div id="previewEmpty" class="empty-note">O que você criar aparece aqui renderizado: páginas abrem de verdade e IAs teste abrem para conversar e ensinar como devem funcionar.</div>
+          <iframe id="previewFrame" class="preview-frame" title="Prévia renderizada" sandbox="allow-scripts allow-modals" style="display:none"></iframe>
+          <pre id="previewText" class="preview-text mono" style="display:none"></pre>
+          <div id="iaPanel" class="iachat" style="display:none">
+            <div class="msgs" id="iaMsgs"></div>
+            <div class="row">
+              <label class="sr-only" for="iaInput">Mensagem para a IA teste</label>
+              <input type="text" id="iaInput" placeholder="Fale com a IA teste…" autocomplete="off" />
+              <button class="btn primary" id="iaSend" type="button">Enviar</button>
+            </div>
+            <label style="display:flex; gap:8px; align-items:center; min-height:36px; font-size:13.5px; cursor:pointer;">
+              <input type="checkbox" id="iaVoice" aria-label="Responder falando" /> Responder falando (voz do aparelho)
+            </label>
+            <p class="hint">Ensine a IA teste: <code>quando eu disser oi, responda Olá, chefe!</code> · <code>seu nome é Kai Teste</code> · <code>você é um assistente que ajuda com ideias</code>. Ela aprende na hora e usa daí em diante.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+    "use strict";
+    /* ================= Estado (memória da sessão) ================= */
+    var nodes = {};        // path -> {path, name, type:'folder'|'file', content, creation}
+    var creations = [];    // {id, desc, type, prompt, codigo, comando, mainPath, iaName}
+    var currentCreation = null;
+    var currentPath = null;
+    var currentTab = "prompt";
+    var loops = 0;
+    var openIA = null;     // creation id da IA teste aberta
+    var iaMemory = {};     // creationId -> {name, persona, rules:[{q,a}], history:[]}
+    var busy = false;
+
+    var STAGES = [
+      { id: "alfa",  name: "Alfa",  role: "ideia" },
+      { id: "sok",   name: "S.O.K.", role: "prompt + código" },
+      { id: "kai",   name: "Kai",   role: "entende e comanda" },
+      { id: "kbd",   name: "K-B.D", role: "lógica" },
+      { id: "kor",   name: "K-O.R", role: "executa e renderiza" },
+      { id: "forja", name: "Forja", role: "faz funcionar" },
+      { id: "omega", name: "Ômega", role: "organiza e salva" }
+    ];
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function slugify(s) {
+      s = String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      s = s.replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      return s || "criacao";
+    }
+    function nowTime() {
+      var d = new Date();
+      return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2);
+    }
+    function log(msg, cls) {
+      var c = $("console");
+      var line = document.createElement("div");
+      line.innerHTML = '<span class="t">' + nowTime() + "</span> " + (cls ? '<span class="' + cls + '">' + esc(msg) + "</span>" : esc(msg));
+      c.appendChild(line);
+      c.scrollTop = c.scrollHeight;
+    }
+    function sleep(ms) {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ms = Math.min(ms, 30);
+      return new Promise(function (r) { setTimeout(r, ms); });
+    }
+
+    /* ================= Fluxo visual ================= */
+    function renderFlow(activeIdx, doneUpTo, pct) {
+      var f = $("flow");
+      var html = "";
+      STAGES.forEach(function (s, i) {
+        var cls = "stage";
+        if (i === activeIdx) cls += " on";
+        else if (i <= doneUpTo) cls += " done";
+        html += '<span class="' + cls + '"><span class="dot"></span>' + s.name + " <small>" + s.role + "</small></span>";
+        if (i < STAGES.length - 1) html += '<span class="arrow">→</span>';
+      });
+      html += '<span class="arrow">↺</span><span class="pct">' + (pct == null ? "" : pct + "%") + "</span>";
+      f.innerHTML = html;
+      $("pbar").style.width = (pct == null ? 0 : pct) + "%";
+    }
+
+    /* ================= Árvore de arquivos ================= */
+    function addNode(path, type, content, creationId) {
+      var parts = path.split("/");
+      nodes[path] = { path: path, name: parts[parts.length - 1], type: type, content: content || "", creation: creationId || null };
+    }
+    function ensureFolder(path, creationId) {
+      var parts = path.split("/");
+      var cur = "";
+      parts.forEach(function (p) {
+        cur = cur ? cur + "/" + p : p;
+        if (!nodes[cur]) addNode(cur, "folder", "", creationId);
+      });
+    }
+    function addFile(path, content, creationId) {
+      var idx = path.lastIndexOf("/");
+      if (idx > 0) ensureFolder(path.slice(0, idx), creationId);
+      addNode(path, "file", content, creationId);
+    }
+    function childrenOf(prefix) {
+      var out = [];
+      Object.keys(nodes).forEach(function (p) {
+        if (!prefix) { if (p.indexOf("/") === -1) out.push(nodes[p]); }
+        else if (p.indexOf(prefix + "/") === 0 && p.slice(prefix.length + 1).indexOf("/") === -1) out.push(nodes[p]);
+      });
+      out.sort(function (a, b) {
+        if (a.type !== b.type) return a.type === "folder" ? -1 : 1;
+        return a.name.localeCompare(b.name);
+      });
+      return out;
+    }
+    function renderTree() {
+      var t = $("tree");
+      if (!Object.keys(nodes).length) {
+        t.innerHTML = '<div class="empty-note">Projeto vazio. Descreva algo no topo e clique em “Criar agora” — pastas e arquivos aparecem aqui.</div>';
+      } else {
+        t.innerHTML = buildTreeHTML("");
+      }
+      var fileCount = Object.keys(nodes).filter(function (p) { return nodes[p].type === "file"; }).length;
+      $("stCreations").textContent = creations.length;
+      $("stFiles").textContent = fileCount;
+      $("stLoops").textContent = loops;
+    }
+    function buildTreeHTML(prefix) {
+      var kids = childrenOf(prefix);
+      var html = "<ul>";
+      kids.forEach(function (n) {
+        var icon = n.type === "folder" ? "📁" : iconFor(n.name);
+        var tag = "";
+        if (n.creation) {
+          var cr = creations.filter(function (c) { return c.id === n.creation; })[0];
+          if (cr && cr.type === "ia" && n.path === cr.mainPath) tag = '<span class="tag">IA teste</span>';
+        }
+        html += '<li><button type="button" class="node' + (n.path === currentPath ? " sel" : "") + '" data-path="' + esc(n.path) + '">'
+          + '<span class="ic">' + icon + '</span><span class="nm">' + esc(n.name) + "</span>" + tag + "</button>";
+        if (n.type === "folder") html += buildTreeHTML(n.path);
+        html += "</li>";
+      });
+      return html + "</ul>";
+    }
+    function iconFor(name) {
+      if (/\.html?$/i.test(name)) return "🌐";
+      if (/\.js$/i.test(name)) return "📜";
+      if (/\.py$/i.test(name)) return "🐍";
+      if (/\.css$/i.test(name)) return "🎨";
+      if (/\.md$/i.test(name)) return "📝";
+      if (/\.json$/i.test(name)) return "🧩";
+      if (/\.sql$/i.test(name)) return "🗄";
+      if (/\.txt$/i.test(name)) return "📄";
+      return "📄";
+    }
+
+    /* ================= Geradores: prompt, código, comando ================= */
+    function buildPrompt(desc, type, name) {
+      var tipoTxt = { ia: "uma IA de teste conversacional", pagina: "uma página HTML completa", python: "um script Python", js: "um script JavaScript", pasta: "uma estrutura de pastas e arquivos", arquivo: "um arquivo", pacote: "uma criação completa (página + código + anotações)" }[type] || "uma criação";
+      return [
+        "PROMPT — gerado pelo S.O.K. a partir da sua descrição",
+        "==================================================",
+        "",
+        "Crie " + tipoTxt + " chamada \"" + name + "\".",
+        "",
+        "Descrição original:",
+        "\"" + desc + "\"",
+        "",
+        "Requisitos:",
+        "1. Funcionar de verdade ao abrir, sem depender de servidor.",
+        "2. Ser simples, direto e completo — nada de placeholder.",
+        "3. Seguir o fluxo: Alfa (ideia) → S.O.K. (prompt/código) → Kai (comando) → K-B.D (lógica) → K-O.R (render) → Forja (funcionando) → Ômega (salvo).",
+        "4. Se for uma IA: conversar, aprender regras ensinadas pelo criador e responder no papel definido.",
+        "5. Se for página/código: abrir e executar localmente no navegador ou no terminal.",
+        "",
+        "Entrega: arquivos criados no projeto, prontos para baixar e abrir no PC."
+      ].join("\n");
+    }
+
+    function pageHTML(title, desc) {
+      var t = esc(title);
+      return "<!doctype html>\n<html lang=\"pt-BR\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>" + t + "</title>\n"
+        + "<style>\n  body { font-family: system-ui, sans-serif; margin: 0; background: #0e1420; color: #eef3f8; }\n"
+        + "  header { padding: 48px 20px 28px; text-align: center; background: linear-gradient(135deg, #0e7a5f, #2563eb); }\n"
+        + "  h1 { margin: 0 0 10px; font-size: 34px; }\n  p.lead { opacity: .92; max-width: 560px; margin: 0 auto; font-size: 17px; }\n"
+        + "  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 48px; }\n"
+        + "  .card { background: #16202e; border: 1px solid #2a3644; border-radius: 14px; padding: 18px; margin-bottom: 14px; }\n"
+        + "  button { background: #2fbf9b; border: 0; color: #06231b; font-weight: 700; padding: 12px 22px; border-radius: 10px; cursor: pointer; font-size: 15px; }\n"
+        + "</style>\n</head>\n<body>\n<header>\n  <h1>" + t + "</h1>\n  <p class=\"lead\">" + esc(desc) + "</p>\n</header>\n<main>\n"
+        + "  <div class=\"card\"><h2>Sobre</h2><p>Esta página foi gerada pelo Criador Local a partir da sua descrição. Edite o texto no editor do Criador e veja o resultado mudar aqui, na hora.</p></div>\n"
+        + "  <div class=\"card\"><h2>Interaja</h2><p>Clique no botão para testar o JavaScript desta página:</p><button onclick=\"document.getElementById('msg').textContent = 'Funcionou! Botão clicado às ' + new Date().toLocaleTimeString('pt-BR')\">Testar</button><p id=\"msg\"></p></div>\n"
+        + "</main>\n</body>\n</html>";
+    }
+
+    function iaHTML(name, desc) {
+      var n = esc(name);
+      var lines = [
+        "<!doctype html>",
+        "<html lang=\"pt-BR\">",
+        "<head>",
+        "<meta charset=\"utf-8\">",
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+        "<title>" + n + " — IA teste</title>",
+        "<style>",
+        "  body { font-family: system-ui, sans-serif; margin: 0; background: #0e1420; color: #eef3f8; display: flex; flex-direction: column; height: 100vh; }",
+        "  header { padding: 14px 18px; background: #16202e; border-bottom: 1px solid #2a3644; font-weight: 700; }",
+        "  header small { display: block; font-weight: 400; opacity: .75; }",
+        "  #msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }",
+        "  .m { max-width: 85%; padding: 9px 12px; border-radius: 12px; }",
+        "  .me { align-self: flex-end; background: #0e7a5f; }",
+        "  .ia { align-self: flex-start; background: #1d2a3a; }",
+        "  form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #2a3644; }",
+        "  input { flex: 1; padding: 11px; border-radius: 10px; border: 1px solid #2a3644; background: #0b0f14; color: #fff; }",
+        "  button { background: #2fbf9b; border: 0; font-weight: 700; padding: 11px 18px; border-radius: 10px; cursor: pointer; }",
+        "</style>",
+        "</head>",
+        "<body>",
+        "<header>🤖 " + n + " <small>IA teste criada pelo Criador Local — " + esc(desc) + "</small></header>",
+        "<div id=\"msgs\"></div>",
+        "<form id=\"f\"><input id=\"i\" placeholder=\"Fale comigo…\" autocomplete=\"off\"><button>Enviar</button></form>",
+        "<scr" + "ipt>",
+        "var nome = " + JSON.stringify(name) + ", regras = [];",
+        "var msgs = document.getElementById('msgs');",
+        "function add(txt, cls) { var d = document.createElement('div'); d.className = 'm ' + cls; d.textContent = txt; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; }",
+        "add('Oi! Eu sou ' + nome + ', sua IA teste. Me ensine: \"quando eu disser oi, responda Olá, chefe!\"', 'ia');",
+        "document.getElementById('f').addEventListener('submit', function (e) {",
+        "  e.preventDefault();",
+        "  var v = document.getElementById('i').value.trim(); if (!v) return;",
+        "  document.getElementById('i').value = '';",
+        "  add(v, 'me');",
+        "  var m = v.match(/quando eu disser (.+?),? responda (.+)/i);",
+        "  if (m) { regras.push({ q: m[1].trim().toLowerCase(), a: m[2].trim() }); add('Aprendi! Quando você disser \"' + m[1].trim() + '\" eu respondo: ' + m[2].trim(), 'ia'); return; }",
+        "  for (var k = 0; k < regras.length; k++) { if (v.toLowerCase().indexOf(regras[k].q) !== -1) { add(regras[k].a, 'ia'); return; } }",
+        "  add('Entendi: \"' + v + '\". Ainda estou aprendendo — me ensine uma regra com \"quando eu disser X, responda Y\".', 'ia');",
+        "});",
+        "<\/script>",
+        "</body>",
+        "</html>"
+      ];
+      return lines.join("\n");
+    }
+
+    function pythonCode(desc, base) {
+      return [
+        '# -*- coding: utf-8 -*-',
+        '"""',
+        base + " — gerado pelo Criador Local",
+        "Descrição: " + desc,
+        '"""',
+        "",
+        "",
+        "def main():",
+        '    print("' + base + ' — rodando local no Python")',
+        '    # Lógica inicial gerada a partir da descrição:',
+        '    # "' + desc.replace(/"/g, "'") + '"',
+        "    a = float(input('Digite o primeiro número: '))",
+        "    b = float(input('Digite o segundo número: '))",
+        "    resultado = a + b",
+        "    print('Resultado:', resultado)",
+        "",
+        "",
+        'if __name__ == "__main__":',
+        "    main()",
+        ""
+      ].join("\n");
+    }
+
+    function jsCode(desc, base) {
+      return [
+        "// " + base + " — gerado pelo Criador Local",
+        "// Descrição: " + desc,
+        "",
+        "function main() {",
+        '  console.log("' + base + ' — rodando local no Node/navegador");',
+        "  const a = 10, b = 32;",
+        "  const resultado = a + b;",
+        '  console.log("Resultado:", resultado);',
+        "  return resultado;",
+        "}",
+        "",
+        "main();",
+        ""
+      ].join("\n");
+    }
+
+    function buildCommand(filePaths, rootName) {
+      var lines = [
+        "# COMANDOS — para criar o mesmo no PC, pelo terminal",
+        "# Gerado pelo Criador Local",
+        ""
+      ];
+      var folders = {};
+      filePaths.forEach(function (p) {
+        var idx = p.lastIndexOf("/");
+        if (idx > 0) folders[p.slice(0, idx)] = true;
+      });
+      Object.keys(folders).sort().forEach(function (f) { lines.push('mkdir -p "' + f + '"'); });
+      filePaths.forEach(function (p) { lines.push('criar arquivo: "' + p + '"  (conteúdo = o código gerado)'); });
+      lines.push("");
+      lines.push("# No Windows (PowerShell):");
+      Object.keys(folders).sort().forEach(function (f) { lines.push('New-Item -ItemType Directory -Force "' + f.replace(/\//g, "\\") + '"'); });
+      lines.push("");
+      lines.push("# Rodar:");
+      filePaths.forEach(function (p) {
+        if (/\.py$/i.test(p)) lines.push("python " + p);
+        if (/\.js$/i.test(p)) lines.push("node " + p);
+        if (/\.html?$/i.test(p)) lines.push("abrir no navegador: " + p);
+      });
+      return lines.join("\n");
+    }
+
+    /* ================= Interpretar a descrição ================= */
+    function uniqueName(base) {
+      var name = base, i = 2;
+      while (nodes[name] || creations.some(function (c) { return c.root === name; })) { name = base + "-" + i; i++; }
+      return name;
+    }
+    function analyze(desc) {
+      var d = desc.toLowerCase();
+      var fileTokens = desc.match(/[A-Za-z0-9_\-]+\.(html|htm|js|py|css|md|txt|json|sql)\b/g) || [];
+      var type = "pacote", name = "", iaName = "";
+
+      var mIa = desc.match(/(?:chamad[ao]\s+|nome\s+)([A-ZÀ-Ú][\wÀ-ÿ]*(?:\s+[A-ZÀ-Ú][\wÀ-ÿ]*)?)/)
+        || desc.match(/\bia\s+(?:teste\s+)?([A-ZÀ-Ú][\wÀ-ÿ]*(?:\s+[A-ZÀ-Ú][\wÀ-ÿ]*)?)/i);
+      if (/\bia\b|inteligência artificial|inteligencia artificial/.test(d)) {
+        type = "ia";
+        iaName = "IA Teste";
+        if (mIa) {
+          var w = mIa[1].trim().split(/\s+/);
+          while (w.length && /^(teste|de|do|da|para|que|sobre|um|uma)$/i.test(w[0])) w.shift();
+          if (w.length) iaName = w.join(" ");
+        }
+        name = slugify(iaName);
+      } else if (/python|\.py\b/.test(d)) {
+        type = "python";
+        name = fileTokens.length ? fileTokens[0].replace(/\.py$/i, "") : slugify(desc.replace(/^(crie|criar|faça|faca|gerar|gere)\s+(um|uma)?\s*(código|codigo)?\s*(python)?\s*/i, "")).slice(0, 40);
+      } else if (/javascript|\bnode\b|\.js\b/.test(d) && !fileTokens.some(function (f) { return /\.html$/i.test(f); })) {
+        type = "js";
+        name = fileTokens.length ? fileTokens[0].replace(/\.js$/i, "") : slugify(desc).slice(0, 40);
+      } else if (/\bpasta\b/.test(d)) {
+        type = "pasta";
+        var mP = desc.match(/pasta\s+([A-Za-zÀ-ÿ0-9_\- ]+?)(?:\s+com\b|\s+contendo\b|$)/i);
+        name = slugify(mP ? mP[1] : "nova-pasta");
+      } else if (fileTokens.length && /\barquivo\b/.test(d)) {
+        type = "arquivo";
+        name = fileTokens[0].replace(/\.[^.]+$/, "");
+      } else if (/página|pagina|\bsite\b|\.html\b/.test(d)) {
+        type = "pagina";
+        var mPg = desc.match(/(?:página|pagina|site)\s+(?:de\s+|sobre\s+|para\s+)?(.+)/i);
+        name = slugify(mPg ? mPg[1] : desc).slice(0, 40);
+      }
+      if (!name) name = slugify(desc).slice(0, 40) || "criacao";
+      return { type: type, name: name, iaName: iaName, fileTokens: fileTokens };
+    }
+
+    function buildCreation(desc) {
+      var a = analyze(desc);
+      var id = "c" + Date.now().toString(36);
+      var root = uniqueName(a.name);
+      var files = [];   // {path, content}
+      var mainPath = "", codigo = "";
+
+      if (a.type === "ia") {
+        mainPath = root + "/" + root + ".html";
+        codigo = iaHTML(a.iaName || "IA Teste", desc);
+        files.push({ path: mainPath, content: codigo });
+        files.push({ path: root + "/como-funciona.md", content: "# " + (a.iaName || "IA Teste") + "\n\nIA teste criada a partir de: \"" + desc + "\"\n\n## Como usar\n1. Abra o arquivo " + root + ".html (aqui no painel renderizado, ou baixado no PC).\n2. Converse com ela no chat.\n3. Ensine regras: \"quando eu disser X, responda Y\".\n4. Diga o nome e o papel dela: \"seu nome é…\", \"você é…\" — ela assume na hora.\n" });
+        iaMemory[id] = { name: a.iaName || "IA Teste", persona: "", rules: [], history: [] };
+      } else if (a.type === "pagina") {
+        mainPath = root + "/index.html";
+        codigo = pageHTML(root.replace(/-/g, " "), desc);
+        files.push({ path: mainPath, content: codigo });
+      } else if (a.type === "python") {
+        mainPath = root + ".py";
+        codigo = pythonCode(desc, root);
+        files.push({ path: mainPath, content: codigo });
+      } else if (a.type === "js") {
+        mainPath = root + ".js";
+        codigo = jsCode(desc, root);
+        files.push({ path: mainPath, content: codigo });
+      } else if (a.type === "pasta") {
+        var list = a.fileTokens.length ? a.fileTokens : ["index.html", "leiame.txt"];
+        list.forEach(function (f) {
+          var p = root + "/" + f;
+          var content;
+          if (/\.html$/i.test(f)) content = pageHTML(f.replace(/\.html$/i, ""), desc);
+          else if (/\.css$/i.test(f)) content = "/* " + f + " — gerado pelo Criador Local */\nbody { font-family: system-ui, sans-serif; margin: 0; }\n";
+          else if (/\.js$/i.test(f)) content = jsCode(desc, f);
+          else if (/\.md$/i.test(f)) content = "# " + f + "\n\nCriado a partir de: \"" + desc + "\"\n";
+          else content = f + "\nCriado pelo Criador Local a partir de: \"" + desc + "\"\n";
+          files.push({ path: p, content: content });
+          if (!mainPath) { mainPath = p; codigo = content; }
+        });
+      } else if (a.type === "arquivo") {
+        var f0 = a.fileTokens[0];
+        mainPath = f0;
+        if (/\.md$/i.test(f0)) codigo = "# " + f0.replace(/\.md$/i, "") + "\n\n" + desc + "\n";
+        else if (/\.html$/i.test(f0)) codigo = pageHTML(f0.replace(/\.html$/i, ""), desc);
+        else if (/\.py$/i.test(f0)) codigo = pythonCode(desc, f0);
+        else if (/\.js$/i.test(f0)) codigo = jsCode(desc, f0);
+        else codigo = desc + "\n";
+        files.push({ path: mainPath, content: codigo });
+      } else { // pacote
+        mainPath = root + "/app.html";
+        codigo = pageHTML(root.replace(/-/g, " "), desc);
+        files.push({ path: root + "/ideia.md", content: "# Ideia (Alfa)\n\n" + desc + "\n" });
+        files.push({ path: mainPath, content: codigo });
+        files.push({ path: root + "/codigo.js", content: jsCode(desc, root) });
+      }
+
+      var paths = files.map(function (f) { return f.path; });
+      var prompt = buildPrompt(desc, a.type, a.iaName || root);
+      var comando = buildCommand(paths, root);
+      // prompt e comando também viram arquivos dentro da criação
+      var baseDir = mainPath.indexOf("/") >= 0 ? mainPath.slice(0, mainPath.lastIndexOf("/")) : "";
+      var promptPath = (baseDir ? baseDir + "/" : "") + "prompt.txt";
+      var comandoPath = (baseDir ? baseDir + "/" : "") + "comando.txt";
+      files.push({ path: promptPath, content: prompt });
+      files.push({ path: comandoPath, content: comando });
+
+      return { id: id, desc: desc, type: a.type, root: root, iaName: a.iaName, prompt: prompt, codigo: codigo, comando: comando, mainPath: mainPath, files: files, promptPath: promptPath, comandoPath: comandoPath };
+    }
+
+    /* ================= Criar: roda o fluxo ================= */
+    var stageNotes = [
+      function (c) { return "Alfa guardou a ideia: \"" + c.desc + "\""; },
+      function (c) { return "S.O.K. transformou em prompt, código e comando"; },
+      function (c) { return "Kai entendeu o pedido e comandou a criação"; },
+      function (c) { return "K-B.D montou a lógica de " + c.files.length + " arquivo(s)"; },
+      function (c) { return "K-O.R executou e renderizou: " + c.mainPath; },
+      function (c) { return "Forja montou tudo funcionando"; },
+      function (c) { return "Ômega salvou no projeto e fechou a volta do loop ↺"; }
+    ];
+
+    async function createFromDescription(desc) {
+      if (busy) return;
+      desc = (desc || "").trim();
+      if (!desc) { log("Descreva algo no campo do topo para criar.", "st"); $("desc").focus(); return; }
+      busy = true;
+      $("createBtn").disabled = true;
+      var c = buildCreation(desc);
+      log("— Nova criação: " + c.desc, "st");
+      for (var i = 0; i < STAGES.length; i++) {
+        renderFlow(i, i - 1, Math.round((i / STAGES.length) * 100));
+        log(STAGES[i].name + ": " + stageNotes[i](c), i === 0 ? "" : "ok");
+        await sleep(340);
+      }
+      c.files.forEach(function (f) { addFile(f.path, f.content, c.id); });
+      creations.push(c);
+      loops++;
+      currentCreation = c;
+      renderFlow(-1, STAGES.length - 1, 100);
+      renderTree();
+      log("✔ Salvo no projeto: " + c.files.length + " arquivo(s). Principal: " + c.mainPath, "ok");
+      openCreation(c, "codigo");
+      busy = false;
+      $("createBtn").disabled = false;
+      setTimeout(function () { renderFlow(-1, -1, null); }, 2600);
+    }
+
+    /* ================= Abrir criação / arquivo ================= */
+    function setTab(tab) {
+      currentTab = tab;
+      var tabs = $("tabs").querySelectorAll(".tab");
+      tabs.forEach(function (t) { t.classList.toggle("sel", t.getAttribute("data-tab") === tab); });
+      var ed = $("editor");
+      if (!currentCreation && tab !== "arquivo") { ed.value = ""; $("openPath").textContent = "nenhum arquivo aberto"; return; }
+      if (tab === "prompt") { ed.value = currentCreation.prompt; $("openPath").textContent = currentCreation.promptPath; currentPath = currentCreation.promptPath; }
+      else if (tab === "comando") { ed.value = currentCreation.comando; $("openPath").textContent = currentCreation.comandoPath; currentPath = currentCreation.comandoPath; }
+      else if (tab === "codigo") { ed.value = currentCreation.codigo; $("openPath").textContent = currentCreation.mainPath; currentPath = currentCreation.mainPath; }
+      else if (tab === "arquivo") {
+        if (currentPath && nodes[currentPath] && nodes[currentPath].type === "file") { ed.value = nodes[currentPath].content; $("openPath").textContent = currentPath; }
+      }
+      renderTree();
+    }
+
+    function openCreation(c, tab) {
+      currentCreation = c;
+      currentPath = c.mainPath;
+      setTab(tab || "codigo");
+      showPreview(c.mainPath);
+      if (c.type === "ia") openIAPanel(c); else closeIAPanel();
+    }
+
+    function openFile(path) {
+      var n = nodes[path];
+      if (!n) return;
+      if (n.type === "folder") { currentPath = null; return; }
+      currentPath = path;
+      if (n.creation) {
+        var c = creations.filter(function (x) { return x.id === n.creation; })[0];
+        if (c) {
+          currentCreation = c;
+          if (path === c.promptPath) setTab("prompt");
+          else if (path === c.comandoPath) setTab("comando");
+          else if (path === c.mainPath) setTab("codigo");
+          else setTab("arquivo");
+          if (c.type === "ia" && path === c.mainPath) openIAPanel(c);
+          else if (c.type !== "ia") closeIAPanel();
+        }
+      } else {
+        setTab("arquivo");
+      }
+      showPreview(path);
+      renderTree();
+    }
+
+    function showPreview(path) {
+      var n = nodes[path];
+      var frame = $("previewFrame"), txt = $("previewText"), empty = $("previewEmpty");
+      if (!n || n.type !== "file") { frame.style.display = "none"; txt.style.display = "none"; empty.style.display = "block"; $("liveTag").textContent = ""; return; }
+      empty.style.display = "none";
+      if (/\.html?$/i.test(path)) {
+        txt.style.display = "none";
+        frame.style.display = "block";
+        frame.srcdoc = n.content;
+        $("liveTag").textContent = path;
+      } else {
+        frame.style.display = "none";
+        txt.style.display = "block";
+        txt.textContent = n.content;
+        $("liveTag").textContent = path;
+      }
+    }
+
+    /* ================= IA teste: conversar e ensinar ================= */
+    function openIAPanel(c) {
+      openIA = c.id;
+      $("iaPanel").style.display = "flex";
+      var mem = iaMemory[c.id];
+      var box = $("iaMsgs");
+      box.innerHTML = "";
+      if (!mem.history.length) {
+        iaSay(c, "Oi, chefe! Eu sou " + mem.name + ", sua IA teste. Me diga como devo funcionar: ensine regras com \"quando eu disser X, responda Y\", mude meu nome com \"seu nome é…\" ou meu papel com \"você é…\".");
+      } else {
+        mem.history.forEach(function (h) { pushMsg(h.who, h.text, c); });
+      }
+    }
+    function closeIAPanel() { openIA = null; $("iaPanel").style.display = "none"; }
+    function pushMsg(who, text, c) {
+      var mem = iaMemory[c.id];
+      var d = document.createElement("div");
+      d.className = "msg " + (who === "me" ? "me" : "ia");
+      d.innerHTML = '<span class="who">' + esc(who === "me" ? "Você" : mem.name) + "</span>" + esc(text);
+      $("iaMsgs").appendChild(d);
+      $("iaMsgs").scrollTop = $("iaMsgs").scrollHeight;
+    }
+    function iaSay(c, text) {
+      var mem = iaMemory[c.id];
+      mem.history.push({ who: "ia", text: text });
+      pushMsg("ia", text, c);
+      if ($("iaVoice").checked && "speechSynthesis" in window) {
+        try { var u = new SpeechSynthesisUtterance(text); u.lang = "pt-BR"; speechSynthesis.speak(u); } catch (e) {}
+      }
+    }
+    function iaReply(c, raw) {
+      var mem = iaMemory[c.id];
+      var v = raw.trim();
+      var low = v.toLowerCase();
+      var m;
+      if ((m = v.match(/quando eu disser\s+["']?(.+?)["']?\s*[,—-]?\s*(?:responda|responde|diga|fale)\s+["']?(.+?)["']?$/i))) {
+        mem.rules.push({ q: m[1].trim().toLowerCase(), a: m[2].trim() });
+        return "Aprendi, chefe! Quando você disser \"" + m[1].trim() + "\" eu respondo: " + m[2].trim() + ". Já está valendo.";
+      }
+      if ((m = v.match(/seu nome (?:é|eh)\s+(.+)/i))) {
+        mem.name = m[1].trim();
+        return "Agora meu nome é " + mem.name + ". Pode me chamar assim.";
+      }
+      if ((m = v.match(/você é\s+(.+)/i)) || (m = v.match(/seja\s+(.+)/i))) {
+        mem.persona = m[1].trim();
+        return "Entendido: a partir de agora eu sou " + mem.persona + ". Vou responder nesse papel.";
+      }
+      if (/^(crie|criar|cria|faça|faca|gere|gerar)\b/i.test(v)) {
+        setTimeout(function () { createFromDescription(v); }, 50);
+        return "Boa! Passei esse pedido para o Criador — acompanhe o fluxo Alfa → Ômega aqui do lado.";
+      }
+      for (var i = 0; i < mem.rules.length; i++) {
+        if (low.indexOf(mem.rules[i].q) !== -1) return mem.rules[i].a;
+      }
+      if (/\b(oi|olá|ola|ei)\b/.test(low)) return "Oi, chefe! Sou " + mem.name + (mem.persona ? " — " + mem.persona : "") + ". O que vamos fazer agora?";
+      if (/seu nome|como (você|voce) se chama/.test(low)) return "Meu nome é " + mem.name + ".";
+      if (/o que (você|voce) (sabe|faz|é)|quem (é você|e voce)/.test(low)) return "Sou " + mem.name + (mem.persona ? ", " + mem.persona : ", uma IA teste") + ". Já aprendi " + mem.rules.length + " regra(s). Me ensine mais com \"quando eu disser X, responda Y\".";
+      return "Entendi: \"" + v + "\". " + (mem.persona ? "Como " + mem.persona + ", vou guardar isso. " : "") + "Se quiser que eu sempre responda algo a uma frase, me ensine: \"quando eu disser X, responda Y\".";
+    }
+    function iaSendNow() {
+      if (!openIA) return;
+      var c = creations.filter(function (x) { return x.id === openIA; })[0];
+      if (!c) return;
+      var inp = $("iaInput");
+      var v = inp.value.trim();
+      if (!v) return;
+      inp.value = "";
+      iaMemory[c.id].history.push({ who: "me", text: v });
+      pushMsg("me", v, c);
+      var reply = iaReply(c, v);
+      setTimeout(function () { iaSay(c, reply); }, 220);
+    }
+
+    /* ================= Downloads ================= */
+    function downloadBlob(blob, filename) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    }
+    function mimeFor(name) {
+      if (/\.html?$/i.test(name)) return "text/html";
+      if (/\.json$/i.test(name)) return "application/json";
+      return "text/plain";
+    }
+    function downloadCurrentFile() {
+      if (!currentPath || !nodes[currentPath] || nodes[currentPath].type !== "file") { log("Abra um arquivo para baixar.", "st"); return; }
+      var content = $("editor").value;
+      downloadBlob(new Blob([content], { type: mimeFor(currentPath) + ";charset=utf-8" }), currentPath.split("/").pop());
+      log("⬇ Baixado: " + currentPath, "ok");
+    }
+    async function downloadAllZip() {
+      var paths = Object.keys(nodes).filter(function (p) { return nodes[p].type === "file"; });
+      if (!paths.length) { log("Nada para baixar ainda — crie algo primeiro.", "st"); return; }
+      if (typeof JSZip === "undefined") {
+        log("ZIP indisponível (sem internet para a biblioteca). Baixando os arquivos um por um…", "st");
+        paths.forEach(function (p, i) {
+          setTimeout(function () { downloadBlob(new Blob([nodes[p].content], { type: "text/plain;charset=utf-8" }), p.split("/").pop()); }, i * 350);
+        });
+        return;
+      }
+      var zip = new JSZip();
+      paths.forEach(function (p) { zip.file(p, nodes[p].content); });
+      var blob = await zip.generateAsync({ type: "blob" });
+      downloadBlob(blob, "criador-local-projeto.zip");
+      log("⬇ ZIP baixado com " + paths.length + " arquivo(s). Descompacte e abra no PC.", "ok");
+    }
+    function downloadSelf() {
+      var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+      downloadBlob(new Blob([html], { type: "text/html;charset=utf-8" }), "criador-local.html");
+      log("⬇ Criador Local baixado. Abra o arquivo no PC: ele funciona local, no navegador.", "ok");
+    }
+
+    /* ================= Eventos ================= */
+    $("createBtn").addEventListener("click", function () { createFromDescription($("desc").value); });
+    $("desc").addEventListener("keydown", function (e) { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) createFromDescription($("desc").value); });
+    document.querySelectorAll(".chip").forEach(function (ch) {
+      ch.addEventListener("click", function () { $("desc").value = ch.getAttribute("data-ex"); $("desc").focus(); });
+    });
+    $("tabs").querySelectorAll(".tab").forEach(function (t) {
+      t.addEventListener("click", function () { setTab(t.getAttribute("data-tab")); });
+    });
+    $("tree").addEventListener("click", function (e) {
+      var b = e.target.closest(".node");
+      if (b) openFile(b.getAttribute("data-path"));
+    });
+    $("applyBtn").addEventListener("click", function () {
+      if (!currentPath || !nodes[currentPath]) { log("Nenhum arquivo aberto para aplicar.", "st"); return; }
+      nodes[currentPath].content = $("editor").value;
+      if (currentCreation) {
+        if (currentPath === currentCreation.mainPath) currentCreation.codigo = $("editor").value;
+        if (currentPath === currentCreation.promptPath) currentCreation.prompt = $("editor").value;
+        if (currentPath === currentCreation.comandoPath) currentCreation.comando = $("editor").value;
+      }
+      showPreview(currentPath);
+      log("✔ Edição aplicada em " + currentPath + " e renderizada ao lado.", "ok");
+    });
+    $("dlFileBtn").addEventListener("click", downloadCurrentFile);
+    $("dlAllBtn").addEventListener("click", downloadAllZip);
+    $("dlSelfBtn").addEventListener("click", downloadSelf);
+    $("iaSend").addEventListener("click", iaSendNow);
+    $("iaInput").addEventListener("keydown", function (e) { if (e.key === "Enter") iaSendNow(); });
+
+    var recog = null;
+    $("micBtn").addEventListener("click", function () {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { log("Este navegador não tem reconhecimento de voz. Digite a descrição — funciona igual.", "st"); return; }
+      if (recog) { recog.stop(); recog = null; $("micBtn").textContent = "🎙 Falar"; return; }
+      recog = new SR();
+      recog.lang = "pt-BR";
+      recog.interimResults = true;
+      recog.onresult = function (ev) {
+        var txt = "";
+        for (var i = 0; i < ev.results.length; i++) txt += ev.results[i][0].transcript;
+        $("desc").value = txt;
+      };
+      recog.onend = function () { recog = null; $("micBtn").textContent = "🎙 Falar"; };
+      recog.onerror = function () { recog = null; $("micBtn").textContent = "🎙 Falar"; };
+      recog.start();
+      $("micBtn").textContent = "⏹ Parar";
+      log("Ouvindo… fale a descrição do que quer criar.", "st");
+    });
+
+    /* ================= Início ================= */
+    renderFlow(-1, -1, null);
+    renderTree();
+    log("Criador Local pronto. Descreva qualquer coisa no topo e clique em Criar agora.", "ok");
+    log("Tudo roda aqui, local, em tempo real: prompt, código e comando gerados pelo fluxo Alfa → Ômega.", "");
+    </script>
+  </body>
+</html>
