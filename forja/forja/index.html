@@ -92,7 +92,7 @@ $("create").onclick=async()=>{
    if(await writeIfMissing(dir,"index.html",`<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>${name}</title><body style="background:#05030d;color:#fff;font-family:system-ui"><h1>${name}</h1><p>${focus}</p>
 <section id="apis-forja" style="margin:18px;padding:16px;border:1px solid #ffb34766;border-radius:16px;background:#1a0b12">
 <h2>🔥 APIs das IAs — individual ou todas juntas</h2>
-<p>Uma API de qualquer modelo para cada IA. Chave só nesta aba, nunca salva. Se travar ou acabar crédito, troca instantâneo para a próxima.</p>
+<p>Uma API de qualquer modelo para cada IA. Chave salva só neste aparelho, nunca nos repositórios. Se travar ou acabar crédito, troca instantâneo para a próxima.</p>
 <label>IA</label><select id="apiIa"></select>
 <label>Provedor</label><select id="apiProv"><option value="gemini">Gemini</option><option value="openrouter">OpenRouter / Qwen</option><option value="openai">OpenAI</option><option value="ollama">Ollama local</option><option value="custom">Personalizado compatível</option></select>
 <label>Modelo</label><input id="apiModelo" value="gemini-3.5-flash-lite">
@@ -111,7 +111,7 @@ const IAS_API=["K-A.I","K-B.D","K-O.R","SISTEMA K","K-TP","K-AFORTUNADO","K-ALMA
 const apis={}; const $=id=>document.getElementById(id);
 IAS_API.forEach(n=>{const o=document.createElement('option');o.textContent=n;$('apiIa').appendChild(o)});
 function cfgAtual(){return{provedor:$('apiProv').value,modelo:$('apiModelo').value.trim(),chave:$('apiChave').value.trim(),url:$('apiUrl').value.trim()}}
-$('apiSalvar').onclick=()=>{apis[$('apiIa').value]=cfgAtual();$('apiSaida').textContent='API ativada para '+$('apiIa').value+' só nesta aba.'};
+$('apiSalvar').onclick=()=>{apis[$('apiIa').value]=cfgAtual();$('apiSaida').textContent='API salva no aparelho para '+$('apiIa').value+' só nesta aba.'};
 async function chamar(cfg,prompt){
  if(cfg.provedor==='gemini'){
   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo)+':generateContent?key='+encodeURIComponent(cfg.chave),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
@@ -148,6 +148,56 @@ $('apiExecutar').onclick=async()=>{
   }
  }catch(e){$('apiSaida').textContent='Erro: '+e.message}
 };
+})();
+</script>
+
+<section style="margin:18px;padding:16px;border:1px solid #ffb34766;border-radius:16px;background:#120a1a">
+<h2>Chaves API salvas no aparelho (.env)</h2>
+<p>Salva sempre neste PC/celular e carrega sozinho ao abrir. Nunca envia chaves para os repositórios; lá vai só o .env.example com os nomes.</p>
+<button id="envBaixar" type="button">Baixar meu .env</button>
+<label>Importar meu .env <input id="envImportar" type="file" accept=".env,text/plain"></label>
+<pre id="envSaida" style="white-space:pre-wrap"></pre>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const CHAVE_LOCAL='forja-apis-aparelho-v1';
+function nomeEnv(ia){return ia.toUpperCase().replace(/[^A-Z0-9]+/g,'_')+'_API_KEY'}
+function lerSalvas(){try{return JSON.parse(localStorage.getItem(CHAVE_LOCAL)||'{}')}catch(e){return{}}}
+function salvarNoAparelho(){
+ const ia=$('apiIa')?.value; if(!ia)return;
+ const todas=lerSalvas();
+ todas[ia]={provedor:$('apiProv').value,modelo:$('apiModelo').value,url:$('apiUrl').value,chave:$('apiChave').value};
+ localStorage.setItem(CHAVE_LOCAL,JSON.stringify(todas));
+ $('envSaida').textContent='APIs salvas neste aparelho. Ao abrir, carregam sozinhas.';
+}
+function carregar(ia){
+ const cfg=lerSalvas()[ia]; if(!cfg)return;
+ $('apiProv').value=cfg.provedor||'gemini';$('apiModelo').value=cfg.modelo||'';$('apiUrl').value=cfg.url||'';$('apiChave').value=cfg.chave||'';
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='apiIa')carregar(e.target.value);
+ if(['apiProv','apiModelo','apiUrl','apiChave'].includes(e.target.id))salvarNoAparelho();
+});
+document.addEventListener('input',e=>{if(['apiModelo','apiUrl','apiChave'].includes(e.target.id))salvarNoAparelho()});
+$('envBaixar').onclick=()=>{
+ const todas=lerSalvas();let txt='# FORJA — chaves só neste aparelho. Nunca enviar para repositórios.\n';
+ for(const[ia,cfg]of Object.entries(todas)){
+  txt+=nomeEnv(ia)+'='+(cfg.chave||'')+'\n'+nomeEnv(ia).replace('_API_KEY','_MODELO')+'='+(cfg.modelo||'')+'\n'+nomeEnv(ia).replace('_API_KEY','_PROVEDOR')+'='+(cfg.provedor||'')+'\n';
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='.env';a.click();
+};
+$('envImportar').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const txt=await f.text();const todas=lerSalvas();
+ for(const linha of txt.split(/\r?\n/)){
+  const m=linha.match(/^([A-Z0-9_]+)_API_KEY=(.*)$/);if(!m)continue;
+  const ia=Object.keys(todas).find(n=>nomeEnv(n)===m[1])||m[1].replace(/_/g,'-');
+  todas[ia]={...(todas[ia]||{}),chave:m[2].trim()};
+ }
+ localStorage.setItem(CHAVE_LOCAL,JSON.stringify(todas));carregar($('apiIa').value);
+ $('envSaida').textContent='.env importado e salvo neste aparelho.';
+};
+setTimeout(()=>carregar($('apiIa')?.value),300);
 })();
 </script>
 </body></html>\n`))made++;
@@ -217,7 +267,7 @@ renderIAs();
 
 <section id="apis-forja" style="margin:18px;padding:16px;border:1px solid #ffb34766;border-radius:16px;background:#1a0b12">
 <h2>🔥 APIs das IAs — individual ou todas juntas</h2>
-<p>Uma API de qualquer modelo para cada IA. Chave só nesta aba, nunca salva. Se travar ou acabar crédito, troca instantâneo para a próxima.</p>
+<p>Uma API de qualquer modelo para cada IA. Chave salva só neste aparelho, nunca nos repositórios. Se travar ou acabar crédito, troca instantâneo para a próxima.</p>
 <label>IA</label><select id="apiIa"></select>
 <label>Provedor</label><select id="apiProv"><option value="gemini">Gemini</option><option value="openrouter">OpenRouter / Qwen</option><option value="openai">OpenAI</option><option value="ollama">Ollama local</option><option value="custom">Personalizado compatível</option></select>
 <label>Modelo</label><input id="apiModelo" value="gemini-3.5-flash-lite">
@@ -236,7 +286,7 @@ const IAS_API=["K-A.I","K-B.D","K-O.R","SISTEMA K","K-TP","K-AFORTUNADO","K-ALMA
 const apis={}; const $=id=>document.getElementById(id);
 IAS_API.forEach(n=>{const o=document.createElement('option');o.textContent=n;$('apiIa').appendChild(o)});
 function cfgAtual(){return{provedor:$('apiProv').value,modelo:$('apiModelo').value.trim(),chave:$('apiChave').value.trim(),url:$('apiUrl').value.trim()}}
-$('apiSalvar').onclick=()=>{apis[$('apiIa').value]=cfgAtual();$('apiSaida').textContent='API ativada para '+$('apiIa').value+' só nesta aba.'};
+$('apiSalvar').onclick=()=>{apis[$('apiIa').value]=cfgAtual();$('apiSaida').textContent='API salva no aparelho para '+$('apiIa').value+' só nesta aba.'};
 async function chamar(cfg,prompt){
  if(cfg.provedor==='gemini'){
   const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(cfg.modelo)+':generateContent?key='+encodeURIComponent(cfg.chave),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
@@ -273,6 +323,56 @@ $('apiExecutar').onclick=async()=>{
   }
  }catch(e){$('apiSaida').textContent='Erro: '+e.message}
 };
+})();
+</script>
+
+<section style="margin:18px;padding:16px;border:1px solid #ffb34766;border-radius:16px;background:#120a1a">
+<h2>Chaves API salvas no aparelho (.env)</h2>
+<p>Salva sempre neste PC/celular e carrega sozinho ao abrir. Nunca envia chaves para os repositórios; lá vai só o .env.example com os nomes.</p>
+<button id="envBaixar" type="button">Baixar meu .env</button>
+<label>Importar meu .env <input id="envImportar" type="file" accept=".env,text/plain"></label>
+<pre id="envSaida" style="white-space:pre-wrap"></pre>
+</section>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const CHAVE_LOCAL='forja-apis-aparelho-v1';
+function nomeEnv(ia){return ia.toUpperCase().replace(/[^A-Z0-9]+/g,'_')+'_API_KEY'}
+function lerSalvas(){try{return JSON.parse(localStorage.getItem(CHAVE_LOCAL)||'{}')}catch(e){return{}}}
+function salvarNoAparelho(){
+ const ia=$('apiIa')?.value; if(!ia)return;
+ const todas=lerSalvas();
+ todas[ia]={provedor:$('apiProv').value,modelo:$('apiModelo').value,url:$('apiUrl').value,chave:$('apiChave').value};
+ localStorage.setItem(CHAVE_LOCAL,JSON.stringify(todas));
+ $('envSaida').textContent='APIs salvas neste aparelho. Ao abrir, carregam sozinhas.';
+}
+function carregar(ia){
+ const cfg=lerSalvas()[ia]; if(!cfg)return;
+ $('apiProv').value=cfg.provedor||'gemini';$('apiModelo').value=cfg.modelo||'';$('apiUrl').value=cfg.url||'';$('apiChave').value=cfg.chave||'';
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='apiIa')carregar(e.target.value);
+ if(['apiProv','apiModelo','apiUrl','apiChave'].includes(e.target.id))salvarNoAparelho();
+});
+document.addEventListener('input',e=>{if(['apiModelo','apiUrl','apiChave'].includes(e.target.id))salvarNoAparelho()});
+$('envBaixar').onclick=()=>{
+ const todas=lerSalvas();let txt='# FORJA — chaves só neste aparelho. Nunca enviar para repositórios.\n';
+ for(const[ia,cfg]of Object.entries(todas)){
+  txt+=nomeEnv(ia)+'='+(cfg.chave||'')+'\n'+nomeEnv(ia).replace('_API_KEY','_MODELO')+'='+(cfg.modelo||'')+'\n'+nomeEnv(ia).replace('_API_KEY','_PROVEDOR')+'='+(cfg.provedor||'')+'\n';
+ }
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download='.env';a.click();
+};
+$('envImportar').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const txt=await f.text();const todas=lerSalvas();
+ for(const linha of txt.split(/\r?\n/)){
+  const m=linha.match(/^([A-Z0-9_]+)_API_KEY=(.*)$/);if(!m)continue;
+  const ia=Object.keys(todas).find(n=>nomeEnv(n)===m[1])||m[1].replace(/_/g,'-');
+  todas[ia]={...(todas[ia]||{}),chave:m[2].trim()};
+ }
+ localStorage.setItem(CHAVE_LOCAL,JSON.stringify(todas));carregar($('apiIa').value);
+ $('envSaida').textContent='.env importado e salvo neste aparelho.';
+};
+setTimeout(()=>carregar($('apiIa')?.value),300);
 })();
 </script>
 </body>
