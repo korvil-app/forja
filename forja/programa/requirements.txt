@@ -1,1 +1,0 @@
-# FORJA Python — sem dependências obrigatórias

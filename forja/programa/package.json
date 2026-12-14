@@ -1,9 +1,0 @@
-{
-  "name": "forja-korvil",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "start": "node forja.js",
-    "sync": "python forja.py --sync"
-  }
-}

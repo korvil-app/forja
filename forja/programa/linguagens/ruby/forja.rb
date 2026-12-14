@@ -1,1 +1,0 @@
-puts "FORJA Ruby"

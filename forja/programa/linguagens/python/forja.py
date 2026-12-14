@@ -1,1 +1,0 @@
-print("FORJA Python")
