@@ -1,0 +1,1 @@
+SELECT "FORJA SQL";
