@@ -1,0 +1,16 @@
+{
+ "ia": "Forja",
+ "repo": "forja",
+ "foco": "geração e criação de coisas novas",
+ "fluxo": [
+  "Alfa (fonte)",
+  "K-A.I + K-B.D + K-O.R (trindade)",
+  "S.O.K. (controla)",
+  "Forja (executa seu foco)",
+  "Ômega (conclui)",
+  "KORVIL APP (cliente, se liberado)"
+ ],
+ "voz": "K-ONVERSA comanda voz e conversa; esta IA só chama",
+ "visao": "K-O.R comanda câmeras e visual; esta IA só chama",
+ "regra": "cada IA salva seus códigos e coisas no seu repositório; as outras só chamam os comandos"
+}

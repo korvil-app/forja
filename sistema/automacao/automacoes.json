@@ -1,0 +1,10 @@
+{
+ "ia": "Forja",
+ "automacoes": [
+  {
+   "nome": "gerar variações do que foi pedido",
+   "quando": "sempre, em segundo plano",
+   "salva": "memoria/memoria.json"
+  }
+ ]
+}

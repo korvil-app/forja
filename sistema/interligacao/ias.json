@@ -1,0 +1,116 @@
+{
+ "ias": [
+  {
+   "nome": "K-A.I",
+   "repo": "kai",
+   "foco": "ideias e arquitetura",
+   "url": "https://korvil-app.github.io/kai/",
+   "comando": "chamar K-A.I"
+  },
+  {
+   "nome": "K-B.D",
+   "repo": "kbd",
+   "foco": "lógica e dados",
+   "url": "https://korvil-app.github.io/kbd/",
+   "comando": "chamar K-B.D"
+  },
+  {
+   "nome": "K-O.R",
+   "repo": "kor",
+   "foco": "câmeras, visual e construção",
+   "url": "https://korvil-app.github.io/kor/",
+   "comando": "chamar K-O.R"
+  },
+  {
+   "nome": "SISTEMA K",
+   "repo": "sistemak",
+   "foco": "documentos e serviços",
+   "url": "https://korvil-app.github.io/sistemak/",
+   "comando": "chamar SISTEMA K"
+  },
+  {
+   "nome": "K-TP",
+   "repo": "ktp",
+   "foco": "treinamento personalizado",
+   "url": "https://korvil-app.github.io/ktp/",
+   "comando": "chamar K-TP"
+  },
+  {
+   "nome": "K-AFORTUNADO",
+   "repo": "kafortunado",
+   "foco": "finanças e empreendedorismo",
+   "url": "https://korvil-app.github.io/kafortunado/",
+   "comando": "chamar K-AFORTUNADO"
+  },
+  {
+   "nome": "K-ALMA",
+   "repo": "kalma",
+   "foco": "saúde e beleza",
+   "url": "https://korvil-app.github.io/kalma/",
+   "comando": "chamar K-ALMA"
+  },
+  {
+   "nome": "S.O.K.",
+   "repo": "sok",
+   "foco": "sistema operacional KORVIL",
+   "url": "https://korvil-app.github.io/sok/",
+   "comando": "chamar S.O.K."
+  },
+  {
+   "nome": "Alfa",
+   "repo": "alfa",
+   "foco": "fonte e laboratório",
+   "url": "https://korvil-app.github.io/alfa/",
+   "comando": "chamar Alfa"
+  },
+  {
+   "nome": "Ômega",
+   "repo": "omega",
+   "foco": "executa e conclui",
+   "url": "https://korvil-app.github.io/omega/",
+   "comando": "chamar Ômega"
+  },
+  {
+   "nome": "Forja",
+   "repo": "forja",
+   "foco": "gera e cria",
+   "url": "https://korvil-app.github.io/forja/",
+   "comando": "chamar Forja"
+  },
+  {
+   "nome": "K.L",
+   "repo": "kloja",
+   "foco": "loja — só vende",
+   "url": "https://korvil-app.github.io/kloja/",
+   "comando": "chamar K.L"
+  },
+  {
+   "nome": "K-OMFOME",
+   "repo": "komfome",
+   "foco": "comida e delivery",
+   "url": "https://korvil-app.github.io/komfome/",
+   "comando": "chamar K-OMFOME"
+  },
+  {
+   "nome": "K-ONVERSA",
+   "repo": "konversa",
+   "foco": "voz e conversa de todas",
+   "url": "https://korvil-app.github.io/konversa/",
+   "comando": "chamar K-ONVERSA"
+  },
+  {
+   "nome": "K-EDITOR",
+   "repo": "keditor",
+   "foco": "imagem e vídeo",
+   "url": "https://korvil-app.github.io/keditor/",
+   "comando": "chamar K-EDITOR"
+  },
+  {
+   "nome": "K-LONE",
+   "repo": "klone",
+   "foco": "clona, extrai e recria",
+   "url": "https://korvil-app.github.io/klone/",
+   "comando": "chamar K-LONE"
+  }
+ ]
+}
