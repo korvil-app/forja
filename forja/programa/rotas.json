@@ -1,0 +1,66 @@
+{
+  "kai": {
+    "pasta": "kai",
+    "github": "https://github.com/korvil-app/kai.git"
+  },
+  "kbd": {
+    "pasta": "kbd",
+    "github": "https://github.com/korvil-app/kbd.git"
+  },
+  "kor": {
+    "pasta": "kor",
+    "github": "https://github.com/korvil-app/kor.git"
+  },
+  "sistemak": {
+    "pasta": "sistemak",
+    "github": "https://github.com/korvil-app/sistemak.git"
+  },
+  "ktp": {
+    "pasta": "ktp",
+    "github": "https://github.com/korvil-app/ktp.git"
+  },
+  "kafortunado": {
+    "pasta": "kafortunado",
+    "github": "https://github.com/korvil-app/kafortunado.git"
+  },
+  "kalma": {
+    "pasta": "kalma",
+    "github": "https://github.com/korvil-app/kalma.git"
+  },
+  "sok": {
+    "pasta": "sok",
+    "github": "https://github.com/korvil-app/sok.git"
+  },
+  "alfa": {
+    "pasta": "alfa",
+    "github": "https://github.com/korvil-app/alfa.git"
+  },
+  "omega": {
+    "pasta": "omega",
+    "github": "https://github.com/korvil-app/omega.git"
+  },
+  "forja": {
+    "pasta": "forja",
+    "github": "https://github.com/korvil-app/forja.git"
+  },
+  "kloja": {
+    "pasta": "kloja",
+    "github": "https://github.com/korvil-app/kloja.git"
+  },
+  "komfome": {
+    "pasta": "komfome",
+    "github": "https://github.com/korvil-app/komfome.git"
+  },
+  "konversa": {
+    "pasta": "konversa",
+    "github": "https://github.com/korvil-app/konversa.git"
+  },
+  "keditor": {
+    "pasta": "keditor",
+    "github": "https://github.com/korvil-app/keditor.git"
+  },
+  "klone": {
+    "pasta": "klone",
+    "github": "https://github.com/korvil-app/klone.git"
+  }
+}
