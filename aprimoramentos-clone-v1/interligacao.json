@@ -1,0 +1,148 @@
+{
+  "pacote": "forja/aprimoramentos-clone-v1",
+  "versao": 1,
+  "ias": [
+    "kai",
+    "konversa",
+    "kor",
+    "keditor",
+    "kbd",
+    "alfa",
+    "sok",
+    "forja",
+    "omega",
+    "klone",
+    "sistemak",
+    "ktp",
+    "kafortunado",
+    "kalma",
+    "kloja",
+    "komfome"
+  ],
+  "totalIAs": 16,
+  "donasPorNicho": {
+    "voz (escutar e falar)": "konversa",
+    "câmera e imagem vista ao vivo": "kor",
+    "edição final de imagem e vídeo": "keditor",
+    "texto, prompt e raciocínio": "kai",
+    "dado e banco": "kbd",
+    "automação e controle de aparelhos": "sok",
+    "construção de app e site": "forja",
+    "clonagem e recriação de funções": "klone",
+    "memória, perfis e backup": "alfa",
+    "execução de comandos combinados": "omega",
+    "núcleo e coordenação do sistema": "sistemak",
+    "treino e Projeto Transformação": "ktp",
+    "finanças e oportunidades": "kafortunado",
+    "alma, bem-estar e desenvolvimento humano": "kalma",
+    "loja": "kloja",
+    "comida e delivery": "komfome"
+  },
+  "regraDoDono": "Cada função mora só no repositório da IA dona do nicho. Função combinada conecta por eventos korvil:*, com o código de cada parte no repositório dela. Nada duplicado.",
+  "eventos": [
+    {
+      "nome": "korvil:voz-transcricao",
+      "emite": "konversa",
+      "quemEscuta": "todas",
+      "descricao": "texto do que a pessoa falou"
+    },
+    {
+      "nome": "korvil:voz-falando",
+      "emite": "konversa",
+      "quemEscuta": "todas",
+      "descricao": "começo e fim da fala da K-ONVERSA"
+    },
+    {
+      "nome": "korvil:voz-ouvindo",
+      "emite": "konversa",
+      "quemEscuta": "todas",
+      "descricao": "começo e fim da escuta"
+    },
+    {
+      "nome": "korvil:voz-comando",
+      "emite": "konversa",
+      "quemEscuta": "kor, forja, kai, sok, omega",
+      "descricao": "comando falado para a IA dona executar a parte dela"
+    },
+    {
+      "nome": "korvil:video-captura",
+      "emite": "kor",
+      "quemEscuta": "konversa, kai, keditor",
+      "descricao": "captura analisada com descrição em texto; a K-ONVERSA fala a descrição"
+    },
+    {
+      "nome": "korvil:texto-prompt",
+      "emite": "kai",
+      "quemEscuta": "forja, konversa, klone",
+      "descricao": "prompt final montado pelo KAI"
+    },
+    {
+      "nome": "korvil:app-gerado",
+      "emite": "forja",
+      "quemEscuta": "kai, klone, sok",
+      "descricao": "projeto gerado pela Forja a partir de descrição"
+    },
+    {
+      "nome": "korvil:evolucao",
+      "emite": "qualquer IA que evoluir",
+      "quemEscuta": "todas as 16",
+      "descricao": "avisa que uma IA ganhou versão nova; o registro de todas é atualizado"
+    }
+  ],
+  "evolucaoCompartilhada": {
+    "regra": "Quando uma IA evolui, o registro de evolução de todas as 16 é atualizado, para nenhuma ficar para trás.",
+    "versaoNovaSemApagarAntiga": true,
+    "comoFunciona": "A IA que evoluiu emite korvil:evolucao com nome, versão nova e o que mudou. Cada IA guarda esse aviso no seu registro. A versão antiga continua existindo; a nova entra como arquivo/pasta nova.",
+    "registroAtual": {
+      "kai": {
+        "versaoConhecida": 1
+      },
+      "konversa": {
+        "versaoConhecida": 1
+      },
+      "kor": {
+        "versaoConhecida": 1
+      },
+      "keditor": {
+        "versaoConhecida": 1
+      },
+      "kbd": {
+        "versaoConhecida": 1
+      },
+      "alfa": {
+        "versaoConhecida": 1
+      },
+      "sok": {
+        "versaoConhecida": 1
+      },
+      "forja": {
+        "versaoConhecida": 1
+      },
+      "omega": {
+        "versaoConhecida": 1
+      },
+      "klone": {
+        "versaoConhecida": 1
+      },
+      "sistemak": {
+        "versaoConhecida": 1
+      },
+      "ktp": {
+        "versaoConhecida": 1
+      },
+      "kafortunado": {
+        "versaoConhecida": 1
+      },
+      "kalma": {
+        "versaoConhecida": 1
+      },
+      "kloja": {
+        "versaoConhecida": 1
+      },
+      "komfome": {
+        "versaoConhecida": 1
+      }
+    }
+  },
+  "pronunciaFalada": "Nomes escritos podem ter sinais, mas falados nunca se diz o nome do sinal."
+}
