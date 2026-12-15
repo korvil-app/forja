@@ -1,0 +1,18 @@
+{
+  "ia": "Forja",
+  "nicho": "construção no PC e celular",
+  "regra": "conteúdo mora só neste repositório; outras IAs só linkam",
+  "pesquisa": "pesquisar na internet e passar na hora; salvar só o importante com fonte e data",
+  "funcoes": [
+    "Gerar site e app por descrição",
+    "Prévia ao vivo do criado",
+    "Editor de código",
+    "Modelos prontos KORVIL",
+    "Baixar projeto completo",
+    "Instalar no PC e no celular",
+    "Publicar no GitHub",
+    "Sincronizar mesma conta",
+    "Ferramentas de construção",
+    "Receber ideia do Kai e construir"
+  ]
+}

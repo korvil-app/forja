@@ -1,0 +1,59 @@
+{
+  "ia": "Forja",
+  "repo": "forja",
+  "nicho": "construção no PC e celular",
+  "comandos": [
+    {
+      "nome": "Gerar site e app por descrição",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Prévia ao vivo do criado",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Editor de código",
+      "tipo": "funciona-aqui"
+    },
+    {
+      "nome": "Modelos prontos KORVIL",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Baixar projeto completo",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Instalar no PC e no celular",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Publicar no GitHub",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Sincronizar mesma conta",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Ferramentas de construção",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    },
+    {
+      "nome": "Receber ideia do Kai e construir",
+      "tipo": "pronto-para-conectar-ou-chama-dona"
+    }
+  ],
+  "combinacoes": {
+    "pesquisa": "kbd",
+    "extracao": "klone",
+    "voz": "konversa",
+    "imagem_camera": "kor",
+    "edicao": "keditor",
+    "texto": "kai",
+    "construcao": "forja",
+    "automacao": "sok",
+    "memoria": "alfa",
+    "entrega": "omega"
+  }
+}
