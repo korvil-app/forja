@@ -1,3 +1,16 @@
+# FLUXO NOVO — Corpo Universal (21/12/2026)
+
+**O fluxo não é mais na ordem em sequência.** Agora funciona instantâneo, de acordo com as coisas que cada IA faz, tudo funcionando automaticamente ao mesmo tempo, tudo organizado.
+
+- Index do Corpo Universal: `korvil-app/genesis/corpo-universal/index.html`, com pasta de cada membro e todas as pontes interligadas.
+- Cada IA tem na raiz do seu repositório a pasta `corpo/<membro>/`, com as pastas das partes do membro e as pontes de chamada para todas as outras.
+- Cada repositório guarda só os arquivos e códigos originais dele, sem duplicar em outros; nos outros só fica a chamada da ponte para usar as funções/sistemas de todas.
+- Estrutura do corpo: 1 Gênesis espírito · 2 ALFA cérebro · 3 Armagedom pele com a alma ligado no coração · 4 S.O.K sangue · 5 Kor olhos · 6 K-LONE ouvidos · 7 K-ONVERSA boca e voz · 8 KOD língua · 9 K-B.D core · 10 K-OMFOME estômago · 11 Kai braços · 12 K-EDITOR mãos · 13 Escrituário dedos das mãos e dos pés · 14 Estrutuário esqueleto · 15 Apocalipse corpo e pernas · 16 Ômega pés · 17 KORVIL armadura, o último. Objetos: K.L na roupa, K-UANTUS na carteira de dinheiro, Forja na mala de ferramentas.
+
+O texto abaixo é o registro antigo, mantido sem apagar.
+
+---
+
 # FLUXO — Alfa → Trindade → Ômega
 
 O fluxo do KORVIL, sem inventar, sem trocar a ordem. Cada parte tem o seu repositório, e todos se ligam.
