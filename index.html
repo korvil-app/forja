@@ -81,4 +81,9 @@ function baixarPedido(){const j={pedidos:[novoPedido()]};const a=document.create
  a.href=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:"application/json"}));a.download="pedidos.json";a.click();
  log("pedidos.json baixado: coloque na pasta programa/ do computador.")}
 historico(HIST_URL);
-</script><script src="https://korvil-app.github.io/konversa/anuncios/anuncios-korvil.js" data-ia="forja"></script><script src="https://korvil-app.github.io/konversa/vozes/vozes.js" data-ia="forja"></script></body></html>
+</script><script src="https://korvil-app.github.io/konversa/anuncios/anuncios-korvil.js" data-ia="forja"></script><script src="https://korvil-app.github.io/konversa/vozes/vozes.js" data-ia="forja"></script>
+<!-- KORVIL: icone/menu IAs API dentro da pagina original (konector) -->
+<script>window.KORVIL_IA="forja";</script>
+<script src="https://korvil-app.github.io/kod/konector/cloudflare/k-command.js"></script>
+<script src="https://korvil-app.github.io/kod/konector/menu-ias-api.js"></script>
+</body></html>
