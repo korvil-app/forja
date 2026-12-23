@@ -1,4 +1,4 @@
-/* K-ONVERTOR · transformadores: motor arquivo virar outro arquivo (GIF/imagem/vídeo/áudio) */
+/* K-onvertor · transformadores: motor arquivo virar outro arquivo (GIF/imagem/vídeo/áudio) */
 "use strict";
 /* ===== TRANSFORMADOR de tipo + conversor de peso (vídeo/áudio/GIF) ===== */
 function pickRecorderMime(video){
@@ -269,6 +269,8 @@ async function convertFile(file, target, opts){
     const audio = await decodeAudio(file);
     return { blob: new Blob([wavBytes(audio.channels, audio.sampleRate)], { type: "audio/wav" }), name: stem + ".wav" };
   }
+  const extra = await convertExtra(file, target, opts, quality, stem);
+  if(extra) return extra;
   if(target === "base64"){
     const bytes = new Uint8Array(await file.arrayBuffer());
     return { blob: new Blob([bytesToBase64(bytes)], { type: "text/plain;charset=utf-8" }), name: file.name + ".base64.txt" };

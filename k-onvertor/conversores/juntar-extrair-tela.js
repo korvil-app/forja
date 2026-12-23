@@ -1,4 +1,4 @@
-/* K-ONVERTOR · conversores: tela juntar/compactar e ler/extrair */
+/* K-onvertor · conversores: tela juntar/compactar e ler/extrair */
 "use strict";
 /* ================= 1 · JUNTAR E DEIXAR LEVE ================= */
 let packItems = [];
@@ -268,7 +268,7 @@ $("btnExtractZip").addEventListener("click", async () => {
       .map(f => ({ path: f.relPath, data: f.data }));
     (restored.info.emptyDirs || []).forEach(d => okFiles.push({ path: d, isDir: true }));
     if(!okFiles.length) throw new Error("Nenhum arquivo certo para restaurar.");
-    const mother = restored.info.mother || "K-ONVERTOR-restaurado";
+    const mother = restored.info.mother || "K-onvertor-restaurado";
     const rebuilt = await buildPackage(okFiles, mother, "compativel");
     downloadBlob(new Blob([rebuilt.bytes], { type: "application/zip" }), safeFileName(mother) + "-restaurado.zip");
     setStatus($("restoreStatus"),
@@ -283,7 +283,7 @@ $("btnExtractFolder").addEventListener("click", async () => {
   try{
     const chosen = await window.showDirectoryPicker();
     const restored = await ensureRestored();
-    const mother = restored.info.mother || "K-ONVERTOR-extraido";
+    const mother = restored.info.mother || "K-onvertor-extraido";
     let motherHandle = chosen;
     for(const seg of sanitizePath(mother).split("/").filter(Boolean))
       motherHandle = await motherHandle.getDirectoryHandle(seg, { create: true });

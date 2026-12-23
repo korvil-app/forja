@@ -1,4 +1,4 @@
-/* K-ONVERTOR · transformadores: dados/texto/documentos virar outro arquivo */
+/* K-onvertor · transformadores: dados/texto/documentos virar outro arquivo */
 "use strict";
 /* ---------- Texto / dados ---------- */
 function parseCsv(text){

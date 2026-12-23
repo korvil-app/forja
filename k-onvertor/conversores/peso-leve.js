@@ -1,4 +1,4 @@
-/* K-ONVERTOR · conversores: peso leve (imagem/quadro/áudio) */
+/* K-onvertor · conversores: peso leve (imagem/quadro/áudio) */
 "use strict";
 /* ================= 3 · CONVERTER ================= */
 const IMAGE_EXTS = ["png","jpg","jpeg","webp","gif","bmp","avif","svg","ico"];
@@ -16,23 +16,47 @@ function fileKind(file){
   if(ext === "html" || ext === "htm") return "html";
   if(["docx","xlsx","pptx"].includes(ext)) return "office";
   if(ext === "b64" || ext === "base64") return "base64";
+  if(ext === "pdf") return "pdf";
+  if(ext === "srt") return "srt";
+  if(ext === "vtt") return "vtt";
+  if(ext === "gz") return "gzip";
   if(CODE_EXTS.includes(ext) || type.startsWith("text/")) return "texto";
   return "outro";
 }
 function convertTargets(kind){
   const b64 = ["base64", "Base64 (.txt) — código do arquivo inteiro"];
+  const gz = ["gzip", "GZIP (.gz) — compactado leve, abre aqui de volta"];
   switch(kind){
-    case "imagem": return [["jpg","Imagem JPG leve"],["webp","Imagem WebP leve"],["png","Imagem PNG"],["video-leve","Vídeo leve WebM/MP4 (imagem ou GIF animado)"], b64];
-    case "audio": return [["audio-leve","Áudio leve WebM/Opus (bem menor)"],["wav","Áudio WAV (som inteiro, sem perda nova)"], b64];
-    case "video": return [["video-leve","Vídeo leve WebM/MP4 (mesmo vídeo, peso menor)"],["audio-leve","Áudio leve — só o som, bem menor"],["wav","WAV — só o som do vídeo"],["frame-png","Foto PNG do quadro"],["frame-jpg","Foto JPG do quadro"],["gif","GIF animado leve"], b64];
-    case "csv": return [["json","JSON"],["csv-html","Tabela HTML"], b64];
-    case "json": return [["csv","CSV"],["json-formatado","JSON formatado (organizado)"], b64];
-    case "markdown": return [["md-html","HTML (página)"],["pdf","PDF"], b64];
-    case "html": return [["texto","Texto puro (.txt)"],["pdf","PDF"], b64];
-    case "office": return [["office-texto","Texto puro (.txt)"],["office-html","HTML (página com o texto)"], b64];
+    case "imagem": return [
+      ["webp-720","WebP leve 720px (anexador)"],["webp-1080","WebP 1080px"],["webp-480","WebP bem leve 480px"],
+      ["jpg-720","JPG leve 720px"],["jpg-1080","JPG 1080px"],["jpg-480","JPG bem leve 480px"],
+      ["avif","AVIF leve (se o navegador gerar)"],["cinza","Preto e branco leve (JPG)"],
+      ["miniatura","Miniatura 320px WebP"],["ico","Ícone .ico 64px"],["pdf-img","PDF com a imagem"],
+      ["jpg","Imagem JPG (qualidade/largura abaixo)"],["webp","Imagem WebP (qualidade/largura abaixo)"],
+      ["png","Imagem PNG"],["video-leve","Vídeo leve WebM/MP4 (imagem ou GIF animado)"], gz, b64];
+    case "audio": return [
+      ["audio-32","Áudio bem leve 32 kbps (voz)"],["audio-64","Áudio leve 64 kbps"],
+      ["audio-96","Áudio 96 kbps"],["audio-128","Áudio 128 kbps (música)"],
+      ["wav-22050","WAV mono leve 22050 Hz"],["wav-16000","WAV mono bem leve 16000 Hz"],
+      ["audio-leve","Áudio leve WebM/Opus (qualidade abaixo)"],["wav","Áudio WAV inteiro"], gz, b64];
+    case "video": return [
+      ["video-240","Vídeo bem leve 240p"],["video-360","Vídeo leve 360p"],["video-480","Vídeo 480p"],
+      ["video-720","Vídeo 720p"],["video-leve","Vídeo leve (largura/qualidade abaixo)"],
+      ["audio-64","Só o som leve 64 kbps"],["audio-leve","Só o som WebM/Opus"],["wav","WAV — só o som"],
+      ["frame-webp","Foto WebP do quadro"],["frame-jpg","Foto JPG do quadro"],["frame-png","Foto PNG do quadro"],
+      ["gif","GIF animado leve"],["gif-320","GIF bem leve 320px"], gz, b64];
+    case "csv": return [["json","JSON"],["csv-md","Tabela Markdown"],["csv-html","Tabela HTML"],["min","CSV enxuto (sem espaços sobrando)"], gz, b64];
+    case "json": return [["csv","CSV"],["json-md","Tabela Markdown"],["json-html","HTML (página)"],["min","JSON minificado (bem menor)"],["json-formatado","JSON formatado"], gz, b64];
+    case "markdown": return [["md-html","HTML (página)"],["md-txt","Texto puro"],["pdf","PDF"],["min","Markdown enxuto"], gz, b64];
+    case "html": return [["texto","Texto puro (.txt)"],["html-md","Markdown"],["pdf","PDF"],["min","HTML minificado"], gz, b64];
+    case "office": return [["office-texto","Texto puro (.txt)"],["office-html","HTML (página com o texto)"], gz, b64];
+    case "pdf": return [["pdf-txt","Texto do PDF (.txt)"], gz, b64];
+    case "srt": return [["srt-vtt","Legenda WebVTT (.vtt)"],["min","Legenda enxuta"], gz, b64];
+    case "vtt": return [["vtt-srt","Legenda SRT (.srt)"],["min","Legenda enxuta"], gz, b64];
+    case "gzip": return [["gunzip","Descompactar GZIP (arquivo original)"]];
     case "base64": return [["arquivo-base64","Arquivo original (decodificar Base64)"]];
-    case "texto": return [["texto-html","HTML (página)"],["pdf","PDF"],["arquivo-base64","Arquivo (se o texto for Base64)"], b64];
-    default: return [b64];
+    case "texto": return [["texto-html","HTML (página)"],["pdf","PDF"],["txt-csv","CSV (uma linha por linha)"],["txt-json","JSON (lista de linhas)"],["min","Texto enxuto"],["arquivo-base64","Arquivo (se o texto for Base64)"], gz, b64];
+    default: return [gz, b64];
   }
 }
 function canvasToBlob(canvas, type, quality){

@@ -1,12 +1,12 @@
-/* K-ONVERTOR · conversores: ZIP juntar/compactar leve e extrair conferindo */
+/* K-onvertor · conversores: ZIP juntar/compactar leve e extrair conferindo */
 "use strict";
 /*CORE-START*/
 const TE = new TextEncoder();
 const TD = new TextDecoder("utf-8");
 const MB = 1024 * 1024;
-const MANIFEST_NAME = "_K-ONVERTOR-manifesto.json";
-const README_NAME = "_LEIA-ME-K-ONVERTOR.txt";
-const DATA_DIR = "_K-ONVERTOR-dados";
+const MANIFEST_NAME = "_K-onvertor-manifesto.json";
+const README_NAME = "_LEIA-ME-K-onvertor.txt";
+const DATA_DIR = "_K-onvertor-dados";
 
 function fmtBytes(n){
   if(n === null || n === undefined || isNaN(n)) return "—";
@@ -266,7 +266,7 @@ async function extractEntry(bytes, entry){
   return data;
 }
 
-/* ---------- Pacote K-ONVERTOR ---------- */
+/* ---------- Pacote K-onvertor ---------- */
 function dirEntriesFor(mother, relPaths, extraDirs){
   const dirs = new Set([mother + "/"]);
   for(const d of (extraDirs || [])) dirs.add(mother + "/" + d + "/");
@@ -278,7 +278,7 @@ function dirEntriesFor(mother, relPaths, extraDirs){
 }
 function readmeText(manifest){
   const lines = [
-    "K-ONVERTOR — pacote " + (manifest.modo === "leve" ? "LEVE MÁXIMO" : "COMPATÍVEL"),
+    "K-onvertor — pacote " + (manifest.modo === "leve" ? "LEVE MÁXIMO" : "COMPATÍVEL"),
     "Pasta mãe: " + manifest.pastaMae,
     "Arquivos originais: " + manifest.arquivos.length,
     ""
@@ -288,7 +288,7 @@ function readmeText(manifest){
       "Neste modo, arquivo repetido idêntico foi guardado 1 vez só,",
       "na pasta " + DATA_DIR + ", com o nome sendo o SHA-256 dele.",
       "Para restaurar TODOS os arquivos nos caminhos originais,",
-      "abra este ZIP no K-ONVERTOR, aba 'Ler e extrair'.",
+      "abra este ZIP no K-onvertor, aba 'Ler e extrair'.",
       "O mapa completo de caminhos está em " + MANIFEST_NAME + "."
     );
   }else{
@@ -303,7 +303,7 @@ function readmeText(manifest){
 }
 /* files: [{path, data:Uint8Array, mtime}] */
 async function buildPackage(files, motherRaw, mode, onProgress){
-  const mother = sanitizePath(motherRaw) || "K-ONVERTOR-pacote";
+  const mother = sanitizePath(motherRaw) || "K-onvertor-pacote";
   if(!files.length) throw new Error("Nenhum arquivo escolhido.");
   /* caminhos limpos, sem colisão e sem usar os nomes reservados na raiz */
   const used = new Set([MANIFEST_NAME.toLowerCase(), README_NAME.toLowerCase()]);
@@ -314,7 +314,7 @@ async function buildPackage(files, motherRaw, mode, onProgress){
     let rel = sanitizePath(f.path) || baseName(f.path) || "arquivo";
     if(used.has(rel.toLowerCase()) || rel.toLowerCase().startsWith(DATA_DIR.toLowerCase() + "/")){
       const dot = rel.lastIndexOf("."), slash = rel.lastIndexOf("/");
-      rel = dot > slash ? rel.slice(0, dot) + " (K-ONVERTOR)" + rel.slice(dot) : rel + " (K-ONVERTOR)";
+      rel = dot > slash ? rel.slice(0, dot) + " (K-onvertor)" + rel.slice(dot) : rel + " (K-onvertor)";
     }
     let candidate = rel, n = 2;
     while(used.has(candidate.toLowerCase())){
@@ -340,7 +340,7 @@ async function buildPackage(files, motherRaw, mode, onProgress){
   const manifestFiles = items.map(it => ({ caminho: it.path, tamanho: it.data.length, sha256: it.sha256 }));
   function makeManifest(modo){
     return {
-      app: "K-ONVERTOR", versao: 1, modo, pastaMae: mother,
+      app: "K-onvertor", versao: 1, modo, pastaMae: mother,
       criadoEm: new Date().toISOString(),
       totalOriginalBytes: totalOriginal,
       pastasVazias: emptyDirs,
@@ -413,11 +413,11 @@ async function readPackage(bytes){
     try{ manifest = JSON.parse(TD.decode(await extractEntry(bytes, manifestEntry))); }
     catch(e){ manifest = null; }
   }
-  if(manifest && manifest.app === "K-ONVERTOR" && Array.isArray(manifest.arquivos)){
+  if(manifest && (manifest.app === "K-onvertor" || manifest.app === "CONVERSOR" || manifest.app === "K-" + "ONVERTOR") && Array.isArray(manifest.arquivos)){
     const unique = new Set(manifest.arquivos.map(a => a.sha256));
     return {
       type: manifest.modo === "leve" ? "leve" : "compativel",
-      typeLabel: manifest.modo === "leve" ? "Pacote leve máximo K-ONVERTOR" : "Pacote compatível K-ONVERTOR",
+      typeLabel: manifest.modo === "leve" ? "Pacote leve máximo K-onvertor" : "Pacote compatível K-onvertor",
       mother: manifest.pastaMae || "",
       manifest, entries,
       items: manifest.arquivos.map(a => ({ path: a.caminho, size: a.tamanho, sha256: a.sha256 })),
@@ -431,7 +431,7 @@ async function readPackage(bytes){
   const mother = (roots.size === 1 && fileEntries.every(e => e.name.includes("/"))) ? Array.from(roots)[0] : "";
   return {
     type: "comum",
-    typeLabel: "ZIP comum (sem manifesto K-ONVERTOR)",
+    typeLabel: "ZIP comum (sem manifesto K-onvertor)",
     mother, manifest: null, entries,
     items: fileEntries.map(e => ({ path: e.name, size: e.size, sha256: null })),
     totalSize: fileEntries.reduce((s, e) => s + e.size, 0),

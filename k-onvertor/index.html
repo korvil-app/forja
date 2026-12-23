@@ -7,7 +7,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#762ed0">
-<title>K-ONVERTOR</title>
+<title>K-onvertor</title>
 <style>
   *{box-sizing:border-box}
   :root{
@@ -127,7 +127,7 @@
         <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#ffe93d" stroke="#38e1ff" stroke-width="1.1" stroke-linejoin="round"/></svg>
       </div>
       <div>
-        <h1><span class="k">K</span>-ONVERTOR</h1>
+        <h1><span class="k">K</span>-onversor</h1>
         <div class="sub">Conversor + transformador · conversor deixa pesado leve para anexar · transformador muda um arquivo em outro</div>
       </div>
     </div>
@@ -137,7 +137,7 @@
     </div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Funções do K-ONVERTOR">
+  <nav class="tabs" role="tablist" aria-label="Funções do K-onvertor">
     <button type="button" role="tab" data-tab="pack" aria-selected="true">1 · Juntar e deixar leve</button>
     <button type="button" role="tab" data-tab="extract" aria-selected="false">2 · Ler e extrair</button>
     <button type="button" role="tab" data-tab="convert" aria-selected="false">3 · Converter</button>
@@ -166,7 +166,7 @@
     <div class="row">
       <div>
         <label for="motherName">Nome da pasta mãe (dentro do ZIP)</label>
-        <input type="text" id="motherName" value="K-ONVERTOR-pacote" autocomplete="off">
+        <input type="text" id="motherName" value="K-onvertor-pacote" autocomplete="off">
       </div>
     </div>
 
@@ -174,12 +174,12 @@
       <label class="choice">
         <input type="radio" name="packMode" value="compativel" checked>
         <b>ZIP compatível</b>
-        <span>Todos os arquivos originais dentro do ZIP. Qualquer lugar lê, descreve e extrai direto, sem precisar do K-ONVERTOR.</span>
+        <span>Todos os arquivos originais dentro do ZIP. Qualquer lugar lê, descreve e extrai direto, sem precisar do K-onvertor.</span>
       </label>
       <label class="choice">
         <input type="radio" name="packMode" value="leve">
-        <b>Leve máximo K-ONVERTOR</b>
-        <span>Arquivo repetido idêntico é guardado 1 vez só. Extraindo aqui no K-ONVERTOR, todos voltam em todos os caminhos originais. Se não ficar menor que o compatível, entrego o menor dos dois e aviso.</span>
+        <b>Leve máximo K-onvertor</b>
+        <span>Arquivo repetido idêntico é guardado 1 vez só. Extraindo aqui no K-onvertor, todos voltam em todos os caminhos originais. Se não ficar menor que o compatível, entrego o menor dos dois e aviso.</span>
       </label>
     </div>
 
@@ -243,7 +243,7 @@
   <!-- ============ 3 CONVERT ============ -->
   <section class="panel" id="panel-convert" role="tabpanel">
     <h2>Converter — pesado ficar leve</h2>
-    <p class="lead">Aqui é a parte dos pesos: deixar o arquivo o mais leve possível para passar nos anexadores. GIF pesado vira vídeo leve, vídeo e áudio encolhem, imagem ajusta qualidade e largura. Mostro o peso antes e depois.</p>
+    <p class="lead">Aqui é a parte dos pesos: deixar o arquivo o mais leve possível para passar nos anexadores. Não é só ZIP: imagem, vídeo, áudio, texto, dados e PDF têm várias formas leves (resoluções, qualidades e bitrates prontos para anexador). Mostro o peso antes e depois.</p>
     <div class="drop" id="convertDrop">
       <strong>Arraste um arquivo para cá</strong>
       ou use o botão abaixo
@@ -286,7 +286,7 @@
   <!-- ============ 4 TRANSFORM ============ -->
   <section class="panel" id="panel-transform" role="tabpanel">
     <h2>Transformar — um arquivo virar outro arquivo</h2>
-    <p class="lead">Aqui é a parte do tipo: imagem vira vídeo, vídeo vira GIF ou foto, GIF vira vídeo, som sai do vídeo. E também imagem com efeitos, áudio mais rápido/lento/reverso e texto reescrito. Tudo de verdade, gerando arquivo novo para baixar.</p>
+    <p class="lead">Aqui é a parte do tipo: imagem vira vídeo/GIF/PDF, vídeo vira GIF/foto/som/folha de quadros, música vira vídeo e imagem de onda/espectro, dados e legendas viram outro formato. E também imagem com efeitos, áudio mais rápido/lento/reverso e texto reescrito. Tudo de verdade, gerando arquivo novo para baixar.</p>
 
     
     <h3>Transformar tipo de arquivo</h3>
@@ -371,7 +371,7 @@
   </section>
 
   <footer>
-    K-ONVERTOR · programa da Forja + K-B.D + K-EDITOR/K-O.R<br>
+    K-onvertor · programa da Forja + K-B.D + K-EDITOR/K-O.R<br>
     Roda inteiro no seu aparelho, sem servidor e sem biblioteca externa — funciona também exportado e offline.
   </footer>
 </div>
@@ -387,7 +387,7 @@
 <script>
 "use strict";
 /* núcleo exposto para teste */
-window.KONVERTOR = {
+window.Konversor = {
   buildPackage, readPackage, restorePackage, buildZip, parseZip, extractEntry,
   splitBytes, csvToJson, jsonToCsv, mdToHtml, htmlToText, pdfBytes, wavBytes,
   sha256Hex, crc32, convertFile, transformChannels, textSummary, officeToText,
@@ -397,6 +397,14 @@ renderPackList();
 updateSliderLabels();
 
 </script>
+<script src="conversores/imagem-leve.js"></script>
+<script src="conversores/video-audio-leve.js"></script>
+<script src="conversores/texto-dados-leve.js"></script>
+<script src="conversores/documento-leve.js"></script>
+<script src="transformadores/musica-video.js"></script>
+<script src="transformadores/imagem-video-extra.js"></script>
+<script src="transformadores/dados-extra.js"></script>
+<script src="conversores/formas-extras.js"></script>
 <script src="transformadores/tipo-tela.js"></script>
 </body>
 </html>

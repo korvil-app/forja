@@ -1,4 +1,4 @@
-/* K-ONVERTOR · transformadores: efeitos de imagem, áudio e texto */
+/* K-onvertor · transformadores: efeitos de imagem, áudio e texto */
 "use strict";
 /* ================= 4 · TRANSFORMAR ================= */
 /* imagem */

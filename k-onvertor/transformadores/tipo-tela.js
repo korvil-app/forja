@@ -1,12 +1,26 @@
-/* K-ONVERTOR · transformadores: tela transformar tipo */
+/* K-onvertor · transformadores: tela transformar tipo */
 "use strict";
 /* ===== TRANSFORMAR TIPO (bloco da aba 4) ===== */
 function tipoTargets(kind){
   const b64 = ["base64", "Base64 (.txt)"];
   switch(kind){
-    case "imagem": return [["video-leve","Vídeo WebM/MP4 (GIF animado mantém a animação)"],["png","Imagem PNG"],["jpg","Imagem JPG"],["webp","Imagem WebP"], b64];
-    case "video": return [["gif","GIF animado"],["frame-png","Foto PNG do quadro"],["frame-jpg","Foto JPG do quadro"],["video-leve","Vídeo WebM/MP4"],["audio-leve","Áudio — só o som"],["wav","WAV — só o som"], b64];
-    case "audio": return [["audio-leve","Áudio WebM/Opus"],["wav","Áudio WAV"], b64];
+    case "imagem": return [
+      ["video-leve","Vídeo WebM/MP4 (GIF animado mantém a animação)"],
+      ["zoom-video","Vídeo com zoom (imagem se mexendo)"],
+      ["img-gif","GIF animado com zoom"],
+      ["gif-foto-png","Foto PNG do 1º quadro do GIF"],["gif-foto-jpg","Foto JPG do 1º quadro do GIF"],
+      ["gif-quadros","ZIP com todos os quadros do GIF (PNG)"],
+      ["pdf-img","PDF com a imagem"],["ico","Ícone .ico 64px"],
+      ["png","Imagem PNG"],["jpg","Imagem JPG"],["webp","Imagem WebP"],["avif","Imagem AVIF"], b64];
+    case "video": return [
+      ["gif","GIF animado"],["folha-quadros","Imagem com 12 quadros (folha de contato)"],
+      ["frame-png","Foto PNG do quadro"],["frame-jpg","Foto JPG do quadro"],["frame-webp","Foto WebP do quadro"],
+      ["video-leve","Vídeo WebM/MP4"],["audio-leve","Áudio — só o som"],["wav","WAV — só o som"], b64];
+    case "audio": return [
+      ["musica-video","Vídeo com a música (onda animada + som)"],
+      ["onda-img","Imagem da onda do som (PNG)"],
+      ["espectro-img","Imagem do espectro do som (PNG)"],
+      ["audio-leve","Áudio WebM/Opus"],["wav","Áudio WAV"], b64];
     default: return convertTargets(kind);
   }
 }

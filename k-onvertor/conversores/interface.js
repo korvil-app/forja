@@ -1,4 +1,4 @@
-/* K-ONVERTOR · interface comum (abas, baixar/copiar código completo) */
+/* K-onvertor · interface comum (abas, baixar/copiar código completo) */
 "use strict";
 /* ================= INTERFACE ================= */
 const $ = id => document.getElementById(id);
@@ -54,7 +54,7 @@ async function fullCode(){
   return "<!doctype html>\n" + clone.outerHTML + "\n";
 }
 $("btnDownloadCode").addEventListener("click", async () => {
-  try{ downloadBlob(new Blob([await fullCode()], { type: "text/html;charset=utf-8" }), "K-ONVERTOR.html"); }
+  try{ downloadBlob(new Blob([await fullCode()], { type: "text/html;charset=utf-8" }), "K-onvertor.html"); }
   catch(e){ alert("Não deu para montar o arquivo completo: " + e.message); }
 });
 $("btnCopyCode").addEventListener("click", async ev => {

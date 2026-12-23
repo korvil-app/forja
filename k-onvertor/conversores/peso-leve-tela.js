@@ -1,4 +1,4 @@
-/* K-ONVERTOR · conversores: tela converter peso */
+/* K-onvertor · conversores: tela converter peso */
 "use strict";
 let convertFileState = null;
 function setConvertFile(file){
@@ -8,7 +8,7 @@ function setConvertFile(file){
   const kind = fileKind(file);
   info.classList.remove("hidden");
   info.innerHTML = "<b>" + escapeHtml(file.name) + "</b> · " + fmtBytes(file.size) + " · tipo: <b>" + escapeHtml(kind) + "</b>" +
-    (kind === "outro" ? "<br>Para este tipo, a conversão real aqui é Base64 (e juntar no ZIP, aba 1). Não vou fingir outra." : "");
+    (kind === "outro" ? "<br>Para este tipo, as formas reais aqui são GZIP leve e Base64 (e juntar no ZIP, aba 1). Não vou fingir outra." : "");
   select.innerHTML = "";
   for(const [value, label] of convertTargets(kind)){
     const opt = document.createElement("option");
