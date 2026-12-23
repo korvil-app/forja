@@ -1,4 +1,4 @@
-/* K-onvertor · conversores: tela converter peso */
+/* K-onvertor · convertores: tela converter peso */
 "use strict";
 let convertFileState = null;
 function setConvertFile(file){

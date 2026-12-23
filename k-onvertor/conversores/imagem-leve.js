@@ -1,4 +1,4 @@
-/* K-onvertor · conversores: imagem leve em várias formas (peso) */
+/* K-onvertor · convertores: imagem leve em várias formas (peso) */
 "use strict";
 async function imagePreset(file, format, quality, width){
   const blob = await convertImage(file, format, quality, width);

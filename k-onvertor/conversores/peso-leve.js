@@ -1,4 +1,4 @@
-/* K-onvertor · conversores: peso leve (imagem/quadro/áudio) */
+/* K-onvertor · convertores: peso leve (imagem/quadro/áudio) */
 "use strict";
 /* ================= 3 · CONVERTER ================= */
 const IMAGE_EXTS = ["png","jpg","jpeg","webp","gif","bmp","avif","svg","ico"];

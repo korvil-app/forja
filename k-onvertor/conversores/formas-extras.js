@@ -1,4 +1,4 @@
-/* K-onvertor · conversores/transformadores: despacho das formas extras */
+/* K-onvertor · convertores/transformadores: despacho das formas extras */
 "use strict";
 async function convertExtra(file, target, opts, quality, stem){
   const width = opts.width || 0;

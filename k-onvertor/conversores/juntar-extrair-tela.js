@@ -1,4 +1,4 @@
-/* K-onvertor · conversores: tela juntar/compactar e ler/extrair */
+/* K-onvertor · convertores: tela juntar/compactar e ler/extrair */
 "use strict";
 /* ================= 1 · JUNTAR E DEIXAR LEVE ================= */
 let packItems = [];

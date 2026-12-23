@@ -1,4 +1,4 @@
-/* K-onvertor · conversores: documento leve (imagem/PDF) */
+/* K-onvertor · convertores: documento leve (imagem/PDF) */
 "use strict";
 async function imageToPdf(file, quality, width){
   const jpg = await convertImage(file, "jpg", quality, width || 1600);

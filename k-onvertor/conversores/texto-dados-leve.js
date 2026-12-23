@@ -1,4 +1,4 @@
-/* K-onvertor · conversores: texto/dados leves + gzip (peso) */
+/* K-onvertor · convertores: texto/dados leves + gzip (peso) */
 "use strict";
 async function gzipBytes(bytes){
   if(typeof CompressionStream === "undefined") throw new Error("Este navegador não compacta gzip (sem CompressionStream). Use o ZIP da aba 1.");

@@ -1,4 +1,4 @@
-/* K-onvertor · conversores: ZIP juntar/compactar leve e extrair conferindo */
+/* K-onvertor · convertores: ZIP juntar/compactar leve e extrair conferindo */
 "use strict";
 /*CORE-START*/
 const TE = new TextEncoder();

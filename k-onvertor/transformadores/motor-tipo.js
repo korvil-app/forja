@@ -1,6 +1,6 @@
 /* K-onvertor · transformadores: motor arquivo virar outro arquivo (GIF/imagem/vídeo/áudio) */
 "use strict";
-/* ===== TRANSFORMADOR de tipo + conversor de peso (vídeo/áudio/GIF) ===== */
+/* ===== TRANSFORMADOR de tipo + convertor de peso (vídeo/áudio/GIF) ===== */
 function pickRecorderMime(video){
   if(typeof MediaRecorder === "undefined") return null;
   const list = video

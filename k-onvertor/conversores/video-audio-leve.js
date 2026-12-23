@@ -1,4 +1,4 @@
-/* K-onvertor · conversores: vídeo e áudio leves em várias formas (peso) */
+/* K-onvertor · convertores: vídeo e áudio leves em várias formas (peso) */
 "use strict";
 async function videoPreset(file, width, quality){
   const kind = fileKind(file);
