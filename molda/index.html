@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>TESTE — KORVIL</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#03040a; --panel:#0a0d1d; --panel2:#0e1230;
+  --cyan:#00e5ff; --purple:#a855f7; --violet:#762ed0; --green:#22ff9a; --amber:#fbbf24;
+  --text:#eef2ff; --muted:#9aa7d0; --line:#24306b;
+}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{min-height:100dvh;display:flex;flex-direction:column;
+  background:
+    radial-gradient(700px 320px at 15% -5%,rgba(118,46,208,.35),transparent 60%),
+    radial-gradient(700px 320px at 90% -5%,rgba(0,229,255,.22),transparent 60%),
+    var(--bg);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:44px}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+
+/* ---------- topo ---------- */
+header{padding:14px 16px 10px;text-align:center}
+h1{margin:0;font-size:clamp(34px,7vw,56px);letter-spacing:.35em;text-indent:.35em;font-weight:900;
+  background:linear-gradient(90deg,var(--cyan),#7dd3fc,var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(0,229,255,.35))}
+.sub{margin:4px 0 12px;color:var(--muted);font-size:14px}
+.accounts{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:760px;margin:0 auto}
+.acc{flex:1 1 220px;max-width:360px;padding:16px 12px;border-radius:16px;border:2px solid var(--line);
+  background:linear-gradient(180deg,var(--panel2),var(--panel));color:var(--text);
+  font-size:clamp(18px,4vw,24px);font-weight:800;letter-spacing:.04em}
+.acc small{display:block;margin-top:3px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+.acc.on-cyan{border-color:var(--cyan);box-shadow:0 0 18px rgba(0,229,255,.45),inset 0 0 18px rgba(0,229,255,.12);color:#bffcff}
+.acc.on-purple{border-color:var(--purple);box-shadow:0 0 18px rgba(168,85,247,.5),inset 0 0 18px rgba(168,85,247,.14);color:#ecd9ff}
+
+/* ---------- layout ---------- */
+main{flex:1;display:grid;grid-template-columns:310px minmax(0,1fr);gap:12px;align-items:start;
+  padding:6px 12px 12px;max-width:1700px;width:100%;margin:0 auto}
+.col{background:rgba(10,13,29,.88);border:1px solid var(--line);border-radius:16px;padding:12px;min-width:0}
+.col h2{margin:0 0 10px;font-size:13px;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}
+.right{display:flex;flex-direction:column;gap:12px;min-width:0}
+input[type=search]{width:100%;min-height:44px;padding:10px 12px;border-radius:10px;
+  border:1px solid var(--line);background:#05071a;color:var(--text);font-size:16px}
+input[type=search]::placeholder{color:#5f6ca3}
+.empty{color:var(--muted);font-size:15px;margin:4px 0 0}
+.status{color:var(--muted);font-size:13px;margin:8px 0 0;overflow-wrap:anywhere}
+.status b{color:#bffcff}
+.status .warn{color:var(--amber);font-weight:700}
+.status .err{color:#ff7d9c;font-weight:700}
+.btn{min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid var(--cyan);
+  background:#04222e;color:#bffcff;font-weight:800;font-size:14px;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.purple{background:var(--violet);border-color:var(--purple);color:#fff}
+.btn.ghost{background:#0d1233;border-color:#33408a;color:#dbe7ff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- repositórios ---------- */
+#reposCol{position:sticky;top:12px;max-height:calc(100dvh - 24px);overflow-y:auto}
+#search{margin-bottom:10px}
+#repos{display:flex;flex-direction:column;gap:8px}
+.repo{text-align:left;padding:11px 12px;border-radius:12px;border:1px solid var(--line);min-width:0;overflow:hidden;
+  background:linear-gradient(180deg,#101638,#0a0d22);color:var(--text);font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.repo .num{color:var(--cyan);font-family:ui-monospace,Consolas,monospace;margin-right:6px}
+.repo:nth-child(even) .num{color:var(--purple)}
+.repo small{display:block;margin-top:2px;color:var(--muted);font-weight:500;font-size:11px;
+  font-family:ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.repo.on{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.4);background:linear-gradient(180deg,#12304a,#0d1430)}
+.repo .tag{float:right;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--amber);
+  border:1px solid #92600a;border-radius:999px;padding:2px 7px;margin-left:6px}
+
+/* ---------- estrutura do repositório ---------- */
+#repoTitle{font-size:20px;font-weight:900;letter-spacing:.03em;overflow-wrap:anywhere}
+#repoTitle span{color:var(--purple)}
+#repoMeta{color:var(--muted);font-size:12.5px;margin-top:2px;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#items{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.item{padding:9px 13px;border-radius:999px;border:1px solid #33408a;background:#0d1233;color:#dbe7ff;
+  font-size:13.5px;font-weight:600;font-family:ui-monospace,Consolas,monospace;word-break:break-all;max-width:100%}
+.item.main{border-color:var(--purple);color:#f0e2ff;background:#241047;font-family:inherit;font-weight:800}
+.item.on{border-color:var(--cyan);color:#03222b;background:var(--cyan);box-shadow:0 0 14px rgba(0,229,255,.55)}
+.treeTools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.treeTools input{flex:1 1 200px;width:auto}
+#tree{margin-top:10px;max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:12px;
+  background:#05071a;padding:6px}
+.trow{display:flex;align-items:stretch;gap:6px;min-width:0}
+.tmain{flex:1;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;min-height:40px;
+  padding:7px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--text);
+  font-size:13.5px;font-family:ui-monospace,Consolas,monospace}
+.tmain:hover{background:#0d1233}
+.tmain.on{border-color:var(--cyan);background:#0a2436;box-shadow:inset 0 0 12px rgba(0,229,255,.15)}
+.tmain .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tmain .sz{color:#5f6ca3;font-size:11px;flex:none}
+.tmain .cnt{color:var(--muted);font-size:11px;flex:none}
+.tmain .arrow{color:var(--cyan);flex:none;width:14px;text-align:center}
+.tmain.folder .nm{color:#d9c8ff;font-weight:700}
+.badge{flex:none;font-size:9.5px;font-weight:900;letter-spacing:.06em;padding:2px 6px;border-radius:6px;
+  border:1px solid currentColor;background:rgba(255,255,255,.04)}
+.editedDot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 8px rgba(34,255,154,.8)}
+.tzip{flex:none;min-height:40px;padding:6px 10px;border-radius:9px;border:1px solid #33408a;
+  background:#0d1233;color:#bffcff;font-size:12px;font-weight:800}
+.tzip:hover{border-color:var(--cyan)}
+.tkids{margin-left:16px;border-left:1px solid #1b2450;padding-left:4px}
+.zipBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.zipBar .btn{flex:1 1 260px}
+
+/* ---------- editor estilo CodePen ---------- */
+#fileTitle{font-size:16px;font-weight:900;overflow-wrap:anywhere}
+#fileTitle .path{color:var(--muted);font-weight:600;font-size:12.5px;font-family:ui-monospace,Consolas,monospace;display:block;margin-top:2px}
+#saveStatus{color:var(--muted);font-size:13px;margin-top:4px;min-height:18px}
+#saveStatus .ok{color:var(--green);font-weight:700}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tab{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:10px 10px 0 0;
+  border:1px solid #33408a;border-bottom:0;background:#0a0e28;color:#c7d2fe;font-size:13px;font-weight:800;
+  font-family:ui-monospace,Consolas,monospace;max-width:100%;overflow-wrap:anywhere}
+.tab .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.tab small{color:var(--muted);font-weight:600}
+.tab.on{background:#101a45;color:#fff;border-color:var(--cyan);box-shadow:0 -4px 16px rgba(0,229,255,.25)}
+.tab .ed{color:var(--green);font-size:11px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);
+  border-radius:0 12px 12px 12px;overflow:hidden;background:#05071a}
+#code{width:100%;height:430px;resize:vertical;border:0;background:#05071a;color:#e6f6ff;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13.5px;line-height:1.55;
+  padding:12px;tab-size:2;white-space:pre;overflow:auto}
+#code:disabled{color:var(--muted)}
+.screen{display:flex;flex-direction:column;border-top:1px solid var(--line);min-width:0}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);
+  background:linear-gradient(90deg,rgba(118,46,208,.25),rgba(0,229,255,.14));flex-wrap:wrap}
+.dots{display:flex;gap:6px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff4d6d}.dots i:nth-child(2){background:var(--amber)}.dots i:nth-child(3){background:var(--green)}
+#url{flex:1 1 160px;min-width:0;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#bffcff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .btn{min-height:40px;padding:7px 12px}
+iframe{width:100%;height:520px;border:0;background:#fff}
+.note{padding:8px 12px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);background:rgba(10,13,29,.9)}
+.workActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.workActions .btn{flex:1 1 200px}
+@media (min-width:1180px){
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .screen{border-top:0;border-left:1px solid var(--line)}
+  #code{height:600px}
+  iframe{flex:1;height:auto;min-height:520px}
+}
+@media (max-width:820px){
+  main{grid-template-columns:minmax(0,1fr)}
+  #reposCol{position:static;max-height:none;overflow:visible}
+  #repos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .repo{font-size:14px}
+  #tree{max-height:52dvh}
+  #code{height:42dvh}
+  iframe{height:62dvh}
+}
+@media (max-width:430px){
+  .repo small{display:none}
+  .repo .tag{float:none;display:inline-block;margin:4px 0 0}
+  .tmain .sz{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TESTE</h1>
+  <p class="sub">Conta → repositório → arquivo. Estrutura real completa, código editável por linguagem, prévia na hora e ZIP de cada coisa.</p>
+  <div class="accounts">
+    <button class="acc" id="acc-korvil" type="button">korvil-app<small>26 IAs · CONTA PRINCIPAL</small></button>
+    <button class="acc" id="acc-sistemak" type="button">sistemak<small>8 REPOSITÓRIOS · SISTEMA K</small></button>
+  </div>
+</header>
+
+<main>
+  <section class="col" id="reposCol" aria-label="Repositórios">
+    <h2 id="reposTitle">Repositórios</h2>
+    <input id="search" type="search" placeholder="Buscar repositório…" aria-label="Buscar repositório">
+    <div id="repos"></div>
+  </section>
+
+  <div class="right">
+    <section class="col" aria-label="Estrutura do repositório">
+      <div id="repoTitle">—</div>
+      <div id="repoMeta"></div>
+      <div id="items"></div>
+      <div class="treeTools">
+        <input id="treeSearch" type="search" placeholder="Buscar pasta ou arquivo na estrutura…" aria-label="Buscar na estrutura">
+        <button class="btn ghost" id="treeRefresh" type="button">↻ Atualizar estrutura</button>
+      </div>
+      <p class="status" id="treeStatus" role="status"></p>
+      <div id="tree" aria-label="Pastas e arquivos"></div>
+      <div class="zipBar">
+        <button class="btn purple" id="zipRepo" type="button" disabled>⬇ ZIP completo do repositório</button>
+        <button class="btn ghost" id="zipCancel" type="button" hidden>Cancelar ZIP</button>
+      </div>
+      <p class="status" id="zipStatus" role="status"></p>
+    </section>
+
+    <section class="col" id="work" aria-label="Editor e prévia">
+      <div id="fileTitle">Editor<span class="path">clica num arquivo da estrutura pra abrir aqui, estilo CodePen</span></div>
+      <div id="saveStatus" role="status"></div>
+      <div id="tabs" role="tablist" aria-label="Linguagens do funcionamento"></div>
+      <div class="split">
+        <textarea id="code" spellcheck="false" disabled
+          placeholder="O código do arquivo aparece aqui. Editar muda a prévia na hora e salva automaticamente neste navegador."
+          aria-label="Código editável"></textarea>
+        <div class="screen">
+          <div class="bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="url">—</span>
+            <button class="btn" id="reload" type="button">↻ Recarregar</button>
+            <a class="btn purple" id="openOut" href="#" target="_blank" rel="noopener">Abrir fora ↗</a>
+          </div>
+          <iframe id="frame" title="Prévia renderizada" sandbox="allow-scripts allow-modals allow-popups allow-forms allow-downloads"></iframe>
+          <div class="note">HTML abre renderizado e clicável. Editou qualquer aba, a prévia atualiza na hora.</div>
+        </div>
+      </div>
+      <div class="workActions">
+        <button class="btn purple" id="zipProgram" type="button" disabled>⬇ ZIP desta coisa</button>
+        <button class="btn" id="previewNow" type="button" disabled>▶ Atualizar prévia</button>
+        <button class="btn ghost" id="restore" type="button" disabled>↩ Restaurar original</button>
+      </div>
+      <p class="status" id="workStatus" role="status"></p>
+    </section>
+  </div>
+</main>
+
+<script>
+"use strict";
+/* Contas e repositórios como já estavam. gh = nome real do repo no GitHub.
+   sub = pasta dentro do repo que é aquela IA. pages=false = sem GitHub Pages. */
+var K = "https://korvil-app.github.io/", G = "https://github.com/korvil-app/";
+var S = "https://sistemak.github.io/", SG = "https://github.com/sistemak/";
+var DATA = {
+  korvil: { label:"korvil-app", owner:"korvil-app", repos:[
+    {n:"KORVIL", gh:"korvil-app", url:K+"korvil-app/versoes/index.html", root:K+"korvil-app/", items:["versoes/index.html","versoes/telinha-kai.js","versoes/bordas-azuis.js","versoes/setup/","versoes/apk/","versoes/computador/"]},
+    {n:"K-ALMA", gh:"kalma", url:K+"kalma/", root:K+"kalma/", items:["app/","saude/","index.html"]},
+    {n:"K-AFORTUNADO", gh:"kafortunado", url:K+"kafortunado/", root:K+"kafortunado/", items:["app/","financas/","index.html"]},
+    {n:"K-TP", gh:"ktp", url:K+"ktp/", root:K+"ktp/", items:["Projeto Transformação.html","projeto-transformacao/","treinador/","treinamento/","index.html"]},
+    {n:"SISTEMA K", gh:"sistemak", url:K+"sistemak/", root:K+"sistemak/", items:["app/","servicos/","index.html"]},
+    {n:"GENESIS", gh:"genesis", pages:false, url:G+"genesis", root:G+"genesis/tree/main/", items:["prompts/prompt-mestre.md","criacao/","universal/"]},
+    {n:"K-O.D", gh:"kod", url:K+"kod/", root:K+"kod/", items:["konector/","linguagem/dicionario-linguagens.js","index.html"]},
+    {n:"K-ONECTOR", gh:"kod", sub:"konector", url:K+"kod/konector/", root:K+"kod/konector/", items:["k-onector.js","combinacoes/","conexao/","index.html"]},
+    {n:"ESTRUTUARIO", gh:"alfa", sub:"estrutuario", url:K+"alfa/estrutuario/", root:K+"alfa/estrutuario/", items:["escrituario/","esqueleto/","index.html"]},
+    {n:"K-UANTUS", gh:"kuantus", url:K+"kuantus/", root:K+"kuantus/", items:["sangue/sangue.js","index.html"]},
+    {n:"S.O.K", gh:"sok", url:K+"sok/", root:K+"sok/", items:["central-das-ias/","painel/","sok-navegavel.html","index.html"]},
+    {n:"ALFA", gh:"alfa", url:K+"alfa/", root:K+"alfa/", items:["cerebro/cerebro.js","estrutuario/","armadura-korvil/","index.html"]},
+    {n:"K-LONE", gh:"klone", url:K+"klone/", root:K+"klone/", items:["clonador-browse-v3/","clones/","kprint/","index.html"]},
+    {n:"K-O.R", gh:"kor", url:K+"kor/", root:K+"kor/", items:["camera/","scanner/","visao/","kprint/","index.html"]},
+    {n:"K-B.D", gh:"kbd", url:K+"kbd/", root:K+"kbd/", items:["logica/","logicas/","index.html"]},
+    {n:"K-ONVERSA", gh:"konversa", url:K+"konversa/", root:K+"konversa/", items:["voz/voz.js","conversa/","index.html"]},
+    {n:"ARMAGEDOM", gh:"armageddon", pages:false, url:G+"armageddon", root:G+"armageddon/tree/main/", items:["vigilancia/vigilancia.js"]},
+    {n:"FORJA", gh:"forja", url:K+"forja/app/", root:K+"forja/", items:["app/index.html","k-onvertor/","criador-local.html","crie.html","index.html"]},
+    {n:"K-OMFOME", gh:"komfome", url:K+"komfome/", root:K+"komfome/", items:["app/","fome/","index.html"]},
+    {n:"K-A.I", gh:"kai", url:K+"kai/", root:K+"kai/", items:["kai.html","kai-app.html","arquiteto/","index.html"]},
+    {n:"K-EDITOR", gh:"keditor", url:K+"keditor/", root:K+"keditor/", items:["edicao/edicao.js","maos/","index.html"]},
+    {n:"ESCRITUARIO", gh:"alfa", sub:"estrutuario/escrituario", url:K+"alfa/estrutuario/", root:K+"alfa/estrutuario/", items:["escrituario/"]},
+    {n:"APOCALIPSE", gh:"apocalipse", pages:false, url:G+"apocalipse", root:G+"apocalipse/tree/main/", items:["velocidade/acelerar.js","pernas/"]},
+    {n:"OMEGA", gh:"omega", url:K+"omega/", root:K+"omega/", items:["final/final.js","controle-universal/","index.html"]},
+    {n:"K.L", gh:"kl", pages:false, url:G+"kl", root:G+"kl/tree/main/", items:["loja/loja.js","app.html","index.html"]},
+    {n:"K-ARA", gh:null, url:null, root:null, items:[], note:"sem repo achado"}
+  ]},
+  sistemak: { label:"sistemak", owner:"sistemak", repos:[
+    {n:"korvil-app", gh:"korvil-app", url:SG+"korvil-app", root:S+"korvil-app/", items:["ia.html","painel.html","x.html","Kai/","executor.html","Korvil-Loja-Real.html"]},
+    {n:"korvil-app1", gh:"korvil-app1", url:S+"korvil-app1/", root:S+"korvil-app1/", items:["index.html","src/","supabase/"]},
+    {n:"korvil-app2", gh:"korvil-app2", url:S+"korvil-app2/x.html", root:S+"korvil-app2/", items:["x.html"]},
+    {n:"korvil-app2-main", gh:"korvil-app2-main", url:S+"korvil-app2-main/", root:S+"korvil-app2-main/", items:["index.html","korvil-drag/","projetotansformacao/","src/"]},
+    {n:"korvil-app567", gh:"korvil-app567", url:S+"korvil-app567/", root:S+"korvil-app567/", items:["index.html","Korvil-Loja-Real.html","api-asaas.html","pagamentos/"]},
+    {n:"korvil-appp", gh:"korvil-appp", url:S+"korvil-appp/", root:S+"korvil-appp/", items:["index.html","loja.html","k-ithub/"]},
+    {n:"korvil-central-home", gh:"korvil-central-home", pages:false, url:SG+"korvil-central-home", root:SG+"korvil-central-home/tree/main/", items:["src/","public/"], note:"privado"},
+    {n:"korvil-central-home-439077f0", gh:"korvil-central-home-439077f0", pages:false, url:SG+"korvil-central-home-439077f0", root:SG+"korvil-central-home-439077f0/tree/main/", items:["src/","public/"], note:"privado"}
+  ]}
+};
+
+var acc = "korvil", repoIdx = 0;
+var tree = null;          /* {owner, gh, sub, files:[{path,size}], set:{}, source, at, truncated} */
+var program = null;       /* {owner, gh, repo, htmlPath, files:[{path,lang,content,original,binary}], dir} */
+var activeTab = 0, previewMode = "url", currentUrl = "", zipCancelled = false;
+var treeMem = {};
+var $ = function(id){ return document.getElementById(id); };
+var reposEl=$("repos"), itemsEl=$("items"), frame=$("frame"), urlEl=$("url"), outEl=$("openOut");
+var treeEl=$("tree"), codeEl=$("code"), tabsEl=$("tabs");
+
+function repo(){ return DATA[acc].repos[repoIdx]; }
+function owner(){ return DATA[acc].owner; }
+function encPath(p){ return p.split("/").map(encodeURIComponent).join("/"); }
+function rawUrl(o, gh, p){ return "https://raw.githubusercontent.com/"+o+"/"+gh+"/HEAD/"+encPath(p); }
+function pagesUrl(o, gh, p){ return "https://"+o+".github.io/"+gh+"/"+encPath(p); }
+function dirOf(p){ var i=p.lastIndexOf("/"); return i<0 ? "" : p.slice(0,i); }
+function baseOf(p){ var i=p.lastIndexOf("/"); return i<0 ? p : p.slice(i+1); }
+function extOf(p){ var b=baseOf(p), i=b.lastIndexOf("."); return i<0 ? "" : b.slice(i+1).toLowerCase(); }
+function fmtSize(n){
+  if(n==null) return "";
+  if(n<1024) return n+" B";
+  if(n<1024*1024) return (n/1024).toFixed(n<10240?1:0)+" KB";
+  return (n/1048576).toFixed(1)+" MB";
+}
+function fmtTime(t){ var d=new Date(t); return d.toLocaleTimeString("pt-BR"); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+var LANGS = {
+  html:["HTML","#ff6b4a"], htm:["HTML","#ff6b4a"], css:["CSS","#38bdf8"],
+  js:["JS","#facc15"], mjs:["JS","#facc15"], cjs:["JS","#facc15"],
+  ts:["TS","#60a5fa"], tsx:["TSX","#60a5fa"], jsx:["JSX","#facc15"],
+  json:["JSON","#a3e635"], md:["MD","#e2e8f0"], txt:["TXT","#94a3b8"],
+  py:["PY","#4ade80"], kod:["KOD","#c084fc"], svg:["SVG","#fb923c"],
+  png:["IMG","#f472b6"], jpg:["IMG","#f472b6"], jpeg:["IMG","#f472b6"],
+  gif:["IMG","#f472b6"], webp:["IMG","#f472b6"], ico:["IMG","#f472b6"],
+  mp3:["ÁUDIO","#f472b6"], wav:["ÁUDIO","#f472b6"], ogg:["ÁUDIO","#f472b6"],
+  mp4:["VÍDEO","#f472b6"], webm:["VÍDEO","#f472b6"],
+  apk:["APK","#4ade80"], zip:["ZIP","#94a3b8"], pdf:["PDF","#f87171"],
+  xml:["XML","#fb923c"], yml:["YAML","#f87171"], yaml:["YAML","#f87171"],
+  sh:["SH","#4ade80"], bat:["BAT","#4ade80"], java:["JAVA","#fb923c"],
+  kt:["KOTLIN","#c084fc"], php:["PHP","#a5b4fc"], sql:["SQL","#38bdf8"]
+};
+function langOf(p){
+  var e = extOf(p), l = LANGS[e];
+  return { ext:e, label: l ? l[0] : (e ? e.toUpperCase() : "ARQUIVO"), color: l ? l[1] : "#9aa7d0" };
+}
+var BINARY = {png:1,jpg:1,jpeg:1,gif:1,webp:1,ico:1,mp3:1,wav:1,ogg:1,mp4:1,webm:1,
+  apk:1,zip:1,pdf:1,woff:1,woff2:1,ttf:1,otf:1,eot:1,exe:1,dll:1,so:1,bin:1,jar:1,aab:1};
+
+/* ---------- salvamento automático neste navegador ---------- */
+function saveKey(o, gh, p){ return "korvil-teste:"+o+"/"+gh+":"+p; }
+function getSaved(o, gh, p){
+  try { var v = localStorage.getItem(saveKey(o,gh,p)); return v==null ? null : v; }
+  catch(e){ return null; }
+}
+function setSaved(o, gh, p, content){
+  try { localStorage.setItem(saveKey(o,gh,p), content); return true; }
+  catch(e){ return false; }
+}
+function clearSaved(o, gh, p){
+  try { localStorage.removeItem(saveKey(o,gh,p)); } catch(e){}
+}
+function editedPaths(o, gh){
+  var out = {}, prefix = "korvil-teste:"+o+"/"+gh+":";
+  try {
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if(k && k.indexOf(prefix)===0) out[k.slice(prefix.length)] = true;
+    }
+  } catch(e){}
+  return out;
+}
+
+/* ---------- prévia: URL publicada ou código editado ---------- */
+function loadUrl(url){
+  previewMode = "url"; currentUrl = url || "";
+  /* Página publicada (outra origem): funcionamento completo, como abrir fora. */
+  frame.setAttribute("sandbox",
+    "allow-scripts allow-same-origin allow-modals allow-popups allow-forms allow-downloads");
+  urlEl.textContent = currentUrl || "—"; urlEl.title = currentUrl;
+  outEl.href = currentUrl || "#";
+  frame.removeAttribute("srcdoc");
+  if(currentUrl) frame.src = currentUrl; else frame.removeAttribute("src");
+}
+function loadDoc(doc, label, outUrl){
+  previewMode = "srcdoc"; currentUrl = outUrl || "";
+  /* Código editado roda isolado da página (sem acesso ao salvamento local). */
+  frame.setAttribute("sandbox",
+    "allow-scripts allow-modals allow-popups allow-forms allow-downloads");
+  urlEl.textContent = label; urlEl.title = label;
+  outEl.href = outUrl || "#";
+  frame.removeAttribute("src");
+  frame.srcdoc = doc;
+}
+
+/* ---------- estrutura real do repositório ---------- */
+function treeCacheKey(o, gh){ return "korvil-teste-tree:"+o+"/"+gh; }
+function readTreeCache(o, gh){
+  try {
+    var v = localStorage.getItem(treeCacheKey(o,gh));
+    if(!v) return null;
+    var d = JSON.parse(v);
+    if(Date.now() - d.at < 15*60*1000) return d;
+  } catch(e){}
+  return null;
+}
+function writeTreeCache(o, gh, d){
+  try { localStorage.setItem(treeCacheKey(o,gh), JSON.stringify(d)); } catch(e){}
+}
+
+function flattenJsdelivr(nodes, prefix, out){
+  (nodes||[]).forEach(function(n){
+    var p = prefix ? prefix+"/"+n.name : n.name;
+    if(n.files) flattenJsdelivr(n.files, p, out);
+    else out.push({path:p, size:null});
+  });
+  return out;
+}
+
+function fetchTimeout(url, ms, opts){
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, ms) : null;
+  var o = opts || {};
+  if(ctrl) o.signal = ctrl.signal;
+  return fetch(url, o).then(function(res){
+    if(timer) clearTimeout(timer);
+    return res;
+  }, function(err){
+    if(timer) clearTimeout(timer);
+    throw err;
+  });
+}
+
+function fetchTree(force){
+  var r = repo(), o = owner(), st = $("treeStatus");
+  tree = null; treeEl.innerHTML = "";
+  $("zipRepo").disabled = true;
+  if(!r.gh){
+    st.innerHTML = '<span class="warn">Sem repositório achado pra '+esc(r.n)+'.</span>';
+    return;
+  }
+  var memKey = o+"/"+r.gh;
+  if(!force && treeMem[memKey]){ applyTree(treeMem[memKey], "memória desta aba"); return; }
+  if(!force){
+    var cached = readTreeCache(o, r.gh);
+    if(cached){ treeMem[memKey] = cached; applyTree(cached, "cache deste navegador"); return; }
+  }
+  st.textContent = "Buscando estrutura real de "+o+"/"+r.gh+" …";
+  var api = "https://api.github.com/repos/"+o+"/"+r.gh+"/git/trees/HEAD?recursive=1";
+  fetchTimeout(api, 20000, {headers:{"Accept":"application/vnd.github+json"}}).then(function(res){
+    if(res.ok) return res.json().then(function(j){
+      var files = (j.tree||[]).filter(function(t){ return t.type==="blob" || t.type==="commit"; })
+        .map(function(t){ return {path:t.path, size:(t.size==null?null:t.size)}; });
+      return {files:files, source:"API do GitHub", truncated:!!j.truncated, at:Date.now()};
+    });
+    var reset = res.headers.get("x-ratelimit-reset");
+    var limited = (res.status===403 || res.status===429);
+    var err = new Error(limited ? "limit" : "http"+res.status);
+    err.status = res.status; err.reset = reset;
+    throw err;
+  }).catch(function(err){
+    /* API limitada ou falhou: tenta a árvore real pelo jsDelivr, avisando na tela. */
+    return fetchTimeout("https://data.jsdelivr.com/v1/packages/gh/"+o+"/"+r.gh+"@HEAD", 12000)
+      .then(function(res){
+        if(!res.ok) throw err;
+        return res.json();
+      }).then(function(j){
+        var files = flattenJsdelivr(j.files, "", []);
+        if(!files.length) throw err;
+        return {files:files, source:"jsDelivr (API do GitHub limitada/indisponível)",
+                truncated:false, at:Date.now(), apiError:err.message, apiReset:err.reset};
+      });
+  }).then(function(d){
+    treeMem[memKey] = d; writeTreeCache(o, r.gh, d);
+    if(repo()===r) applyTree(d, null);
+  }).catch(function(err){
+    if(repo()!==r) return;
+    var msg;
+    if(err && err.message==="limit"){
+      msg = "API do GitHub limitou as consultas públicas";
+      if(err.reset) msg += " (volta às "+fmtTime(+err.reset*1000)+")";
+      msg += " e a alternativa também não respondeu. Nada foi inventado — tenta de novo daqui a pouco.";
+    } else if(err && err.status===404){
+      msg = "Repositório privado ou não achado pela API pública ("+o+"/"+r.gh+"). Sem acesso público, não dá pra listar a estrutura aqui.";
+    } else {
+      msg = "Não consegui buscar a estrutura real agora ("+esc(String(err && err.message || err))+"). Nada foi inventado — tenta de novo.";
+    }
+    st.innerHTML = '<span class="err">'+msg+'</span> ' +
+      '<a href="https://github.com/'+o+"/"+r.gh+'" target="_blank" rel="noopener" style="color:#bffcff">Abrir no GitHub ↗</a>';
+  });
+}
+
+function applyTree(d, fromWhere){
+  var r = repo(), o = owner(), sub = r.sub || "";
+  var files = d.files.filter(function(f){
+    return !sub || f.path===sub || f.path.indexOf(sub+"/")===0;
+  });
+  var set = {}; d.files.forEach(function(f){ set[f.path] = f; });
+  tree = { owner:o, gh:r.gh, sub:sub, files:files, all:d.files, set:set,
+           source:d.source, at:d.at, truncated:d.truncated };
+  var st = $("treeStatus");
+  var html = "<b>"+files.length+"</b> arquivos reais";
+  if(sub) html += " em <b>"+esc(sub)+"/</b> dentro de "+esc(o+"/"+r.gh);
+  html += " · fonte: "+esc(d.source)+" · "+fmtTime(d.at);
+  if(fromWhere) html += " ("+esc(fromWhere)+")";
+  if(d.apiError==="limit"){
+    html += ' · <span class="warn">API do GitHub limitada'+
+      (d.apiReset ? " até "+fmtTime(+d.apiReset*1000) : "")+", usando a árvore real do jsDelivr</span>";
+  }
+  if(d.truncated) html += ' · <span class="warn">o GitHub truncou a árvore (repositório muito grande), pode faltar arquivo no fim da lista</span>';
+  html += " · ponto verde = editado e salvo neste navegador";
+  st.innerHTML = html;
+  var zr = $("zipRepo");
+  zr.disabled = !files.length;
+  zr.textContent = "⬇ ZIP completo "+(sub ? "desta parte ("+sub+")" : "do repositório")+" · "+files.length+" arquivos";
+  renderTree();
+}
+
+function buildNodes(files, sub){
+  var root = {name:"", path:sub||"", kids:{}, order:[]};
+  files.forEach(function(f){
+    var rel = sub ? f.path.slice(sub.length+1) : f.path;
+    if(!rel) return;
+    var parts = rel.split("/"), node = root, cur = sub || "";
+    parts.forEach(function(part, i){
+      cur = cur ? cur+"/"+part : part;
+      if(!node.kids[part]){
+        node.kids[part] = {name:part, path:cur, kids:{}, order:[], file:null, count:0};
+        node.order.push(part);
+      }
+      node = node.kids[part];
+      if(i===parts.length-1) node.file = f;
+    });
+  });
+  (function count(node){
+    var c = node.file ? 1 : 0;
+    node.order.forEach(function(k){ c += count(node.kids[k]); });
+    node.count = c; return c;
+  })(root);
+  return root;
+}
+function sortedKids(node){
+  return node.order.map(function(k){ return node.kids[k]; }).sort(function(a,b){
+    var af = a.order.length>0, bf = b.order.length>0;
+    if(af!==bf) return af ? -1 : 1;
+    return a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1;
+  });
+}
+
+function zipBtn(path, isFolder){
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "tzip"; b.textContent = "⬇ ZIP";
+  b.title = "Baixar ZIP de " + path + (isFolder ? "/ (pasta inteira)" : "");
+  b.onclick = function(ev){
+    ev.stopPropagation();
+    if(isFolder){
+      var paths = tree.files.filter(function(f){ return f.path.indexOf(path+"/")===0; })
+        .map(function(f){ return f.path; });
+      zipPaths(paths, baseOf(path)+".zip", function(p){ return p.slice(dirOf(path).length ? dirOf(path).length+1 : 0); });
+    } else {
+      zipPaths([path], baseOf(path)+".zip", function(p){ return baseOf(p); });
+    }
+  };
+  return b;
+}
+
+function renderKids(node, container, edited){
+  sortedKids(node).forEach(function(kid){
+    var row = document.createElement("div"); row.className = "trow";
+    var main = document.createElement("button"); main.type = "button";
+    if(kid.order.length){
+      main.className = "tmain folder";
+      main.innerHTML = '<span class="arrow">▸</span><span class="nm">'+esc(kid.name)+'/</span>'+
+        '<span class="cnt">'+kid.count+' arq.</span>';
+      var kidsBox = document.createElement("div");
+      kidsBox.className = "tkids"; kidsBox.hidden = true;
+      var built = false;
+      main.onclick = function(){
+        kidsBox.hidden = !kidsBox.hidden;
+        main.querySelector(".arrow").textContent = kidsBox.hidden ? "▸" : "▾";
+        if(!built){ built = true; renderKids(kid, kidsBox, edited); }
+      };
+      row.appendChild(main); row.appendChild(zipBtn(kid.path, true));
+      container.appendChild(row); container.appendChild(kidsBox);
+    } else {
+      var lang = langOf(kid.path);
+      main.className = "tmain"; main.dataset.path = kid.path;
+      main.innerHTML = '<span class="badge" style="color:'+lang.color+'">'+lang.label+'</span>'+
+        '<span class="nm">'+esc(kid.name)+'</span>'+
+        (edited[kid.path] ? '<span class="editedDot" title="Editado e salvo neste navegador"></span>' : '')+
+        '<span class="sz">'+fmtSize(kid.file ? kid.file.size : null)+'</span>';
+      main.title = kid.path;
+      main.onclick = function(){ openProgram(kid.path, true); };
+      row.appendChild(main); row.appendChild(zipBtn(kid.path, false));
+      container.appendChild(row);
+    }
+  });
+}
+
+function renderTree(){
+  treeEl.innerHTML = "";
+  if(!tree) return;
+  var q = $("treeSearch").value.trim().toLowerCase();
+  var edited = editedPaths(tree.owner, tree.gh);
+  if(q){
+    var matches = tree.files.filter(function(f){ return f.path.toLowerCase().indexOf(q) !== -1; });
+    var head = document.createElement("p"); head.className = "status";
+    head.textContent = matches.length+" arquivo(s) achado(s)"+
+      (matches.length>400 ? " — mostrando os primeiros 400, refina a busca" : "");
+    treeEl.appendChild(head);
+    var fake = {order:[], kids:{}};
+    matches.slice(0,400).forEach(function(f, i){
+      var key = "k"+i;
+      fake.order.push(key);
+      fake.kids[key] = {name:f.path, path:f.path, kids:{}, order:[], file:f, count:1};
+    });
+    renderKids(fake, treeEl, edited);
+    return;
+  }
+  if(!tree.files.length){
+    treeEl.innerHTML = '<p class="empty">Nenhum arquivo nesta parte.</p>';
+    return;
+  }
+  renderKids(buildNodes(tree.files, tree.sub), treeEl, edited);
+}
+
+/* ---------- abrir um arquivo: abas por linguagem do funcionamento ---------- */
+function fetchText(o, gh, p){
+  var saved = getSaved(o, gh, p);
+  if(saved != null) return Promise.resolve({content:saved, edited:true});
+  return fetch(rawUrl(o, gh, p)).then(function(res){
+    if(!res.ok) throw new Error("HTTP "+res.status+" em "+p);
+    return res.text();
+  }).then(function(t){ return {content:t, edited:false}; });
+}
+function resolveRel(fromDir, ref){
+  if(!ref) return null;
+  ref = ref.split("#")[0].split("?")[0].trim();
+  if(!ref || /^(https?:)?\/\//i.test(ref) || /^(data|blob|mailto|tel|javascript):/i.test(ref)) return null;
+  try { ref = decodeURIComponent(ref); } catch(e){}
+  var parts = (ref.charAt(0)==="/" ? [] : (fromDir ? fromDir.split("/") : []));
+  ref.split("/").forEach(function(seg){
+    if(seg===".." ) parts.pop();
+    else if(seg && seg!==".") parts.push(seg);
+  });
+  return parts.join("/");
+}
+function htmlRefs(html, htmlPath){
+  var dir = dirOf(htmlPath), refs = [];
+  var doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll('link[rel="stylesheet"][href], script[src]').forEach(function(el){
+    var ref = el.getAttribute("href") || el.getAttribute("src");
+    var p = resolveRel(dir, ref);
+    if(p && refs.indexOf(p)===-1) refs.push(p);
+  });
+  return refs;
+}
+
+function openProgram(path, scroll){
+  if(!tree) return;
+  var r = repo(), o = owner(), ws = $("workStatus");
+  document.querySelectorAll("#tree .tmain.on").forEach(function(el){ el.classList.remove("on"); });
+  var row = treeEl.querySelector('.tmain[data-path="'+CSS.escape(path)+'"]');
+  if(row) row.classList.add("on");
+  ws.textContent = "Abrindo "+path+" …";
+  if(scroll && window.innerWidth <= 1180){
+    $("work").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  var ext = extOf(path);
+  var htmlPath = (ext==="html" || ext==="htm") ? path : null;
+
+  function start(hp){
+    var wanted = [];
+    function addWanted(p){ if(wanted.indexOf(p)===-1) wanted.push(p); }
+    if(hp) addWanted(hp);
+    addWanted(path);
+    var chain = Promise.resolve();
+    if(hp){
+      chain = fetchText(o, r.gh, hp).then(function(h){
+        htmlRefs(h.content, hp).forEach(function(p){
+          if(tree.set[p]) addWanted(p);
+        });
+      });
+    }
+    return chain.then(function(){
+      return Promise.all(wanted.map(function(p){
+        var e = extOf(p), meta = tree.set[p];
+        if(BINARY[e]){
+          return {path:p, lang:langOf(p), content:null, original:null, binary:true, edited:false};
+        }
+        if(meta && meta.size != null && meta.size > 2*1024*1024){
+          return {path:p, lang:langOf(p), content:null, original:null, binary:false,
+                  tooBig:true, size:meta.size, edited:false};
+        }
+        return fetchText(o, r.gh, p).then(function(t){
+          return {path:p, lang:langOf(p), content:t.content,
+                  original:t.edited ? null : t.content, binary:false, edited:t.edited};
+        }).catch(function(err){
+          return {path:p, lang:langOf(p), content:"", original:"", binary:false,
+                  edited:false, error:String(err.message||err)};
+        });
+      }));
+    }).then(function(files){
+      var order = {HTML:0, CSS:1, JS:2};
+      files.sort(function(a,b){
+        var oa = order[a.lang.label]==null ? 3 : order[a.lang.label];
+        var ob = order[b.lang.label]==null ? 3 : order[b.lang.label];
+        return oa!==ob ? oa-ob : (a.path<b.path?-1:1);
+      });
+      program = { owner:o, gh:r.gh, repo:r, htmlPath:hp, clicked:path,
+                  dir: dirOf(hp || path), files:files };
+      activeTab = Math.max(0, files.findIndex(function(f){ return f.path===path; }));
+      ws.textContent = "";
+      renderProgram();
+    });
+  }
+
+  if(htmlPath){ start(htmlPath); return; }
+  /* Não é HTML: procura a página do mesmo funcionamento (mesma pasta)
+     que usa este arquivo, pra prévia renderizar junto. */
+  var dir = dirOf(path);
+  var htmls = tree.files.filter(function(f){
+    return dirOf(f.path)===dir && (extOf(f.path)==="html" || extOf(f.path)==="htm");
+  }).map(function(f){ return f.path; });
+  htmls.sort(function(a,b){
+    var ai = baseOf(a).toLowerCase()==="index.html" ? 0 : 1;
+    var bi = baseOf(b).toLowerCase()==="index.html" ? 0 : 1;
+    return ai-bi;
+  });
+  if(!htmls.length){ start(null); return; }
+  var probe = htmls.slice(0,3), found = null;
+  Promise.all(probe.map(function(hp){
+    return fetchText(o, r.gh, hp).then(function(h){
+      if(htmlRefs(h.content, hp).indexOf(path)!==-1) found = hp;
+    }).catch(function(){});
+  })).then(function(){ start(found || htmls[0]); });
+}
+
+function renderProgram(){
+  var r = program.repo;
+  $("fileTitle").innerHTML = "";
+  $("fileTitle").appendChild(document.createTextNode(
+    program.htmlPath ? baseOf(program.htmlPath) : baseOf(program.clicked)));
+  var sp = document.createElement("span"); sp.className = "path";
+  sp.textContent = program.owner+"/"+program.gh+" · "+
+    (program.htmlPath || program.clicked)+
+    (program.files.length>1 ? " · "+program.files.length+" arquivos no funcionamento" : "");
+  $("fileTitle").appendChild(sp);
+  $("zipProgram").disabled = false;
+  $("previewNow").disabled = false;
+  $("restore").disabled = !program.files.some(function(f){ return f.edited; });
+  renderTabs();
+  selectTab(activeTab);
+  updatePreview();
+  var anyEdited = program.files.some(function(f){ return f.edited; });
+  $("saveStatus").innerHTML = anyEdited
+    ? '<span class="ok">✓ Versão editada carregada</span> — salva automaticamente neste navegador a cada edição.'
+    : "Editar qualquer aba atualiza a prévia na hora e salva automaticamente neste navegador.";
+}
+
+function renderTabs(){
+  tabsEl.innerHTML = "";
+  program.files.forEach(function(f, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tab" + (i===activeTab ? " on" : "");
+    b.setAttribute("role","tab");
+    b.innerHTML = '<span class="dot" style="background:'+f.lang.color+'"></span>'+
+      f.lang.label+' <small>'+esc(baseOf(f.path))+'</small>'+
+      (f.edited ? ' <span class="ed" title="Editado e salvo">●</span>' : '');
+    b.title = f.path;
+    b.onclick = function(){ selectTab(i); };
+    tabsEl.appendChild(b);
+  });
+}
+
+function selectTab(i){
+  activeTab = i;
+  var f = program.files[i];
+  renderTabs();
+  if(f.binary){
+    codeEl.value = "";
+    codeEl.disabled = true;
+    codeEl.placeholder = baseOf(f.path)+" é arquivo binário ("+f.lang.label+"). "+
+      "Ele aparece na prévia e entra no ZIP; código editável é dos arquivos de texto.";
+  } else if(f.tooBig){
+    codeEl.value = "";
+    codeEl.disabled = true;
+    codeEl.placeholder = baseOf(f.path)+" tem "+fmtSize(f.size)+
+      " — grande demais pra editar aqui sem travar. Baixa o ZIP dele ou abre fora.";
+  } else {
+    codeEl.disabled = false;
+    codeEl.placeholder = "";
+    codeEl.value = f.content;
+  }
+  if(f.error) $("workStatus").innerHTML =
+    '<span class="err">Não consegui baixar '+esc(f.path)+' ('+esc(f.error)+').</span>';
+}
+
+var saveTimer = null, previewTimer = null;
+codeEl.addEventListener("input", function(){
+  if(!program) return;
+  var f = program.files[activeTab];
+  if(!f || f.binary || f.tooBig) return;
+  f.content = codeEl.value;
+  f.edited = true;
+  $("restore").disabled = false;
+  renderTabs();
+  $("saveStatus").textContent = "Salvando…";
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function(){
+    var ok = setSaved(program.owner, program.gh, f.path, f.content);
+    $("saveStatus").innerHTML = ok
+      ? '<span class="ok">✓ Salvo automaticamente às '+fmtTime(Date.now())+'</span> neste navegador · '+esc(f.path)
+      : '<span class="warn">Não coube salvar neste navegador (espaço cheio). Baixa o ZIP pra não perder.</span>';
+    var row = treeEl.querySelector('.tmain[data-path="'+CSS.escape(f.path)+'"]');
+    if(row && !row.querySelector(".editedDot")){
+      var d = document.createElement("span");
+      d.className = "editedDot"; d.title = "Editado e salvo neste navegador";
+      row.insertBefore(d, row.querySelector(".sz"));
+    }
+  }, 300);
+  clearTimeout(previewTimer);
+  previewTimer = setTimeout(updatePreview, 350);
+});
+codeEl.addEventListener("keydown", function(ev){
+  if(ev.key !== "Tab") return;
+  ev.preventDefault();
+  var s = codeEl.selectionStart, e = codeEl.selectionEnd;
+  codeEl.setRangeText("  ", s, e, "end");
+  codeEl.dispatchEvent(new Event("input"));
+});
+
+/* ---------- composição da prévia renderizada ---------- */
+var STORAGE_SHIM = "<script>(function(){try{window.localStorage.getItem('__t');}catch(e){"+
+  "var m={};var s={getItem:function(k){return k in m?m[k]:null;},"+
+  "setItem:function(k,v){m[k]=String(v);},removeItem:function(k){delete m[k];},"+
+  "clear:function(){m={};},key:function(i){return Object.keys(m)[i]||null;}};"+
+  "Object.defineProperty(s,'length',{get:function(){return Object.keys(m).length;}});"+
+  "try{Object.defineProperty(window,'localStorage',{value:s});}catch(_){}"+
+  "try{Object.defineProperty(window,'sessionStorage',{value:s});}catch(_){}}})();<\/script>";
+
+function previewShell(title, bodyHtml, extraHead){
+  return "<!doctype html><html lang='pt-BR'><head><meta charset='utf-8'>"+
+    "<meta name='viewport' content='width=device-width,initial-scale=1'><title>"+esc(title)+"</title>"+
+    "<style>body{margin:0;padding:18px;background:#070a1c;color:#eef2ff;"+
+    "font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;line-height:1.55}"+
+    "pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#05071a;border:1px solid #24306b;"+
+    "border-radius:12px;padding:14px;font-size:13.5px}h1,h2,h3{color:#00e5ff}"+
+    "a{color:#c084fc}code{background:#101638;padding:1px 5px;border-radius:5px}"+
+    "img,video{max-width:100%}button{padding:10px 16px;border-radius:10px;border:1px solid #00e5ff;"+
+    "background:#04222e;color:#bffcff;font-weight:700}</style>"+(extraHead||"")+"</head><body>"+
+    bodyHtml+"</body></html>";
+}
+
+function composeHtml(){
+  var hp = program.htmlPath;
+  var htmlFile = program.files.filter(function(f){ return f.path===hp; })[0];
+  var byPath = {};
+  program.files.forEach(function(f){ byPath[f.path] = f; });
+  var doc = new DOMParser().parseFromString(htmlFile.content || "", "text/html");
+  var dir = dirOf(hp);
+  doc.querySelectorAll('link[rel="stylesheet"][href]').forEach(function(el){
+    var p = resolveRel(dir, el.getAttribute("href"));
+    if(p && byPath[p] && byPath[p].content != null){
+      var st = doc.createElement("style");
+      st.textContent = byPath[p].content;
+      el.replaceWith(st);
+    }
+  });
+  doc.querySelectorAll("script[src]").forEach(function(el){
+    var p = resolveRel(dir, el.getAttribute("src"));
+    if(p && byPath[p] && byPath[p].content != null){
+      var sc = doc.createElement("script");
+      if(el.type) sc.type = el.type;
+      sc.textContent = byPath[p].content;
+      el.replaceWith(sc);
+    }
+  });
+  var base = doc.createElement("base");
+  var baseDir = dir ? dir+"/" : "";
+  base.href = program.repo.pages === false
+    ? "https://raw.githubusercontent.com/"+program.owner+"/"+program.gh+"/HEAD/"+encPath(baseDir)
+    : "https://"+program.owner+".github.io/"+program.gh+"/"+encPath(baseDir);
+  if(doc.head.firstChild) doc.head.insertBefore(base, doc.head.firstChild);
+  else doc.head.appendChild(base);
+  var shim = doc.createElement("script");
+  shim.textContent = STORAGE_SHIM.replace(/^<script>|<\/script>$/g, "");
+  doc.head.insertBefore(shim, base.nextSibling);
+  return "<!doctype html>\n" + doc.documentElement.outerHTML;
+}
+
+function simpleMarkdown(md){
+  var lines = esc(md).split(/\r?\n/), out = [], inCode = false;
+  lines.forEach(function(l){
+    if(/^```/.test(l)){ out.push(inCode ? "</pre>" : "<pre>"); inCode = !inCode; return; }
+    if(inCode){ out.push(l); return; }
+    l = l.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+         .replace(/`([^`]+)`/g, "<code>$1</code>")
+         .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    var h = l.match(/^(#{1,3})\s+(.*)/);
+    if(h) out.push("<h"+h[1].length+">"+h[2]+"</h"+h[1].length+">");
+    else if(/^\s*[-*]\s+/.test(l)) out.push("<li>"+l.replace(/^\s*[-*]\s+/,"")+"</li>");
+    else if(l.trim()) out.push("<p>"+l+"</p>");
+  });
+  if(inCode) out.push("</pre>");
+  return out.join("\n");
+}
+
+function updatePreview(){
+  if(!program) return;
+  var r = program.repo;
+  var mainPath = program.htmlPath || program.clicked;
+  var outUrl = r.pages === false
+    ? "https://github.com/"+program.owner+"/"+program.gh+"/blob/HEAD/"+encPath(mainPath)
+    : pagesUrl(program.owner, program.gh, mainPath);
+  var label = "prévia do código · " + mainPath;
+
+  if(program.htmlPath){
+    var hf = program.files.filter(function(f){ return f.path===program.htmlPath; })[0];
+    if(hf && hf.content != null){ loadDoc(composeHtml(), label, outUrl); return; }
+  }
+  var f = program.files[activeTab] || program.files[0];
+  if(!f) return;
+  var fileUrl = r.pages === false ? rawUrl(program.owner, program.gh, f.path)
+                                  : pagesUrl(program.owner, program.gh, f.path);
+  if(f.binary){
+    var media = /^video\//.test("") ? "" :
+      (["mp4","webm"].indexOf(f.lang.ext)!==-1
+        ? '<video controls src="'+fileUrl+'"></video>'
+        : ["mp3","wav","ogg"].indexOf(f.lang.ext)!==-1
+          ? '<audio controls src="'+fileUrl+'" style="width:100%"></audio>'
+          : '<img alt="'+esc(baseOf(f.path))+'" src="'+fileUrl+'">');
+    loadDoc(previewShell(baseOf(f.path),
+      "<h2>"+esc(baseOf(f.path))+"</h2>"+media+
+      "<p>Arquivo binário — baixa o ZIP dele na estrutura ou aqui embaixo.</p>"), label, outUrl);
+    return;
+  }
+  if(f.tooBig){
+    loadDoc(previewShell(baseOf(f.path),
+      "<h2>"+esc(baseOf(f.path))+"</h2><p>Arquivo de "+fmtSize(f.size)+
+      ", grande demais pra prévia aqui. Baixa o ZIP ou abre fora.</p>"), label, outUrl);
+    return;
+  }
+  var c = f.content || "";
+  if(f.lang.label === "JS" || f.lang.label === "TS"){
+    var doc = previewShell(baseOf(f.path),
+      "<h2>"+esc(baseOf(f.path))+"</h2><p>Rodando o JS editado. Saída do console:</p><pre id='out'></pre>",
+      "") .replace("</body>",
+      "<script>var out=document.getElementById('out');"+
+      "['log','info','warn','error'].forEach(function(m){var o=console[m];console[m]=function(){"+
+      "out.textContent+=m+': '+Array.prototype.map.call(arguments,function(a){"+
+      "try{return typeof a==='object'?JSON.stringify(a):String(a);}catch(e){return String(a);}}).join(' ')+'\\n';"+
+      "o.apply(console,arguments);};});"+
+      "window.addEventListener('error',function(e){out.textContent+='ERRO: '+e.message+'\\n';});"+
+      "try{\n"+c.replace(/<\/script/gi, "<\\/script")+"\n}catch(e){out.textContent+='ERRO: '+e.message+'\\n';}"+
+      "if(!out.textContent)out.textContent='(rodou sem imprimir nada no console)';<\/script></body>");
+    loadDoc(doc, label, outUrl); return;
+  }
+  if(f.lang.label === "CSS"){
+    loadDoc(previewShell(baseOf(f.path),
+      "<h1>Título de exemplo</h1><p>Texto de exemplo pra ver o CSS editado aplicado.</p>"+
+      "<button>Botão</button><div class='card box container'><p>Caixa de exemplo</p></div>",
+      "<style>"+c.replace(/<\/style/gi, "<\\/style")+"</style>"), label, outUrl);
+    return;
+  }
+  if(f.lang.label === "MD"){
+    loadDoc(previewShell(baseOf(f.path), simpleMarkdown(c)), label, outUrl); return;
+  }
+  if(f.lang.label === "JSON"){
+    var body;
+    try { body = "<pre>"+esc(JSON.stringify(JSON.parse(c), null, 2))+"</pre>"; }
+    catch(e){ body = "<p><b>JSON com erro:</b> "+esc(e.message)+"</p><pre>"+esc(c)+"</pre>"; }
+    loadDoc(previewShell(baseOf(f.path), "<h2>"+esc(baseOf(f.path))+"</h2>"+body), label, outUrl);
+    return;
+  }
+  if(f.lang.label === "SVG"){
+    loadDoc(previewShell(baseOf(f.path), "<h2>"+esc(baseOf(f.path))+"</h2>"+c), label, outUrl);
+    return;
+  }
+  loadDoc(previewShell(baseOf(f.path),
+    "<h2>"+esc(baseOf(f.path))+"</h2><p>Arquivo "+f.lang.label+
+    " — sem prévia executável no navegador, mas o código é editável e entra no ZIP.</p><pre>"+
+    esc(c)+"</pre>"), label, outUrl);
+}
+
+/* ---------- ZIP gerado no navegador (sem biblioteca) ---------- */
+var CRC_TABLE = (function(){
+  var t = [];
+  for(var n=0;n<256;n++){
+    var c = n;
+    for(var k=0;k<8;k++) c = (c & 1) ? (0xEDB88320 ^ (c>>>1)) : (c>>>1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(bytes){
+  var c = 0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c>>>8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function makeZip(entries){
+  var enc = new TextEncoder();
+  var chunks = [], central = [], offset = 0;
+  var now = new Date();
+  var dosTime = ((now.getHours()&31)<<11) | ((now.getMinutes()&63)<<5) | ((now.getSeconds()>>1)&31);
+  var dosDate = (((Math.max(1980,now.getFullYear())-1980)&127)<<9) |
+                (((now.getMonth()+1)&15)<<5) | (now.getDate()&31);
+  entries.forEach(function(en){
+    var name = enc.encode(en.name), data = en.data, crc = crc32(data);
+    var local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);
+    local.setUint16(6, 0x0800, true);            /* nomes em UTF-8 */
+    local.setUint16(8, 0, true);                 /* método: guardado */
+    local.setUint16(10, dosTime, true);
+    local.setUint16(12, dosDate, true);
+    local.setUint32(14, crc, true);
+    local.setUint32(18, data.length, true);
+    local.setUint32(22, data.length, true);
+    local.setUint16(26, name.length, true);
+    local.setUint16(28, 0, true);
+    chunks.push(new Uint8Array(local.buffer), name, data);
+    var cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint16(12, dosTime, true);
+    cen.setUint16(14, dosDate, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true);
+    cen.setUint32(24, data.length, true);
+    cen.setUint16(28, name.length, true);
+    cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), name);
+    offset += 30 + name.length + data.length;
+  });
+  var centralSize = central.reduce(function(s,c){ return s + c.length; }, 0);
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, entries.length, true);
+  end.setUint16(10, entries.length, true);
+  end.setUint32(12, centralSize, true);
+  end.setUint32(16, offset, true);
+  return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]),
+                  {type:"application/zip"});
+}
+function downloadBlob(blob, name){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+
+/* Baixa os arquivos reais (com as edições salvas por cima) e monta o ZIP. */
+function zipPaths(paths, zipName, nameFn, overrides, statusEl){
+  if(!tree || !paths.length) return;
+  var st = statusEl || $("zipStatus");
+  var o = tree.owner, gh = tree.gh;
+  zipCancelled = false;
+  $("zipCancel").hidden = false;
+  var done = 0, failed = [], entries = new Array(paths.length);
+  var enc = new TextEncoder();
+  st.textContent = "Montando "+zipName+" — 0/"+paths.length+" arquivos…";
+  var idx = 0;
+  function worker(){
+    if(zipCancelled || idx >= paths.length) return Promise.resolve();
+    var i = idx++, p = paths[i];
+    var local = overrides && overrides[p] != null ? overrides[p] : getSaved(o, gh, p);
+    var got = local != null
+      ? Promise.resolve(enc.encode(local))
+      : fetch(rawUrl(o, gh, p)).then(function(res){
+          if(!res.ok) throw new Error("HTTP "+res.status);
+          return res.arrayBuffer();
+        }).then(function(buf){ return new Uint8Array(buf); });
+    return got.then(function(data){
+      entries[i] = {name:nameFn(p), data:data};
+    }).catch(function(){ failed.push(p); }).then(function(){
+      done++;
+      if(!zipCancelled)
+        st.textContent = "Montando "+zipName+" — "+done+"/"+paths.length+" arquivos…";
+      return worker();
+    });
+  }
+  var workers = [];
+  for(var w=0; w<Math.min(8, paths.length); w++) workers.push(worker());
+  Promise.all(workers).then(function(){
+    $("zipCancel").hidden = true;
+    if(zipCancelled){ st.textContent = "ZIP cancelado."; return; }
+    var ok = entries.filter(Boolean);
+    if(!ok.length){
+      st.innerHTML = '<span class="err">Nenhum arquivo baixou, ZIP não gerado.</span>';
+      return;
+    }
+    var blob = makeZip(ok);
+    downloadBlob(blob, zipName);
+    st.innerHTML = '<span class="ok" style="color:var(--green);font-weight:700">✓ '+esc(zipName)+
+      " pronto</span> · "+ok.length+" arquivo(s) · "+fmtSize(blob.size)+
+      " · com as edições salvas aplicadas"+
+      (failed.length ? ' · <span class="warn">'+failed.length+" não baixou(aram): "+
+        esc(failed.slice(0,3).join(", "))+(failed.length>3?"…":"")+"</span>" : "");
+  });
+}
+
+$("zipCancel").onclick = function(){ zipCancelled = true; };
+$("zipRepo").onclick = function(){
+  if(!tree) return;
+  var sub = tree.sub;
+  zipPaths(tree.files.map(function(f){ return f.path; }),
+    tree.gh + (sub ? "-"+baseOf(sub) : "") + ".zip",
+    function(p){ return sub ? p.slice(sub.length+1) : p; });
+};
+$("zipProgram").onclick = function(){
+  if(!program || !tree) return;
+  var overrides = {};
+  program.files.forEach(function(f){
+    if(f.content != null) overrides[f.path] = f.content;
+  });
+  var dir = program.dir;
+  var folderPaths = dir
+    ? tree.files.filter(function(f){ return f.path.indexOf(dir+"/")===0; })
+        .map(function(f){ return f.path; })
+    : [];
+  if(dir && folderPaths.length && folderPaths.length <= 200){
+    zipPaths(folderPaths, baseOf(dir)+".zip",
+      function(p){ return p.slice(dir.length+1); }, overrides, $("workStatus"));
+  } else {
+    var paths = program.files.map(function(f){ return f.path; });
+    zipPaths(paths,
+      baseOf(program.htmlPath || program.clicked).replace(/\.[^.]+$/, "") + ".zip",
+      function(p){ return dir && p.indexOf(dir+"/")===0 ? p.slice(dir.length+1) : baseOf(p); },
+      overrides, $("workStatus"));
+  }
+};
+$("previewNow").onclick = updatePreview;
+$("restore").onclick = function(){
+  if(!program) return;
+  var jobs = program.files.map(function(f){
+    clearSaved(program.owner, program.gh, f.path);
+    f.edited = false;
+    if(f.binary || f.tooBig) return Promise.resolve();
+    if(f.original != null){ f.content = f.original; return Promise.resolve(); }
+    return fetch(rawUrl(program.owner, program.gh, f.path))
+      .then(function(res){ return res.ok ? res.text() : ""; })
+      .then(function(t){ f.content = t; f.original = t; })
+      .catch(function(){});
+  });
+  Promise.all(jobs).then(function(){
+    renderProgram();
+    $("saveStatus").textContent = "Original restaurado do repositório. Edições salvas desta coisa foram apagadas deste navegador.";
+    renderTree();
+  });
+};
+$("reload").onclick = function(){
+  if(previewMode === "srcdoc") updatePreview();
+  else if(currentUrl) loadUrl(currentUrl);
+};
+$("treeSearch").addEventListener("input", renderTree);
+$("treeRefresh").onclick = function(){
+  var r = repo();
+  if(r.gh){
+    delete treeMem[owner()+"/"+r.gh];
+    try { localStorage.removeItem(treeCacheKey(owner(), r.gh)); } catch(e){}
+  }
+  fetchTree(true);
+};
+
+/* ---------- contas e repositórios (como já estava) ---------- */
+function markOn(container, btn){
+  container.querySelectorAll("button").forEach(function(b){
+    b.classList.toggle("on", b===btn);
+  });
+}
+function resetEditor(){
+  program = null; activeTab = 0;
+  tabsEl.innerHTML = "";
+  codeEl.value = ""; codeEl.disabled = true;
+  codeEl.placeholder = "O código do arquivo aparece aqui. Editar muda a prévia na hora e salva automaticamente neste navegador.";
+  $("fileTitle").innerHTML = 'Editor<span class="path">clica num arquivo da estrutura pra abrir aqui, estilo CodePen</span>';
+  $("saveStatus").textContent = "";
+  $("workStatus").textContent = "";
+  $("zipProgram").disabled = true;
+  $("previewNow").disabled = true;
+  $("restore").disabled = true;
+}
+
+function openRepo(idx, scroll){
+  repoIdx = idx;
+  var r = repo(), o = owner();
+  markOn(reposEl, reposEl.querySelector('[data-i="'+idx+'"]'));
+  $("repoTitle").innerHTML = "";
+  var t = document.createElement("span"); t.textContent = (idx+1)+". ";
+  $("repoTitle").appendChild(t);
+  $("repoTitle").appendChild(document.createTextNode(r.n + (r.note ? "  ·  "+r.note : "")));
+  $("repoMeta").innerHTML = r.gh
+    ? esc(o+"/"+r.gh+(r.sub ? " · pasta "+r.sub+"/" : ""))+
+      ' · <a href="https://github.com/'+o+"/"+r.gh+'" target="_blank" rel="noopener" style="color:#bffcff">repo no GitHub ↗</a>'
+    : "sem repositório achado";
+  itemsEl.innerHTML = "";
+  $("treeSearch").value = "";
+  $("zipStatus").textContent = "";
+  resetEditor();
+
+  if(!r.url){
+    var p = document.createElement("p"); p.className = "empty";
+    p.textContent = "Sem repositório achado pra " + r.n + ".";
+    itemsEl.appendChild(p);
+    loadUrl("");
+    fetchTree(false);
+    return;
+  }
+  var main = document.createElement("button");
+  main.type = "button"; main.className = "item main on"; main.textContent = "▶ Principal";
+  main.title = r.url;
+  main.onclick = function(){ markOn(itemsEl, main); loadUrl(r.url); };
+  itemsEl.appendChild(main);
+
+  r.items.forEach(function(it){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "item"; b.textContent = it;
+    var u = r.root + it.split("/").map(encodeURIComponent).join("/");
+    b.title = u;
+    b.onclick = function(){
+      markOn(itemsEl, b);
+      var cand = (r.sub ? r.sub+"/" : "") + it.replace(/\/$/, "");
+      if(it.charAt(it.length-1) === "/") cand += "/index.html";
+      if(tree && tree.set[cand]) openProgram(cand, true);
+      else loadUrl(u);
+    };
+    itemsEl.appendChild(b);
+  });
+  loadUrl(r.url);
+  fetchTree(false);
+  if(scroll && window.innerWidth <= 820){
+    document.querySelector(".right").scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+
+function renderRepos(){
+  var q = $("search").value.trim().toLowerCase();
+  $("reposTitle").textContent = "Repositórios · " + DATA[acc].label;
+  reposEl.innerHTML = "";
+  DATA[acc].repos.forEach(function(r, i){
+    if(q && r.n.toLowerCase().indexOf(q) === -1) return;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "repo"; b.dataset.i = i;
+    var num = document.createElement("span"); num.className = "num"; num.textContent = (i+1)+".";
+    b.appendChild(num); b.appendChild(document.createTextNode(r.n));
+    if(r.note){
+      var tg = document.createElement("span");
+      tg.className = "tag"; tg.textContent = r.note.toUpperCase();
+      b.appendChild(tg);
+    }
+    var sm = document.createElement("small");
+    sm.textContent = r.url || "sem repo achado";
+    b.appendChild(sm);
+    b.onclick = function(){ openRepo(i, true); };
+    reposEl.appendChild(b);
+  });
+  if(!reposEl.children.length){
+    var p = document.createElement("p");
+    p.className = "empty"; p.textContent = "Nada achado.";
+    reposEl.appendChild(p);
+  }
+}
+
+function setAccount(a){
+  acc = a;
+  $("acc-korvil").className   = "acc" + (a==="korvil"   ? " on-cyan"   : "");
+  $("acc-sistemak").className = "acc" + (a==="sistemak" ? " on-purple" : "");
+  $("search").value = "";
+  renderRepos();
+  openRepo(0, false);
+}
+
+$("acc-korvil").onclick   = function(){ setAccount("korvil"); };
+$("acc-sistemak").onclick = function(){ setAccount("sistemak"); };
+$("search").addEventListener("input", function(){
+  renderRepos();
+  var cur = reposEl.querySelector('[data-i="'+repoIdx+'"]');
+  if(cur) cur.classList.add("on");
+});
+
+setAccount("korvil");
+</script>
+</body>
+</html>
