@@ -1,0 +1,65 @@
+{
+  "ia": "FORJA",
+  "repo": "korvil-app/forja",
+  "funcao": "gerar, construir, empacotar e instalar",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "esbuild",
+      "url": "https://github.com/evanw/esbuild",
+      "licenca": "MIT",
+      "uso": "bundle"
+    },
+    {
+      "nome": "Playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "licenca": "Apache-2.0",
+      "uso": "teste PC"
+    },
+    {
+      "nome": "LangGraph",
+      "url": "https://github.com/langchain-ai/langgraph",
+      "licenca": "MIT",
+      "uso": "fluxo duravel"
+    }
+  ],
+  "categorias": {
+    "construir": [
+      "criar-app",
+      "criar-pagina",
+      "criar-programa",
+      "montar-pastas",
+      "gerar-instalador"
+    ],
+    "empacotar": [
+      "empacotar-zip",
+      "compactar-pacote",
+      "manifesto-pacote",
+      "provar-pacote",
+      "baixar-pacote"
+    ],
+    "testar": [
+      "testar-sintaxe",
+      "testar-funcoes",
+      "testar-visual",
+      "testar-instalacao",
+      "relatorio-teste"
+    ],
+    "importar": [
+      "macro-importacao",
+      "buscar-github",
+      "conferir-licenca",
+      "importar-lote",
+      "continuar-evolucao"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

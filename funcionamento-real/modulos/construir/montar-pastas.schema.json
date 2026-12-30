@@ -1,0 +1,12 @@
+{
+  "funcao": "montar-pastas",
+  "categoria": "construir",
+  "dona": "FORJA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

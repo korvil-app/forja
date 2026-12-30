@@ -1,0 +1,12 @@
+{
+  "funcao": "testar-sintaxe",
+  "categoria": "testar",
+  "dona": "FORJA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

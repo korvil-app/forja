@@ -1,0 +1,12 @@
+{
+  "funcao": "conferir-licenca",
+  "categoria": "importar",
+  "dona": "FORJA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

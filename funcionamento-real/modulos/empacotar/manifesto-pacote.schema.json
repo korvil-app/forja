@@ -1,0 +1,12 @@
+{
+  "funcao": "manifesto-pacote",
+  "categoria": "empacotar",
+  "dona": "FORJA",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}
