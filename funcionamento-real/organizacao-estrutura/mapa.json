@@ -1,0 +1,4088 @@
+{
+ "versao": "organizacao-v1-2026-12-30",
+ "regra": "Um dono por função, arquivos só do assunto da dona, combinando pelo fluxo. Nada apagar/duplicar/mover sem histórico: item fora do assunto fica com âncora/link para a dona e registrado aqui; ambíguo não chutar.",
+ "este_repositorio": "forja",
+ "dona_deste_repositorio": "FORJA",
+ "itens_raiz": [
+  {
+   "item": "FLUXO.md",
+   "tipo": "file",
+   "dona": "K-UANTUS",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "README.md",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "app",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "aprimoramentos-clone-v1",
+   "tipo": "dir",
+   "dona": "K-LONE",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "automacao",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "biblioteca-korvil",
+   "tipo": "dir",
+   "dona": "K-O.R",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "cabeca",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "chat",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "connect",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "connector.kod",
+   "tipo": "file",
+   "dona": "K-O.D",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "corpo",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "criador-local.html",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "criador-local",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "crie.html",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "crie",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "evolucao-fila.json",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "evolucao",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "funcionamento-real",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "geracao",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "historico",
+   "tipo": "dir",
+   "dona": "ESCRITUARIO",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "ias-api.html",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "icon.svg",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "index.html",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "k-onvertor",
+   "tipo": "dir",
+   "dona": "FORJA",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "logotipo.html",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "logotipo",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "manifest.json",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "molda",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "programa",
+   "tipo": "dir",
+   "dona": "FORJA",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "sistema",
+   "tipo": "dir",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  },
+  {
+   "item": "sw.js",
+   "tipo": "file",
+   "dona": "FORJA (manter aqui; ambíguo não chutar)",
+   "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+  }
+ ],
+ "todos_repositorios": {
+  "korvil-app": [
+   {
+    "item": "CENTRAL KORVIL",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "FLUXO.md",
+    "tipo": "file",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "Jarvis.html",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "alfa",
+    "tipo": "dir",
+    "dona": "ALFA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "apps",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "bateria",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "conexoes",
+    "tipo": "dir",
+    "dona": "K-ONECTOR",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "conversa",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "core",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "coreview",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcoes",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "genes",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "k-osmos",
+    "tipo": "dir",
+    "dona": "K-OSMOS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kai",
+    "tipo": "dir",
+    "dona": "K-A.I",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kbd",
+    "tipo": "dir",
+    "dona": "K-B.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "konversa",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "korvil-app-android",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "korvil-whatsapp-v1",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ktp",
+    "tipo": "dir",
+    "dona": "K-TP",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "memoria",
+    "tipo": "dir",
+    "dona": "ALFA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "muse-ai",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "omega",
+    "tipo": "dir",
+    "dona": "OMEGA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "organizacao",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "poderes",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ponte-armazenamento",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ponte-resumo",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "pontes",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "prompt-mestre.md",
+    "tipo": "file",
+    "dona": "GENESIS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "traducoes",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "versoes",
+    "tipo": "dir",
+    "dona": "KORVIL (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kalma": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "organizacao",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "pontes",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "qualidade",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "saude",
+    "tipo": "dir",
+    "dona": "K-ALMA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-ALMA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kafortunado": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "financas",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "qualidade",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-AFORTUNADO (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "ktp": [
+   {
+    "item": "Projeto Transformação (1).html",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "Projeto Transformação completo (2).html",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "Projeto Transformação completo.html",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "Projeto Transformação.html",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app-not",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "dz-monster",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "gifs-alunos.md",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "projeto-transformacao",
+    "tipo": "dir",
+    "dona": "K-TP",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "projetotansformacao",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "projetotransformacao",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "qualidade",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "treinador",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "treinamento",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "versoes",
+    "tipo": "dir",
+    "dona": "K-TP (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "sistemak": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "organizacao",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "pontes",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "qualidade",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "servicos",
+    "tipo": "dir",
+    "dona": "SISTEMA K",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "SISTEMA K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "genesis": [
+   {
+    "item": "PrtScr.html",
+    "tipo": "file",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo-universal",
+    "tipo": "dir",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "criacao",
+    "tipo": "dir",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "prompts",
+    "tipo": "dir",
+    "dona": "GENESIS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "universal",
+    "tipo": "dir",
+    "dona": "GENESIS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kod": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kod-original",
+    "tipo": "dir",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "konector",
+    "tipo": "dir",
+    "dona": "K-ONECTOR",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "linguagem",
+    "tipo": "dir",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "organizacao",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "pontes",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-O.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kuantus": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sangue",
+    "tipo": "dir",
+    "dona": "K-UANTUS (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "sok": [
+   {
+    "item": "FLUXO.md",
+    "tipo": "file",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "c.html",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "central-das-ias",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "pagina-anterior",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "painel",
+    "tipo": "dir",
+    "dona": "S.O.K",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistematizar",
+    "tipo": "dir",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sok-navegavel.html",
+    "tipo": "file",
+    "dona": "S.O.K",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sok-navegavel",
+    "tipo": "dir",
+    "dona": "S.O.K",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "S.O.K (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "alfa": [
+   {
+    "item": "FLUXO.md",
+    "tipo": "file",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "alfa-estrutura.html",
+    "tipo": "file",
+    "dona": "ALFA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "alfa-estrutura.json",
+    "tipo": "file",
+    "dona": "ALFA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "alfa-estrutura",
+    "tipo": "dir",
+    "dona": "ALFA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "armadura-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "backup-conta-2026-12-14",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cerebro",
+    "tipo": "dir",
+    "dona": "ALFA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "estrutuario",
+    "tipo": "dir",
+    "dona": "ESTRUTUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "korvil-ponte-das-3-ias.html",
+    "tipo": "file",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "laboratorio",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "mapa-k",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "organizacao",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "pontes",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "prompt-master",
+    "tipo": "dir",
+    "dona": "GENESIS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "versoes",
+    "tipo": "dir",
+    "dona": "ALFA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "klone": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "audicao",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "clonador-browse-v3",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "clones",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "config",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "dados",
+    "tipo": "dir",
+    "dona": "K-B.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "entendimento",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "extensao",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "integracoes",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kprint",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "monitoramento",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "motor",
+    "tipo": "dir",
+    "dona": "K-OSMOS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "novo",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ouvido",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "robos",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "tarefas",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "treinar",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "versoes",
+    "tipo": "dir",
+    "dona": "K-LONE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kor": [
+   {
+    "item": "CG",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "FLUXO.md",
+    "tipo": "file",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "Multi Câmeras (1).html",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "camera-ativa-celular",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "camera-de-casa",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "camera",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "clone",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcoes",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "gesto",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kprint",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "olhos",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "quadrante",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "scanner",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-O.R (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "visao-cameras-scanner",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "visao",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "voz-video-combinado",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kbd": [
+   {
+    "item": "FLUXO.md",
+    "tipo": "file",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logica",
+    "tipo": "dir",
+    "dona": "K-B.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logicas-memoria",
+    "tipo": "dir",
+    "dona": "ALFA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logicas",
+    "tipo": "dir",
+    "dona": "K-B.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "versoes",
+    "tipo": "dir",
+    "dona": "K-B.D (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "konversa": [
+   {
+    "item": "K-ONVERSA",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "anuncios",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "audio-virtual",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "comunicacao",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "conversa",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "dialogo",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcoes",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "idiomas",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "interacao",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "interpretacao",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "k-onversa.html",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "k-onversa",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "nomes-padrao.md",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "organizacao-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "versoes",
+    "tipo": "dir",
+    "dona": "K-ONVERSA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "voz-ktp",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "voz-video-combinado",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "voz",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "vozes",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "armageddon": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "vigilancia",
+    "tipo": "dir",
+    "dona": "ARMAGEDOM (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "forja": [
+   {
+    "item": "FLUXO.md",
+    "tipo": "file",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "criador-local.html",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "criador-local",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "crie.html",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "crie",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "geracao",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "k-onvertor",
+    "tipo": "dir",
+    "dona": "FORJA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "molda",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "programa",
+    "tipo": "dir",
+    "dona": "FORJA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "FORJA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "komfome": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fome",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "organizacao",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "pontes",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-OMFOME (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kai": [
+   {
+    "item": ".github",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "1000130317.png",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "FLUXO.md",
+    "tipo": "file",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "Programa Universal.html",
+    "tipo": "file",
+    "dona": "FORJA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "afinador.html",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "apps",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "arquiteto",
+    "tipo": "dir",
+    "dona": "K-A.I",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "brain",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "central-korvil-snapshot.json",
+    "tipo": "file",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "clone-gemini.html",
+    "tipo": "file",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "clone-gemini",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "data",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcoes",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index-install.html",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "k-ai-os-final.html",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "k-ai",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "k-pt.html",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kai-app.html",
+    "tipo": "file",
+    "dona": "K-A.I",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kai-app",
+    "tipo": "dir",
+    "dona": "K-A.I",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kai-pen",
+    "tipo": "dir",
+    "dona": "K-A.I",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kai-token",
+    "tipo": "file",
+    "dona": "K-A.I",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kai.html",
+    "tipo": "file",
+    "dona": "K-A.I",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "kaiapp",
+    "tipo": "dir",
+    "dona": "K-A.I",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "multi-cameras.html",
+    "tipo": "file",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "prompt-master",
+    "tipo": "dir",
+    "dona": "GENESIS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-A.I (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "voz-conversacao",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "keditor": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "anuncios",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "divulgacao",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "edicao",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcoes",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index-antigo-backup.html",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "maos",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "marketing",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K-EDITOR (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "apocalipse": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "pernas",
+    "tipo": "dir",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "velocidade",
+    "tipo": "dir",
+    "dona": "APOCALIPSE (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "omega": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "alfa-estrutura.html",
+    "tipo": "file",
+    "dona": "ALFA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "apk",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "apps-ias",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "audio-virtual",
+    "tipo": "dir",
+    "dona": "K-ONVERSA",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "central-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "chat",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "controle-universal",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "final",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo-acelerador",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fluxo",
+    "tipo": "dir",
+    "dona": "K-UANTUS",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "fone-casa",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "klone",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "velocidade",
+    "tipo": "dir",
+    "dona": "OMEGA (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kloja": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "aprimoramentos-clone-v1",
+    "tipo": "dir",
+    "dona": "K-LONE",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "biblioteca-korvil",
+    "tipo": "dir",
+    "dona": "K-O.R",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connector.kod",
+    "tipo": "file",
+    "dona": "K-O.D",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "telinha-flutuante",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ],
+  "kl": [
+   {
+    "item": "README.md",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "app.html",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "automacao",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "cabeca",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "connect",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "corpo",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao-fila.json",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "evolucao",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "funcionamento-real",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "historico",
+    "tipo": "dir",
+    "dona": "ESCRITUARIO",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "ias-api.html",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "icon.svg",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "index.html",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo.html",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "logotipo",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "loja",
+    "tipo": "dir",
+    "dona": "K.L",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "manifest.json",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sistema",
+    "tipo": "dir",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   },
+   {
+    "item": "sw.js",
+    "tipo": "file",
+    "dona": "K.L (manter aqui; ambíguo não chutar)",
+    "acao": "manter no lugar com âncora/link para a dona; nada apagar/mover sem histórico"
+   }
+  ]
+ }
+}
