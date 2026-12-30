@@ -1,0 +1,1493 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:04.178688+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 103,
+      "bytes": 96734,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 305,
+      "sha": "a7f6e4d55f8fcd824b4f13be06609064b543cfe4",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 265,
+      "sha": "da1cf8bf999c2fc03216d2254b55cc840d83d4d6",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 806,
+      "sha": "9e7f761096d09f455130c00e6249e55cb65a1ae4",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3685,
+      "sha": "511bc012689806182447c8462f6ae94739f3797d",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 201,
+      "sha": "578ba6aa8583983c9f9c5aec66f1388b1c136087",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1414,
+      "sha": "6c0776204890608ceb2240e7a06b3f2f06f48a1b",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-app.js",
+      "tamanho": 623,
+      "sha": "44401939432b735670ec7baeaf206e6d1c263651",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-app.py",
+      "tamanho": 386,
+      "sha": "2eff8d8ef42fed42e3fe47470578256691dbf466",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-app.schema.json",
+      "tamanho": 180,
+      "sha": "9861f98f06ce03aed4e1a7cbf919abe9c9010d19",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-pagina.js",
+      "tamanho": 638,
+      "sha": "858a50d6b7b52c5bda69fb8313a3d4374cd23bb4",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-pagina.py",
+      "tamanho": 395,
+      "sha": "a0f2b5d1374309a2871a66e7e6293549a7ea70c2",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-pagina.schema.json",
+      "tamanho": 183,
+      "sha": "ed4a675bdd31447752d0f114010c4ce7d946ca58",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-programa.js",
+      "tamanho": 648,
+      "sha": "0df1026c6e5bd603f22be44be9943232e1ef8bbb",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-programa.py",
+      "tamanho": 401,
+      "sha": "70525a0ed4b521dc9058624607ac6909afe90651",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/criar-programa.schema.json",
+      "tamanho": 185,
+      "sha": "99471463499a32fb3e78ec565b294ee2573b20ae",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/gerar-instalador.js",
+      "tamanho": 658,
+      "sha": "10e520ad6cfb268b11688d87377af9ad9c3ae338",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/gerar-instalador.py",
+      "tamanho": 407,
+      "sha": "5fce4f9e2a1a107cde27ea5dd327959ac4168b0f",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/gerar-instalador.schema.json",
+      "tamanho": 187,
+      "sha": "54184327600b14bd2f50b008f2cd630c75cbd7d8",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/montar-pastas.js",
+      "tamanho": 643,
+      "sha": "d541fef10981394cc09cca640ff228aebf2367e1",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/montar-pastas.py",
+      "tamanho": 398,
+      "sha": "1cef980a445a99df611f7739d6edafedddc4b30b",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/construir/montar-pastas.schema.json",
+      "tamanho": 184,
+      "sha": "9349c7b9c924eacccd78835423ec0abb1ee863cd",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/baixar-pacote.js",
+      "tamanho": 643,
+      "sha": "2caefebd0e32bc540463d5980a54ac63a810c161",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/baixar-pacote.py",
+      "tamanho": 398,
+      "sha": "6d5bbe54c81a107dda3553b47240fe4c2c445615",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/baixar-pacote.schema.json",
+      "tamanho": 184,
+      "sha": "b11ae4966f200e68f4750e6068f4b9bc761afcd0",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/compactar-pacote.js",
+      "tamanho": 658,
+      "sha": "075c6f0ba6332adcac6433815776cd327f154b01",
+      "dona": "alfa",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/compactar-pacote.py",
+      "tamanho": 407,
+      "sha": "d1e0bfdd6ec4478a393a015f7e1594c0085b4f0f",
+      "dona": "alfa",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/compactar-pacote.schema.json",
+      "tamanho": 187,
+      "sha": "9ac08f8d7d4c51d08d2675de41f915b2f32c9410",
+      "dona": "alfa",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/empacotar-zip.js",
+      "tamanho": 643,
+      "sha": "437ac8536006d918a4f455c9ca1d8843af4c98ba",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/empacotar-zip.py",
+      "tamanho": 398,
+      "sha": "5ec137d97c8f8459baa3bd92cb3f12cacbc06b19",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/empacotar-zip.schema.json",
+      "tamanho": 184,
+      "sha": "136cff0084f4c4aad0bd1c25f3ffc45d8db18084",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/manifesto-pacote.js",
+      "tamanho": 658,
+      "sha": "fc4c81739636caa0c5af5978af9146b370afc26e",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/manifesto-pacote.py",
+      "tamanho": 407,
+      "sha": "fd01673c8a23e7110c728c0dfd6ebd92a3f158c7",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/manifesto-pacote.schema.json",
+      "tamanho": 187,
+      "sha": "01a3583c996bdcc2c36aaa1e6d496b775f1e7dc9",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/provar-pacote.js",
+      "tamanho": 643,
+      "sha": "d9e951874c94b9f5aa76a988f996a8c3e917fb10",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/provar-pacote.py",
+      "tamanho": 398,
+      "sha": "18d32ecbeca7c6a4468f903b0ee82797af2dca05",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/empacotar/provar-pacote.schema.json",
+      "tamanho": 184,
+      "sha": "9515b59db676ca36fdf477c602e5529106121d2d",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/relatorio-teste.js",
+      "tamanho": 641,
+      "sha": "93dee02dccaffc815df60a52a3f24845c2cd1476",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/relatorio-teste.py",
+      "tamanho": 398,
+      "sha": "e5e2f02b4ac1f0ed8203ec694b9c9e2af2980223",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/relatorio-teste.schema.json",
+      "tamanho": 183,
+      "sha": "2939966bb871ae08ec39f6ea3948f11e56b43a28",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-funcoes.js",
+      "tamanho": 636,
+      "sha": "139d857824c91b585b1007b904c6131be4ec9e48",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-funcoes.py",
+      "tamanho": 395,
+      "sha": "19cf6e313e4c6c52455fce12bdab2104319213c7",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-funcoes.schema.json",
+      "tamanho": 182,
+      "sha": "2ac1ef85f5a3a6f75a117b764cfd14623275c7e9",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-instalacao.js",
+      "tamanho": 651,
+      "sha": "0d77052461e4527d7ea0efa720a95aa5ecb4b0d3",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-instalacao.py",
+      "tamanho": 404,
+      "sha": "6bfd95da41bbdd6ae6641219e6985394c34a3025",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-instalacao.schema.json",
+      "tamanho": 185,
+      "sha": "a3456526569db37b7eea73304aeea62cb48f2765",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-sintaxe.js",
+      "tamanho": 636,
+      "sha": "8e5695eba420b1f91b90f0de33ea4d3b81adf660",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-sintaxe.py",
+      "tamanho": 395,
+      "sha": "b03841e4569856e83646f98cea2ebe67a52b7f5d",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-sintaxe.schema.json",
+      "tamanho": 182,
+      "sha": "95c45ddfe4d6c26be231374c95c3334c9cb420b9",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-visual.js",
+      "tamanho": 631,
+      "sha": "0e3cafdead81480b50bdbd9650c065c110d63ff8",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-visual.py",
+      "tamanho": 392,
+      "sha": "a60d0a169be0b70158f4581967d49237ad2da479",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/testar/testar-visual.schema.json",
+      "tamanho": 181,
+      "sha": "b30ea79b83151566445e1f090a38ed4e486fb87e",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/buscar-github.js",
+      "tamanho": 639,
+      "sha": "fbe43bff6494a29cde474f8068fa844d576d0e34",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/buscar-github.py",
+      "tamanho": 396,
+      "sha": "87b15f61ae3032be3a24661b71f530b9d4e54697",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/buscar-github.schema.json",
+      "tamanho": 183,
+      "sha": "751a86f971a493e86919ccdca79df015cf232ac2",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/conferir-licenca.js",
+      "tamanho": 654,
+      "sha": "d5e2909b1b304895382be5ad244fd01206b29e97",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/conferir-licenca.py",
+      "tamanho": 405,
+      "sha": "9c388a6ad11ff6b7afc1258381274cbc096cb161",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/conferir-licenca.schema.json",
+      "tamanho": 186,
+      "sha": "f01f1ebe0b45bf124e3ecb19c579cb29755aedd1",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/continuar-evolucao.js",
+      "tamanho": 664,
+      "sha": "20861717e3e4e76fdbc2bbc6757f0dc130c1d49f",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/continuar-evolucao.py",
+      "tamanho": 411,
+      "sha": "ec24acfb1dd954ecf225eba76ce463dc716547ed",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/continuar-evolucao.schema.json",
+      "tamanho": 188,
+      "sha": "8bdcf3beddaf96ba1ae691c289b6ad72a6cde30a",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/importar-lote.js",
+      "tamanho": 639,
+      "sha": "3efedcc5a8a7464ae3bf65891678850ddab0f721",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/importar-lote.py",
+      "tamanho": 396,
+      "sha": "e2d7e6f72ab79757c03fc840f1e044f5f0b2951d",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/importar-lote.schema.json",
+      "tamanho": 183,
+      "sha": "50bda6b3b1b4e13c85c7bffd256c24f19bccdcfb",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/macro-importacao.js",
+      "tamanho": 654,
+      "sha": "037fa874fca5b482282bf465ad724435a7e4237d",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/macro-importacao.py",
+      "tamanho": 405,
+      "sha": "3636e28525126e6ad2d9b2fed61d11411115214b",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/modulos/importar/macro-importacao.schema.json",
+      "tamanho": 186,
+      "sha": "2fcc32ce20ff7e8224ede719e64a00dcd569534b",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/construir-criar-app.md",
+      "tamanho": 153,
+      "sha": "56537996644276a79d9161ae12d7ca7f0ce092af",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/construir-criar-pagina.md",
+      "tamanho": 159,
+      "sha": "f8ceb5d0092e894dd007b6c07641da66ba385695",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/construir-criar-programa.md",
+      "tamanho": 163,
+      "sha": "46ccc4d0059c08e5ecc68e57d28eebc9481959ee",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/construir-gerar-instalador.md",
+      "tamanho": 167,
+      "sha": "951a806e5628c73bdd600c671608cc54034a6039",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/construir-montar-pastas.md",
+      "tamanho": 161,
+      "sha": "ddec4987ba8f3366389903542d92e322d357c7f3",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/empacotar-baixar-pacote.md",
+      "tamanho": 161,
+      "sha": "cfa2dffcd15bb304b0ed4599f8ca3a049ce50e79",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/empacotar-compactar-pacote.md",
+      "tamanho": 167,
+      "sha": "da21f33918518c3410ea0c6b20e927555afc7f13",
+      "dona": "alfa",
+      "combinadas": [
+        "forja"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/empacotar-empacotar-zip.md",
+      "tamanho": 161,
+      "sha": "e2d20cbe9fa19e3d472741fcc37c027eb3c459d8",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/empacotar-manifesto-pacote.md",
+      "tamanho": 167,
+      "sha": "e8e1282371df0d14cea04424392a6a3d92acc922",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/empacotar-provar-pacote.md",
+      "tamanho": 161,
+      "sha": "8f1bbd3021fb0e1b0fb3cf99f77da5623862bcac",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/importar-buscar-github.md",
+      "tamanho": 161,
+      "sha": "aa0f624d2654136782f37127633bbfea514d41a9",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/importar-conferir-licenca.md",
+      "tamanho": 167,
+      "sha": "18ab7f23cbe7fc7796a592c6883c69d799664295",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/importar-continuar-evolucao.md",
+      "tamanho": 171,
+      "sha": "87c5cbfad1fe5a1934305bd016dfab2b6392c2ab",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/importar-importar-lote.md",
+      "tamanho": 161,
+      "sha": "cf3830ceb644c961748c2f744d7c25dd0d31e913",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/importar-macro-importacao.md",
+      "tamanho": 167,
+      "sha": "27a08bca832a4cd315509281419906971ef4fc40",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/testar-relatorio-teste.md",
+      "tamanho": 165,
+      "sha": "44dba237eac8332141971336d9de5a0844e1080a",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/testar-testar-funcoes.md",
+      "tamanho": 163,
+      "sha": "2e480be8735fa759dc8470d2ac86a852ac63c8d6",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/testar-testar-instalacao.md",
+      "tamanho": 169,
+      "sha": "cabd2a1886ad0bde5e1349cab7533e269eb5b906",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/testar-testar-sintaxe.md",
+      "tamanho": 163,
+      "sha": "8cc735a86b0e823bb4ede0cf39946298d3a355ef",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/testes/testar-testar-visual.md",
+      "tamanho": 161,
+      "sha": "5ced420941f9532e3d2af469e19eee13ac6ed102",
+      "dona": "kor",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 833,
+      "sha": "7ab121a15c4ed31c19a75d929605bed225173314",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12920,
+      "sha": "4405b6977fb8ad652b0b1ff5194479e38295f823",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4812,
+      "sha": "a01c8e4f8249eaa4818733be8612ec05452805e8",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2420,
+      "sha": "3660bbeb7947110fed1d6ff3e87a27ca515b3d53",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12644,
+      "sha": "c1fc147f8ef92f3b9ddc2ff4574c178d43efe3c4",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12624,
+      "sha": "a8720af305e42666a46cada32421f18e87732ad9",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "forja",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2164,
+      "sha": "848b21ecd42fe1f7452900a3d9a4662eb12750ee",
+      "dona": "forja",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}
