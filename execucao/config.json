@@ -1,0 +1,11 @@
+{
+ "ia": "forja",
+ "funcao": "execucao",
+ "versao": "v2-frente1-2026-12-31",
+ "base_codigo_aberto": "Pyodide (MPL-2.0)",
+ "cdn_oficial": "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js",
+ "offline_principal": "executar JavaScript local com captura de console e retorno — sem API",
+ "exige_download": "Python no navegador: download do Pyodide (script + runtime WASM, varios MB) na 1a vez, internet; pacotes Python extras baixam a parte. Depois cache. Sem download, so JavaScript local executa; Python nao finge funcionar.",
+ "teste": "node teste-offline.mjs",
+ "api": "so agrega; nenhuma chave neste pacote"
+}
