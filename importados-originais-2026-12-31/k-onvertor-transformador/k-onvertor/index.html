@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#762ed0">
+<title>K-onversor</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#050208; --panel:#12071f; --panel2:#1a0b2e; --line:#4b2380; --line2:#7b3fd4;
+    --txt:#f3eaff; --dim:#b9a3d9; --purple:#8b3dff; --purple2:#c084fc; --cyan:#38e1ff;
+    --ok:#3dff9e; --warn:#ffd23d; --err:#ff5d7a; --radius:16px;
+  }
+  html{background:var(--bg)}
+  body{
+    margin:0; color:var(--txt);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:
+      radial-gradient(900px 480px at 85% -10%, rgba(139,61,255,.34), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(56,225,255,.10), transparent 60%),
+      linear-gradient(180deg,#07030f,#050208 40%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:14px 14px 34px}
+  header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:8px 2px 14px}
+  .brand{display:flex;gap:12px;align-items:center;min-width:0}
+  .bolt{width:46px;height:46px;flex:0 0 auto;border:1px solid var(--line2);border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(192,132,252,.45),rgba(26,11,46,.9));box-shadow:0 0 22px rgba(139,61,255,.45)}
+  .bolt svg{width:26px;height:26px;filter:drop-shadow(0 0 6px rgba(56,225,255,.9))}
+  h1{font-size:clamp(24px,5vw,36px);margin:0;letter-spacing:.04em;line-height:1}
+  h1 .k{color:var(--purple2);text-shadow:0 0 14px rgba(139,61,255,.8)}
+  .sub{color:var(--dim);font-size:13.5px;margin-top:4px}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap}
+  button,.btn{
+    min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line2);
+    background:linear-gradient(180deg,#2a1150,#1a0b2e);color:var(--txt);
+    font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+  }
+  button:active,.btn:active{transform:translateY(1px)}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .primary{background:linear-gradient(180deg,#9d4dff,#6d1fd1);border-color:#c084fc;box-shadow:0 0 18px rgba(139,61,255,.45)}
+  .small{min-height:40px;padding:8px 12px;font-size:14px}
+  .ghost{background:transparent}
+  nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+  nav.tabs button{padding:12px 6px;font-size:15px;border-radius:14px;background:rgba(18,7,31,.85)}
+  nav.tabs button[aria-selected="true"]{background:linear-gradient(180deg,#9d4dff,#5b16b8);border-color:var(--cyan);box-shadow:0 0 16px rgba(139,61,255,.55)}
+  section.panel{display:none;background:linear-gradient(180deg,rgba(26,11,46,.92),rgba(10,4,20,.96));border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 18px 44px rgba(0,0,0,.5)}
+  section.panel.active{display:block}
+  h2{margin:0 0 6px;font-size:22px}
+  h3{margin:20px 0 8px;font-size:16px;color:var(--purple2)}
+  p.lead{color:var(--dim);margin:0 0 14px;line-height:1.5;font-size:15px}
+  .drop{
+    border:2px dashed var(--line2);border-radius:var(--radius);padding:22px 14px;text-align:center;
+    background:rgba(139,61,255,.07);color:var(--dim);line-height:1.5;
+  }
+  .drop.over{border-color:var(--cyan);background:rgba(56,225,255,.10);color:var(--txt)}
+  .drop strong{color:var(--txt);display:block;font-size:17px;margin-bottom:4px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+  .row>*{flex:1 1 180px}
+  .row>.narrow{flex:0 1 150px}
+  .row>.auto{flex:0 0 auto}
+  label{display:block;font-size:13.5px;color:var(--dim);margin-bottom:6px;font-weight:600}
+  input[type="text"],input[type="number"],select,textarea{
+    width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);
+    background:#0a0416;color:var(--txt);font:inherit;font-size:15px;
+  }
+  textarea{min-height:130px;resize:vertical;line-height:1.5}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+  .choice{border:1px solid var(--line);border-radius:14px;padding:13px;background:rgba(10,4,22,.7);cursor:pointer;display:block;margin:0;color:var(--txt)}
+  .choice input{width:20px;height:20px;accent-color:var(--purple);vertical-align:-4px;margin-right:8px}
+  .choice b{font-size:15.5px}
+  .choice span{display:block;color:var(--dim);font-size:13.5px;line-height:1.45;margin-top:5px;font-weight:400}
+  .choice:has(input:checked){border-color:var(--cyan);box-shadow:0 0 14px rgba(139,61,255,.4)}
+  .shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .warnbox{border:1px solid #8a6d1a;background:rgba(255,210,61,.08);border-radius:14px;padding:13px 15px;line-height:1.55;font-size:14.5px;margin:14px 0}
+  .warnbox b{color:var(--warn)}
+  .infobox{border:1px solid var(--line);background:rgba(56,225,255,.06);border-radius:14px;padding:13px 15px;line-height:1.55;font-size:14.5px;margin:14px 0;color:var(--dim)}
+  .infobox b{color:var(--txt)}
+  .status{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0a0416;line-height:1.55;font-size:14.5px;display:none;white-space:pre-wrap;word-break:break-word}
+  .status.show{display:block}
+  .status.ok{border-color:#1d7a4c;color:#c9ffe2}
+  .status.err{border-color:#8a2440;color:#ffd7de}
+  .status.busy{border-color:var(--line2);color:var(--purple2)}
+  ul.files{list-style:none;margin:12px 0;padding:0;display:grid;gap:7px}
+  ul.files li{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid rgba(75,35,128,.65);background:rgba(10,4,22,.65);border-radius:11px;padding:9px 12px;font-size:13.5px}
+  ul.files .path{font-family:ui-monospace,Consolas,monospace;word-break:break-all;line-height:1.4}
+  ul.files .size{color:var(--dim);white-space:nowrap}
+  ul.files button{min-height:36px;min-width:40px;padding:4px 10px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(10,4,22,.7)}
+  .stat .v{font-size:20px;font-weight:800;color:var(--purple2)}
+  .stat .l{color:var(--dim);font-size:12.5px;margin-top:3px;line-height:1.4}
+  .downloads{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+  .downloads a.btn{border-color:var(--cyan)}
+  .oktag{color:var(--ok);font-weight:700}
+  .errtag{color:var(--err);font-weight:700}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  canvas.preview{max-width:100%;height:auto;border:1px solid var(--line);border-radius:14px;background:#000;display:none;margin:12px 0}
+  img.preview{max-width:100%;border:1px solid var(--line);border-radius:14px;display:none;margin:12px 0}
+  audio{width:100%;margin:10px 0;display:none}
+  input[type="range"]{width:100%;min-height:40px;accent-color:var(--purple)}
+  .slider label{display:flex;justify-content:space-between}
+  .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  footer{color:var(--dim);font-size:13px;text-align:center;line-height:1.6;padding:18px 8px 4px}
+  .hidden{display:none!important}
+  @media (max-width:640px){
+    nav.tabs{grid-template-columns:1fr 1fr}
+    .choices,.grid2{grid-template-columns:1fr}
+    section.panel{padding:15px 13px}
+    .top-actions{width:100%}
+    .top-actions button{flex:1}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="bolt" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" fill="#ffe93d" stroke="#38e1ff" stroke-width="1.1" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1><span class="k">K</span>-onversor</h1>
+        <div class="sub">Conversor + transformador · conversor deixa pesado leve para anexar · transformador muda um arquivo em outro</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="btnDownloadCode">⬇ Baixar arquivo completo</button>
+      <button type="button" id="btnCopyCode">⧉ Copiar código completo</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Funções do K-onversor">
+    <button type="button" role="tab" data-tab="pack" aria-selected="true">1 · Juntar e deixar leve</button>
+    <button type="button" role="tab" data-tab="extract" aria-selected="false">2 · Ler e extrair</button>
+    <button type="button" role="tab" data-tab="convert" aria-selected="false">3 · Converter</button>
+    <button type="button" role="tab" data-tab="transform" aria-selected="false">4 · Transformar</button>
+  </nav>
+
+  <!-- ============ 1 PACK ============ -->
+  <section class="panel active" id="panel-pack" role="tabpanel">
+    <h2>Juntar pastas e arquivos e deixar leve</h2>
+    <p class="lead">Escolha arquivos ou uma pasta inteira. Tudo entra dentro de uma <b>pasta mãe</b>, com as subpastas e os códigos originais, conferidos por SHA-256. Depois baixe o ZIP — inteiro ou dividido em partes do peso que o lugar aceita.</p>
+
+    <div class="drop" id="packDrop">
+      <strong>Arraste arquivos ou pastas para cá</strong>
+      ou use os botões abaixo
+    </div>
+    <div class="btnrow">
+      <button type="button" class="primary" id="btnPickFiles">Escolher arquivos</button>
+      <button type="button" id="btnPickFolder">Escolher pasta inteira</button>
+      <button type="button" class="ghost" id="btnClearPack">Limpar lista</button>
+    </div>
+    <input type="file" id="packFiles" multiple class="hidden">
+    <input type="file" id="packFolder" webkitdirectory class="hidden">
+    <div id="packSummary" class="infobox hidden"></div>
+    <ul class="files" id="packList"></ul>
+
+    <div class="row">
+      <div>
+        <label for="motherName">Nome da pasta mãe (dentro do ZIP)</label>
+        <input type="text" id="motherName" value="K-onversor-pacote" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="choices" role="radiogroup" aria-label="Modo do pacote">
+      <label class="choice">
+        <input type="radio" name="packMode" value="compativel" checked>
+        <b>ZIP compatível</b>
+        <span>Todos os arquivos originais dentro do ZIP. Qualquer lugar lê, descreve e extrai direto, sem precisar do K-onversor.</span>
+      </label>
+      <label class="choice">
+        <input type="radio" name="packMode" value="leve">
+        <b>Leve máximo K-onversor</b>
+        <span>Arquivo repetido idêntico é guardado 1 vez só. Extraindo aqui no K-onversor, todos voltam em todos os caminhos originais. Se não ficar menor que o compatível, entrego o menor dos dois e aviso.</span>
+      </label>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="partMB">Peso de cada parte (MB) — 0 = arquivo único</label>
+        <input type="number" id="partMB" value="0" min="0" step="0.1" inputmode="decimal">
+        <div class="shortcuts">
+          <button type="button" class="small ghost" data-part="1">1 MB</button>
+          <button type="button" class="small ghost" data-part="5">5 MB</button>
+          <button type="button" class="small ghost" data-part="10">10 MB</button>
+          <button type="button" class="small ghost" data-part="23">23 MB</button>
+          <button type="button" class="small ghost" data-part="0">Arquivo único</button>
+        </div>
+      </div>
+      <div>
+        <label for="targetMB">Peso máximo do lugar onde vai anexar (MB, opcional)</label>
+        <input type="number" id="targetMB" value="" min="0" step="0.1" inputmode="decimal" placeholder="Ex.: 25">
+        <div class="sub">Se preencher, nenhuma parte passa desse peso.</div>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <b>Verdade sobre peso:</b> nenhum programa faz qualquer arquivo virar qualquer peso sem perder nada — vídeo e foto já comprimidos quase não diminuem. O jeito real, e é o que faço aqui: compactar o máximo <b>sem perder nenhum byte</b> e, se ainda ficar pesado para o lugar, dividir em partes do peso escolhido. Juntando as partes aqui, volta tudo byte por byte, conferido por SHA-256.
+    </div>
+
+    <button type="button" class="primary" id="btnPack" style="width:100%">Compactar agora</button>
+    <div class="status" id="packStatus" role="status"></div>
+    <div class="stats hidden" id="packStats"></div>
+    <div class="downloads" id="packDownloads"></div>
+  </section>
+
+  <!-- ============ 2 EXTRACT ============ -->
+  <section class="panel" id="panel-extract" role="tabpanel">
+    <h2>Ler, descrever e extrair</h2>
+    <p class="lead">Escolha um ZIP — ou <b>todas as partes juntas</b> (.zip.001, .zip.002…). Primeiro eu leio e descrevo o que tem dentro, sem extrair. Depois extraio conferindo CRC32 e SHA-256 de cada arquivo.</p>
+
+    <div class="drop" id="extractDrop">
+      <strong>Arraste o ZIP ou todas as partes para cá</strong>
+      ou use o botão abaixo
+    </div>
+    <div class="btnrow">
+      <button type="button" class="primary" id="btnPickZip">Escolher ZIP / partes</button>
+      <button type="button" id="btnDescribe" disabled>Ler e descrever</button>
+    </div>
+    <input type="file" id="zipFiles" multiple class="hidden">
+    <div class="status" id="extractStatus" role="status"></div>
+    <div class="stats hidden" id="extractStats"></div>
+    <ul class="files" id="extractList"></ul>
+
+    <h3>Extrair</h3>
+    <div class="infobox" id="extractHow"></div>
+    <div class="btnrow">
+      <button type="button" class="primary" id="btnExtractFolder" disabled>Extrair na pasta escolhida</button>
+      <button type="button" id="btnExtractZip" disabled>Baixar ZIP restaurado (compatível)</button>
+    </div>
+    <div class="status" id="restoreStatus" role="status"></div>
+    <ul class="files" id="restoreList"></ul>
+  </section>
+
+  <!-- ============ 3 CONVERT ============ -->
+  <section class="panel" id="panel-convert" role="tabpanel">
+    <h2>Converter — pesado ficar leve</h2>
+    <p class="lead">Aqui é a parte dos pesos: deixar o arquivo o mais leve possível para passar nos anexadores. Não é só ZIP: imagem, vídeo, áudio, texto, dados e PDF têm várias formas leves (resoluções, qualidades e bitrates prontos para anexador). Mostro o peso antes e depois.</p>
+    <div class="drop" id="convertDrop">
+      <strong>Arraste um arquivo para cá</strong>
+      ou use o botão abaixo
+    </div>
+    <div class="btnrow">
+      <button type="button" class="primary" id="btnPickConvert">Escolher arquivo</button>
+    </div>
+    <input type="file" id="convertFile" class="hidden">
+    <div id="convertInfo" class="infobox hidden"></div>
+    <div class="row">
+      <div>
+        <label for="convertTarget">Converter para</label>
+        <select id="convertTarget" disabled><option>Escolha um arquivo primeiro</option></select>
+      </div>
+      <div class="narrow">
+        <label for="imgQuality">Qualidade JPG/WebP (%)</label>
+        <input type="number" id="imgQuality" value="90" min="10" max="100" step="1">
+      </div>
+      <div class="narrow">
+        <label for="imgWidth">Largura da imagem (px, 0 = original)</label>
+        <input type="number" id="imgWidth" value="0" min="0" step="1">
+      </div>
+      <div class="narrow">
+        <label for="frameSec">Vídeo → foto: segundo do quadro</label>
+        <input type="number" id="frameSec" value="1" min="0" step="0.1">
+      </div>
+    </div>
+    <div class="row hidden" id="b64NameRow">
+      <div>
+        <label for="b64Name">Nome do arquivo restaurado do Base64</label>
+        <input type="text" id="b64Name" value="arquivo-restaurado.bin" autocomplete="off">
+      </div>
+    </div>
+    <button type="button" class="primary" id="btnConvert" style="width:100%" disabled>Converter e baixar</button>
+    <div class="status" id="convertStatus" role="status"></div>
+    <img class="preview" id="convertPreview" alt="Pré-visualização do resultado">
+    <div class="downloads" id="convertDownloads"></div>
+  </section>
+
+  <!-- ============ 4 TRANSFORM ============ -->
+  <section class="panel" id="panel-transform" role="tabpanel">
+    <h2>Transformar — um arquivo virar outro arquivo</h2>
+    <p class="lead">Aqui é a parte do tipo: imagem vira vídeo/GIF/PDF, vídeo vira GIF/foto/som/folha de quadros, música vira vídeo e imagem de onda/espectro, dados e legendas viram outro formato. E também imagem com efeitos, áudio mais rápido/lento/reverso e texto reescrito. Tudo de verdade, gerando arquivo novo para baixar.</p>
+
+    
+    <h3>Transformar tipo de arquivo</h3>
+    <div class="drop" id="tipoDrop"><strong>Arraste um arquivo para cá</strong>imagem, GIF, vídeo ou áudio — ou use o botão abaixo</div>
+    <div class="row">
+      <button type="button" id="btnPickTipo" class="auto">Escolher arquivo</button>
+      <input type="file" id="tipoFile" class="hidden">
+    </div>
+    <div class="infobox hidden" id="tipoInfo"></div>
+    <div class="row">
+      <div><label for="tipoTarget">Transformar em</label>
+        <select id="tipoTarget" disabled><option>Escolha um arquivo primeiro</option></select></div>
+      <div class="narrow"><label for="tipoQuality">Qualidade (%)</label>
+        <input type="number" id="tipoQuality" min="10" max="100" step="5" value="80"></div>
+      <div class="narrow"><label for="tipoWidth">Largura (px, 0 = original)</label>
+        <input type="number" id="tipoWidth" min="0" step="10" value="0"></div>
+    </div>
+    <div class="row"><button type="button" id="btnTipo" class="primary auto" disabled>Transformar e baixar</button></div>
+    <div class="status" id="tipoStatus"></div>
+    <div id="tipoDownloads"></div>
+    <video id="tipoPreview" controls loop muted playsinline style="display:none;max-width:100%;border-radius:14px;margin-top:10px"></video>
+    <img class="preview" id="tipoPreviewImg" alt="Pré-visualização do resultado" style="display:none">
+
+    <h3>Imagem</h3>
+    <div class="btnrow">
+      <button type="button" class="primary" id="btnPickTransformImg">Escolher imagem</button>
+      <button type="button" class="ghost" id="btnResetImg" disabled>Restaurar original</button>
+    </div>
+    <input type="file" id="transformImgFile" accept="image/*" class="hidden">
+    <canvas class="preview" id="transformCanvas"></canvas>
+    <div class="btnrow" id="imgOps">
+      <button type="button" class="small" data-op="pb" disabled>Preto e branco</button>
+      <button type="button" class="small" data-op="invert" disabled>Inverter cores</button>
+      <button type="button" class="small" data-op="sepia" disabled>Sépia</button>
+      <button type="button" class="small" data-op="blur" disabled>Desfoque</button>
+      <button type="button" class="small" data-op="rotate" disabled>Girar 90°</button>
+      <button type="button" class="small" data-op="mirror" disabled>Espelhar</button>
+      <button type="button" class="small" data-op="square" disabled>Cortar quadrado</button>
+    </div>
+    <div class="grid2">
+      <div class="slider"><label>Brilho <span id="brightVal">100%</span></label><input type="range" id="bright" min="30" max="200" value="100"></div>
+      <div class="slider"><label>Contraste <span id="contrastVal">100%</span></label><input type="range" id="contrast" min="30" max="200" value="100"></div>
+      <div class="slider"><label>Cor (saturação) <span id="satVal">100%</span></label><input type="range" id="sat" min="0" max="250" value="100"></div>
+      <div class="btnrow" style="align-items:end">
+        <button type="button" id="btnApplyAdjust" disabled>Aplicar ajustes</button>
+        <button type="button" class="primary" id="btnDownloadImg" disabled>Baixar imagem transformada</button>
+      </div>
+    </div>
+    <div class="status" id="imgStatus" role="status"></div>
+
+    <h3>Áudio</h3>
+    <div class="btnrow">
+      <button type="button" class="primary" id="btnPickTransformAudio">Escolher áudio</button>
+      <button type="button" class="small" data-audio-op="fast" disabled>1,5× mais rápido</button>
+      <button type="button" class="small" data-audio-op="slow" disabled>0,7× mais lento</button>
+      <button type="button" class="small" data-audio-op="reverse" disabled>Ao contrário (reverso)</button>
+    </div>
+    <input type="file" id="transformAudioFile" accept="audio/*,video/*" class="hidden">
+    <div id="audioInfo" class="infobox hidden"></div>
+    <audio id="audioPreview" controls></audio>
+    <div class="downloads" id="audioDownloads"></div>
+    <div class="status" id="audioStatus" role="status"></div>
+
+    <h3>Texto</h3>
+    <label for="transformText">Cole ou escreva o texto</label>
+    <textarea id="transformText" placeholder="Escreva aqui…"></textarea>
+    <div class="btnrow">
+      <button type="button" class="small" data-text-op="upper">MAIÚSCULA</button>
+      <button type="button" class="small" data-text-op="lower">minúscula</button>
+      <button type="button" class="small" data-text-op="title">Título De Cada Palavra</button>
+      <button type="button" class="small" data-text-op="summary">Resumo</button>
+      <button type="button" class="small" data-text-op="sort">Ordenar linhas e tirar repetidas</button>
+      <button type="button" class="small" data-text-op="clean">Limpar espaços</button>
+    </div>
+    <label for="transformTextOut">Resultado</label>
+    <textarea id="transformTextOut" readonly placeholder="O resultado aparece aqui"></textarea>
+    <div class="btnrow">
+      <button type="button" id="btnCopyTextOut">Copiar resultado</button>
+      <button type="button" class="primary" id="btnDownloadTextOut">Baixar resultado (.txt)</button>
+    </div>
+    <div class="status" id="textStatus" role="status"></div>
+  </section>
+
+  <footer>
+    K-onversor · programa da Forja + K-B.D + K-EDITOR/K-O.R<br>
+    Roda inteiro no seu aparelho, sem servidor e sem biblioteca externa — funciona também exportado e offline.
+  </footer>
+</div>
+
+<script src="conversores/zip-juntar-extrair.js"></script>
+<script src="transformadores/dados-texto.js"></script>
+<script src="conversores/interface.js"></script>
+<script src="conversores/juntar-extrair-tela.js"></script>
+<script src="conversores/peso-leve.js"></script>
+<script src="transformadores/motor-tipo.js"></script>
+<script src="conversores/peso-leve-tela.js"></script>
+<script src="transformadores/imagem-audio-texto.js"></script>
+<script>
+"use strict";
+/* núcleo exposto para teste */
+window.Konversor = {
+  buildPackage, readPackage, restorePackage, buildZip, parseZip, extractEntry,
+  splitBytes, csvToJson, jsonToCsv, mdToHtml, htmlToText, pdfBytes, wavBytes,
+  sha256Hex, crc32, convertFile, transformChannels, textSummary, officeToText,
+  bytesToBase64, base64ToBytes
+};
+renderPackList();
+updateSliderLabels();
+
+</script>
+<script src="conversores/imagem-leve.js"></script>
+<script src="conversores/video-audio-leve.js"></script>
+<script src="conversores/texto-dados-leve.js"></script>
+<script src="conversores/documento-leve.js"></script>
+<script src="transformadores/musica-video.js"></script>
+<script src="transformadores/imagem-video-extra.js"></script>
+<script src="transformadores/dados-extra.js"></script>
+<script src="conversores/formas-extras.js"></script>
+<script src="transformadores/tipo-tela.js"></script>
+</body>
+</html>
